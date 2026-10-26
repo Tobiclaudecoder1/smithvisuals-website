@@ -63,13 +63,13 @@ export function ProjectGallery({ media, projectTitle }: { media: ProjectMedia[];
                     />
                   </div>
                 )}
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                   <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-sv-paper/90">
                     {m.title || ""}
                   </span>
                   {m.kind === "video" ? (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black/30 backdrop-blur transition-all duration-300 group-hover:border-sv-red-bright group-hover:bg-sv-red">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/40 bg-black/30 transition-colors duration-300 group-hover:border-sv-red-bright group-hover:bg-sv-red">
                       <PlayIcon />
                     </span>
                   ) : null}
@@ -156,13 +156,15 @@ function Lightbox({
     >
       <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-6">
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-sv-paper/70">
-          {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+          <span className="tabular-nums">
+            {index + 1} / {items.length}
+          </span>
           {item.title ? <span className="ml-4 text-sv-paper">{item.title}</span> : null}
         </p>
         <button
           type="button"
           onClick={onClose}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-sv-paper transition-colors hover:border-sv-red-bright hover:bg-sv-red"
+          className="flex h-11 w-11 items-center justify-center border border-white/20 text-sv-paper transition-colors hover:border-sv-red-bright hover:bg-sv-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sv-red-bright"
           aria-label="Schließen"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
@@ -213,7 +215,7 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => v
       onClick={onClick}
       aria-label={side === "left" ? "Vorheriges Medium" : "Nächstes Medium"}
       className={cn(
-        "absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-sv-paper transition-colors hover:border-sv-red-bright hover:bg-sv-red sm:flex",
+        "absolute top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-white/20 text-sv-paper transition-colors hover:border-sv-red-bright hover:bg-sv-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sv-red-bright sm:flex",
         side === "left" ? "left-4" : "right-4",
       )}
     >

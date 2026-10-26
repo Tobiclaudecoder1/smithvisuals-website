@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/site/motion";
-import { ButtonLink, Container, CtaBand, Eyebrow } from "@/components/smith/ui";
+import { ButtonLink, Container, CtaBand } from "@/components/smith/ui";
 import { ProjectGallery } from "@/components/smith/project-gallery";
 import { ProjectCard } from "@/components/smith/project-card";
+import { ArrowIcon } from "@/components/smith/loop-video";
 import { getPortfolio } from "@/lib/site/portfolio";
 import { buildMetadata, getPageSeo } from "@/lib/seo/get-page-seo";
 
@@ -43,8 +44,9 @@ export default async function ProjectPage({ params }: Params) {
   const next = portfolio.projects[(index + 1) % portfolio.projects.length];
   const others = portfolio.projects.filter((p) => p.slug !== project.slug && p.slug !== next?.slug).slice(0, 3);
 
+  // Kunde nur, wenn er nicht schon im Titel steht (z. B. „Berufskolleg Bleibergquelle").
   const facts = [
-    { label: "Kunde", value: project.client },
+    { label: "Kunde", value: project.client === project.title ? "" : project.client },
     { label: "Kategorie", value: project.category },
     { label: "Jahr", value: project.year },
   ].filter((f) => f.value);
@@ -52,15 +54,18 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <article>
       <header className="relative flex min-h-[88svh] items-end overflow-hidden">
-        <Image src={project.cover} alt="" fill priority sizes="100vw" className="scale-105 object-cover opacity-60 blur-[2px]" />
+        <Image src={project.cover} alt="" fill priority sizes="100vw" className="object-cover opacity-55" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,9,0.7)_0%,rgba(6,7,9,0.35)_40%,#060709_100%)]" />
         <Container className="relative pb-16 pt-40 sm:pb-24">
           <Reveal>
-            <Link href="/portfolio" className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-sv-paper/60 transition-colors hover:text-sv-paper">
-              ← Portfolio
+            <Link
+              href="/portfolio"
+              className="inline-flex min-h-11 items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-sv-paper/70 transition-colors hover:text-sv-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sv-red-bright"
+            >
+              <ArrowIcon className="rotate-180" />
+              Portfolio
             </Link>
-            <Eyebrow className="mt-10">{project.category}</Eyebrow>
-            <h1 className="mt-5 text-[clamp(4rem,12vw,11rem)] leading-[0.85] text-sv-paper">{project.title}</h1>
+            <h1 className="mt-8 text-[clamp(4rem,12vw,11rem)] leading-[0.85] text-sv-paper">{project.title}</h1>
             {project.tagline ? (
               <p className="mt-6 font-league text-3xl uppercase text-sv-red-bright sm:text-5xl">{project.tagline}</p>
             ) : null}
@@ -117,15 +122,15 @@ export default async function ProjectPage({ params }: Params) {
 
       {next && next.slug !== project.slug ? (
         <section className="border-t border-sv-line">
-          <Link href={`/portfolio/${next.slug}`} className="group relative block overflow-hidden">
-            <Image src={next.cover} alt="" fill sizes="100vw" className="object-cover opacity-30 transition-all duration-[1.2s] group-hover:scale-105 group-hover:opacity-50" />
+          <Link href={`/portfolio/${next.slug}`} className="group relative block overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-sv-red-bright">
+            <Image src={next.cover} alt="" fill sizes="100vw" className="object-cover opacity-30 transition-[transform,opacity] duration-[1.2s] group-hover:scale-105 group-hover:opacity-50 group-focus-visible:opacity-50" />
             <Container className="relative flex flex-col gap-4 py-24 sm:flex-row sm:items-end sm:justify-between sm:py-36">
               <div>
-                <Eyebrow>Nächstes Projekt</Eyebrow>
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-sv-paper/70">Nächstes Projekt</p>
                 <p className="mt-5 font-league text-[clamp(3.5rem,10vw,9rem)] uppercase leading-[0.85] text-sv-paper">{next.title}</p>
               </div>
-              <span aria-hidden className="flex h-20 w-20 items-center justify-center rounded-full border border-sv-paper/30 text-2xl text-sv-paper transition-all duration-500 group-hover:border-sv-red group-hover:bg-sv-red">
-                →
+              <span aria-hidden className="flex h-20 w-20 shrink-0 items-center justify-center border border-sv-paper/30 text-sv-paper transition-colors duration-500 group-hover:border-sv-red group-hover:bg-sv-red">
+                <ArrowIcon className="h-6 w-6" />
               </span>
             </Container>
           </Link>
@@ -135,7 +140,7 @@ export default async function ProjectPage({ params }: Params) {
       {others.length > 1 ? (
         <section className="border-t border-sv-line py-24">
           <Container>
-            <Eyebrow>Weitere Arbeiten</Eyebrow>
+            <h2 className="text-[clamp(2.5rem,5vw,4rem)] text-sv-paper">Weitere Arbeiten</h2>
             <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((p) => (
                 <li key={p.slug}>

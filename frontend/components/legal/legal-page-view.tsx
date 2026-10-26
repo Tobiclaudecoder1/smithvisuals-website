@@ -35,12 +35,12 @@ export default function LegalPageView({ page, lang }: Props) {
   return (
     // lang: the EN legal routes are standalone translations outside the LOCALES
     // machinery, so the document is <html lang="de"> — mark the switch here.
-    <main lang={lang} className="mx-auto w-full max-w-4xl px-6 pt-36 pb-24">
-      <article className="space-y-6">
-        <header className="flex items-start justify-between gap-4">
-          <div className="space-y-2">
-            <h1 className="text-5xl sm:text-7xl">{title}</h1>
-            <p className="text-xs text-muted-foreground">
+    <main lang={lang} className="mx-auto w-full max-w-4xl px-5 pt-36 pb-24 sm:px-8 sm:pt-44">
+      <article>
+        <header className="flex items-start justify-between gap-6 border-b border-sv-line pb-8">
+          <div>
+            <h1 className="text-[clamp(3rem,9vw,5.5rem)] text-sv-paper">{title}</h1>
+            <p className="mt-4 text-xs text-sv-dim">
               {lang === "de" ? "Zuletzt aktualisiert" : "Last updated"}:{" "}
               {new Date(page.updated_at).toLocaleDateString(
                 lang === "de" ? "de-DE" : "en-GB",
@@ -52,7 +52,7 @@ export default function LegalPageView({ page, lang }: Props) {
           {otherActive && otherHref ? (
             <Link
               href={otherHref}
-              className="shrink-0 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="mt-2 shrink-0 border border-sv-line px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-sv-dim transition-colors hover:border-sv-paper hover:text-sv-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sv-red-bright"
             >
               {otherLang === "de" ? "Deutsch" : "English"}
             </Link>
@@ -60,7 +60,13 @@ export default function LegalPageView({ page, lang }: Props) {
         </header>
 
         <div
-          className="sv-legal prose prose-sm prose-invert max-w-none"
+          className={[
+            // Kein Typography-Plugin installiert: die Rhythmik des Legal-HTML steht hier.
+            "sv-legal mt-12 max-w-[68ch] text-base leading-relaxed",
+            "[&_h2]:mb-3 [&_h2]:scroll-mt-28 [&_h2]:text-[clamp(1.75rem,3vw,2.5rem)] [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-2xl",
+            "[&_p+p]:mt-4 [&_section]:mb-12 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-5",
+            "[&_a]:underline [&_a]:underline-offset-4 [&_a]:break-words",
+          ].join(" ")}
           // Freies HTML aus dem Legal-Editor, gerendert fuer jeden Besucher.
           // Frueher war das vertretbar, weil nur Admins dorthin kamen; mit
           // `content.manage` als eigener Rolle ist es das nicht mehr — ein

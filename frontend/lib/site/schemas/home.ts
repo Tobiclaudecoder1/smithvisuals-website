@@ -26,7 +26,6 @@ export const HOME_SCHEMA: PageSchema = {
     }),
   }),
   work: group(30, "Ausgewählte Arbeiten", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     lead: longtext(30, "Text"),
     linkLabel: text(40, "Beschriftung Link zum Portfolio"),
@@ -35,20 +34,17 @@ export const HOME_SCHEMA: PageSchema = {
     }),
   }, { description: "Die Projekte selbst kommen aus der Seite „Portfolio“ (Häkchen „Auf der Startseite“)." }),
   intro: group(40, "Vorstellung", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     text: longtext(30, "Text"),
     imageSrc: image(40, "Bild"),
     imageAlt: text(50, "Bildbeschreibung", { advanced: true }),
-    stats: repeater(60, "Kennzahlen", "label", {
-      value: text(10, "Zahl"),
-      label: text(20, "Bezeichnung"),
-    }),
   }),
   services: group(50, "Leistungen", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
-    lead: longtext(30, "Text"),
+    lead: longtext(30, "Kurzbeschreibung für den Chat", {
+      description: "Steht nicht auf der Seite. Der Chat-Assistent antwortet damit auf „Was produzierst du?“.",
+      advanced: true,
+    }),
     items: repeater(40, "Leistungen", "title", {
       title: text(10, "Titel"),
       text: longtext(20, "Beschreibung"),
@@ -58,9 +54,7 @@ export const HOME_SCHEMA: PageSchema = {
     }),
   }),
   testimonials: group(60, "Kundenstimmen", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
-    lead: longtext(30, "Text"),
     items: repeater(40, "Stimmen", "author", {
       quote: longtext(10, "Zitat"),
       author: text(20, "Name / Firma"),
@@ -69,12 +63,11 @@ export const HOME_SCHEMA: PageSchema = {
     }),
   }),
   process: group(70, "Ablauf", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     steps: repeater(30, "Schritte", "title", {
       title: text(10, "Schritt"),
       text: longtext(20, "Beschreibung"),
     }),
   }),
-  cta: ctaGroup(80, true),
+  cta: ctaGroup(80),
 };

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/site/portfolio-content";
 import { HoverVideo } from "./hover-video";
-import { ArrowIcon, trackPointer } from "./loop-video";
+import { trackPointer } from "./loop-video";
 
 /** Projektkachel: Titelbild mit Vorschau-Loop, darunter Kategorie und Titel. */
 export function ProjectCard({
@@ -15,8 +15,6 @@ export function ProjectCard({
   className,
 }: {
   project: Project;
-  /** Veraltet: früher die Kachelnummer, wird nicht mehr angezeigt. */
-  index?: number;
   aspect?: string;
   sizes?: string;
   priority?: boolean;
@@ -41,14 +39,8 @@ export function ProjectCard({
           className={cn("w-full", aspect)}
           imageClassName="group-hover:scale-[1.04]"
         />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/10" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         <span aria-hidden className="sv-spot" />
-        <span className="absolute right-4 top-4 border border-sv-paper/30 bg-black/30 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-sv-paper/90 backdrop-blur">
-          {project.discipline === "foto" ? "Foto" : "Video"}
-        </span>
-        <span className="absolute inset-x-4 bottom-4 flex translate-y-2 items-center justify-between text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-sv-paper opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          Projekt ansehen <ArrowIcon />
-        </span>
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>

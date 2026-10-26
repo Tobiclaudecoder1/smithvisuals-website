@@ -22,11 +22,11 @@ export type Package = {
 };
 
 export type LeistungenContent = {
-  hero: { eyebrow: string; title: string; lead: string };
+  hero: { title: string; lead: string };
   disciplines: Discipline[];
-  packages: { eyebrow: string; title: string; lead: string; ctaLabel: string; items: Package[]; note: string };
-  why: { eyebrow: string; title: string; items: { title: string; text: string }[] };
-  gear: { eyebrow: string; title: string; items: string[] };
+  packages: { title: string; lead: string; ctaLabel: string; items: Package[]; note: string };
+  why: { title: string; items: { title: string; text: string }[] };
+  gear: { title: string; items: string[] };
   cta: { title: string; lead: string; label: string; href: string };
 };
 
@@ -34,7 +34,6 @@ const M = "/media/projekte";
 
 export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
   hero: {
-    eyebrow: "Leistungen",
     title: "Content, der für jede Plattform sitzt.",
     lead: "Ob Commercial, Imagefilm oder Produktfotografie: du bekommst schnittfertige Videos und druckreife Bilder, pünktlich zum vereinbarten Termin.",
   },
@@ -42,8 +41,8 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
     {
       anchor: "social-media",
       title: "Social Media Content",
-      lead: "TikToks, Reels und Karussells, die hängen bleiben. Strategisch fundierter Content, der organische Reichweite aufbaut und deine Marke im Feed wiedererkennbar macht.",
-      bullets: ["Short-Form-Videos 9:16", "Hooks, Skript & Shotlist", "Untertitel & Motion Graphics", "Posting-Strategie auf Wunsch"],
+      lead: "TikToks, Reels und Karussells, die hängen bleiben. Strategisch fundierter Content, der organische Reichweite aufbaut.",
+      bullets: ["Hooks, Skript & Shotlist", "Untertitel & Motion Graphics", "Posting-Strategie auf Wunsch"],
       mediaKind: "video",
       mediaSrc: `${M}/noroo/tracksuit-gruen-preview.mp4`,
       posterSrc: `${M}/noroo/tracksuit-gruen.webp`,
@@ -51,8 +50,8 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
     {
       anchor: "videografie",
       title: "Videografie",
-      lead: "Cineastische Imagefilme, High-End-Testimonials, Aftermovies und Drohnenaufnahmen, die Emotionen wecken und Vertrauen schaffen. Ideal für Schulen, Akademien und Unternehmen, die neue Talente gewinnen wollen.",
-      bullets: ["Imagefilme & Recruiting-Videos", "Interviews & Testimonials", "Event-Aftermovies", "Drohnen- & Air-to-Air-Aufnahmen"],
+      lead: "Cineastische Imagefilme, High-End-Testimonials und Drohnenaufnahmen, die Emotionen wecken und Vertrauen schaffen.",
+      bullets: ["Recruiting-Videos für Schulen & Akademien", "Event-Aftermovies", "Air-to-Air-Aufnahmen"],
       mediaKind: "video",
       mediaSrc: `${M}/events/live-music-preview.mp4`,
       posterSrc: `${M}/events/live-music.webp`,
@@ -60,17 +59,16 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
     {
       anchor: "fotografie",
       title: "Foto-Shootings",
-      lead: "Produkt-, Lifestyle- und Corporate-Shootings, druckreif geliefert und abgestimmt auf Web, Print und Social. Auf Wunsch direkt beim selben Drehtermin.",
-      bullets: ["Produktfotografie", "Team- & Business-Portraits", "Location & Architektur", "Retusche & Farbabgleich"],
+      lead: "Produkt-, Lifestyle- und Corporate-Shootings, abgestimmt auf Web, Print und Social. Auf Wunsch beim selben Drehtermin.",
+      bullets: ["Team- & Business-Portraits", "Retusche & Farbabgleich"],
       mediaKind: "image",
       mediaSrc: `${M}/aat-flugschule/dsc00503.webp`,
       posterSrc: "",
     },
   ],
   packages: {
-    eyebrow: "Content-Pakete",
-    title: "Drei Wege zu deinem Content",
-    lead: "Jedes Paket wird individuell auf Kunde und Branche zugeschnitten. Die Pakete geben den Rahmen vor, das Angebot machen wir gemeinsam.",
+    title: "Content-Pakete",
+    lead: "Jedes Paket schneide ich auf dich und deine Branche zu.",
     ctaLabel: "Anfragen",
     items: [
       {
@@ -86,7 +84,7 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
           "Optimiert für 2 Plattformen nach Wahl",
           "Lieferzeit ca. 1 Woche",
         ],
-        photoAddon: "Foto-Add-on: professionelle Fotografie beim selben Drehtermin.",
+        photoAddon: "Foto-Add-on: Fotos beim selben Drehtermin, kein zusätzlicher Termin nötig.",
       },
       {
         name: "Pro",
@@ -102,7 +100,7 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
           "Content-Beratung inklusive",
           "Lieferzeit ca. 1–2 Wochen",
         ],
-        photoAddon: "Foto-Add-on: professionelle Fotografie beim selben Drehtermin.",
+        photoAddon: "Foto-Add-on: Fotos beim selben Drehtermin, kein zusätzlicher Termin nötig.",
       },
       {
         name: "Premium",
@@ -118,31 +116,26 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
           "Priorisierte Lieferzeit, Express möglich",
           "Feste Ansprechperson",
         ],
-        photoAddon: "Professionelles Foto-Paket bereits inklusive.",
+        photoAddon: "Foto-Paket bereits inklusive.",
       },
     ],
-    note: "Alle Preise auf Anfrage. Im kostenlosen Erstgespräch klären wir, welches Paket zu deinem Ziel passt.",
+    note: "Alle Preise auf Anfrage.",
   },
   why: {
-    eyebrow: "Warum Smith Visuals",
-    title: "Kino-Qualität ohne Agentur-Overhead",
+    title: "Warum Smith Visuals",
     items: [
-      { title: "Kino-taugliches Equipment", text: "Sony A7V & ZV-E1, GM-Objektive, DJI-Gimbal und Drohne." },
       { title: "Farbgenaue Postproduktion", text: "Schnitt und Color Grading in DaVinci Resolve, Sounddesign inklusive." },
       { title: "Branchenübergreifend", text: "Von Fahrschulen und Berufskollegs bis zu Premium-Marken und Juwelieren." },
-      { title: "Ein fester Ansprechpartner", text: "Von Konzept bis Delivery: eine Person, die dein Projekt kennt." },
-      { title: "Für jede Plattform", text: "YouTube, TikTok, Instagram, LinkedIn: jedes Format richtig ausgespielt." },
-      { title: "Planbar und pünktlich", text: "Feste Korrekturschleifen und klare Lieferzeiten statt offener Enden." },
+      { title: "Ein fester Ansprechpartner", text: "Von Konzept bis Delivery sprichst du mit mir, nicht mit einer Agentur." },
     ],
   },
   gear: {
-    eyebrow: "Setup",
-    title: "Womit gedreht wird",
+    title: "Womit ich drehe",
     items: ["Sony A7V", "Sony ZV-E1", "Sony G-Master-Objektive", "DJI Gimbal", "DJI Drohne", "DaVinci Resolve"],
   },
   cta: {
     title: "Welches Paket passt zu dir?",
-    lead: "Schreib mir kurz, worum es geht. Ich melde mich schnellstmöglich mit einem Vorschlag zurück.",
+    lead: "Schreib mir kurz, worum es geht. Ich melde mich mit einem Vorschlag.",
     label: "Erstgespräch anfragen",
     href: "/kontakt",
   },

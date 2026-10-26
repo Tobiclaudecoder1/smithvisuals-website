@@ -3,7 +3,6 @@ import { ctaGroup, group, image, imageList, longtext, repeater, text, textList }
 
 export const UEBER_MICH_SCHEMA: PageSchema = {
   hero: group(10, "Kopfbereich", {
-    eyebrow: text(10, "Über-Zeile"),
     titleLine1: text(20, "Headline, Zeile 1"),
     titleLine2: text(30, "Headline, Zeile 2", { description: "Erscheint in Rot." }),
     signature: text(40, "Name", { description: "Steht wie eine Signatur unter der Headline." }),
@@ -12,12 +11,10 @@ export const UEBER_MICH_SCHEMA: PageSchema = {
     imageAlt: text(70, "Bildbeschreibung", { advanced: true }),
   }),
   story: group(20, "Story", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
-    paragraphs: textList(30, "Absätze"),
+    paragraphs: textList(30, "Absätze", { description: "Der erste Absatz steht groß, die weiteren darunter." }),
   }),
   values: group(30, "Arbeitsweise", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     items: repeater(30, "Punkte", "title", {
       title: text(10, "Titel"),
@@ -25,7 +22,6 @@ export const UEBER_MICH_SCHEMA: PageSchema = {
     }),
   }),
   herzensprojekt: group(40, "Herzensprojekt (YouTube)", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     text: longtext(30, "Text"),
     youtubeId: text(40, "YouTube-ID", {
@@ -34,9 +30,8 @@ export const UEBER_MICH_SCHEMA: PageSchema = {
     posterSrc: image(50, "Vorschaubild", { description: "Wird statt des YouTube-Bildes gezeigt, bis jemand abspielt." }),
   }),
   set: group(50, "Am Set (Galerie)", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
-    lead: longtext(30, "Text"),
+    lead: longtext(30, "Text", { description: "Optional." }),
     images: imageList(40, "Bilder"),
     instagramLabel: text(50, "Beschriftung Instagram-Link"),
   }),

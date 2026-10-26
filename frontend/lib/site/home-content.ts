@@ -34,19 +34,13 @@ export type HomeContent = {
     rotatingWords: string[];
   };
   clients: { eyebrow: string; items: ClientLogo[] };
-  work: { eyebrow: string; title: string; lead: string; linkLabel: string; moreTitle: string };
-  intro: {
-    eyebrow: string;
-    title: string;
-    text: string;
-    imageSrc: string;
-    imageAlt: string;
-    stats: { value: string; label: string }[];
-  };
-  services: { eyebrow: string; title: string; lead: string; items: HomeService[] };
-  testimonials: { eyebrow: string; title: string; lead: string; items: Testimonial[] };
-  process: { eyebrow: string; title: string; steps: ProcessStep[] };
-  cta: { eyebrow: string; title: string; lead: string; label: string; href: string };
+  work: { title: string; lead: string; linkLabel: string; moreTitle: string };
+  intro: { title: string; text: string; imageSrc: string; imageAlt: string };
+  /** `lead` steht nicht auf der Startseite, sondern dient dem Chat-Assistenten als Antwort auf „Was produzierst du?“. */
+  services: { title: string; lead: string; items: HomeService[] };
+  testimonials: { title: string; items: Testimonial[] };
+  process: { title: string; steps: ProcessStep[] };
+  cta: { title: string; lead: string; label: string; href: string };
 };
 
 const K = "/media/kunden";
@@ -56,7 +50,7 @@ export const HOME_DEFAULTS: HomeContent = {
     eyebrow: "Videografie & Fotografie · Köln · Bonn · NRW",
     titleLine1: "Cinematic Visuals",
     titleLine2: "for Modern Brands",
-    lead: "Cineastische Videos und hochwertige Fotos für Unternehmen, Marken und Kreative. Von der Idee über den Dreh bis zum fertigen Schnitt.",
+    lead: "Cineastische Videos und hochwertige Fotos für Unternehmen, Marken und Kreative.",
     primaryLabel: "Projekt starten",
     primaryHref: "/kontakt",
     secondaryLabel: "Arbeiten ansehen",
@@ -66,7 +60,7 @@ export const HOME_DEFAULTS: HomeContent = {
     rotatingWords: ["Imagefilme", "Reels", "Aftermovies", "Produktfotos", "Drohnenflüge"],
   },
   clients: {
-    eyebrow: "Marken, die mir vertrauen",
+    eyebrow: "Kunden",
     items: [
       { name: "Advanced Aviation Training", logo: `${K}/aat-logo.svg`, href: "https://advanced-aviation.de/" },
       { name: "Velten & Tönnies Juweliere", logo: `${K}/velten-toennies.webp`, href: "https://www.velten-toennies-juweliere.de/" },
@@ -85,28 +79,20 @@ export const HOME_DEFAULTS: HomeContent = {
     ],
   },
   work: {
-    eyebrow: "Ausgewählte Arbeiten",
-    title: "Bilder, die bleiben.",
-    lead: "Vom Air-to-Air-Shooting über der Rheinebene bis zum Reel für eine Streetwear-Marke: ein Auszug aus den letzten Produktionen.",
+    title: "Ausgewählte Arbeiten",
+    lead: "Vom Air-to-Air-Dreh über der Rheinebene bis zum Reel für eine Streetwear-Marke.",
     linkLabel: "Alle Projekte",
     moreTitle: "Weitere Arbeiten",
   },
   intro: {
-    eyebrow: "Smith Visuals",
     title: "Ein Ansprechpartner. Von der Idee bis zur Übergabe.",
-    text: "Hinter Smith Visuals steht Tobiasz Smith, Videograf und Fotograf aus dem Raum Köln/Bonn. Ich plane, drehe, schneide und grade selbst. Dadurch bleibt die Handschrift vom ersten Storyboard bis zum letzten Frame dieselbe, und du hast genau einen Menschen, der dein Projekt kennt.",
+    text: "Ich bin Tobiasz Smith, Videograf und Fotograf aus dem Raum Köln/Bonn. Ich plane, drehe, schneide und grade selbst. Vom ersten Storyboard bis zum letzten Frame sprichst du mit derselben Person.",
     imageSrc: "/media/about/portrait.webp",
     imageAlt: "Tobiasz Smith mit Kamera und Gimbal",
-    stats: [
-      { value: "14+", label: "Marken & Institutionen" },
-      { value: "3", label: "Drehtage Air-to-Air" },
-      { value: "8", label: "Imagefilme an einem Tag" },
-    ],
   },
   services: {
-    eyebrow: "Leistungen",
     title: "Was ich für dich produziere",
-    lead: "Drei Disziplinen, eine Bildsprache. Jedes Paket wird individuell auf Marke und Branche zugeschnitten.",
+    lead: "Social-Media-Content, Videografie und Foto-Shootings. Jedes Paket stimme ich auf Marke und Branche ab.",
     items: [
       {
         title: "Social Media Content",
@@ -132,48 +118,46 @@ export const HOME_DEFAULTS: HomeContent = {
     ],
   },
   testimonials: {
-    eyebrow: "Kundenstimmen",
     title: "Vom Fitnessstudio bis zur Flugschule.",
-    lead: "Marken aus den unterschiedlichsten Branchen vertrauen auf Smith Visuals.",
     items: [
       {
         quote:
-          "Smith Visuals hat für uns am Flugplatz Bonn-Hangelar ein komplettes visuelles Konzept umgesetzt: drei volle Drehtage mit Imagefilm, Hero-Video und sämtlichen Fotos, die heute unsere Website prägen. Besonders beeindruckend waren die Air-to-Air-Aufnahmen, technisch und logistisch eine echte Herausforderung, die perfekt gemeistert wurde.",
+          "Smith Visuals hat für uns am Flugplatz Bonn-Hangelar ein komplettes visuelles Konzept umgesetzt, ein großes Projekt mit drei vollen Drehtagen, das den Imagefilm, das Hero-Video sowie sämtliche Fotos umfasste, die heute unsere gesamte Website prägen. Besonders beeindruckend waren die Air-to-Air-Aufnahmen, bei denen aus einem Flugzeug heraus ein anderes im Flug gefilmt und fotografiert wurde, technisch und logistisch eine echte Herausforderung, die perfekt gemeistert wurde.",
         author: "Advanced Aviation Training",
         company: "Flugschule · Bonn-Hangelar",
         logo: `${K}/aat-logo.svg`,
       },
       {
         quote:
-          "Gerade bei hochwertigen Produkten wie unseren Luxusuhren und unserem Brillantschmuck kommt es auf Präzision und ein gutes Gespür für Details an. Genau das bringt Toby jedes Mal mit. Für uns ist Smith Visuals ein verlässlicher Partner.",
+          "Gerade bei hochwertigen Produkten wie unseren Luxusuhren und unserem Brillantschmuck kommt es auf Präzision und ein gutes Gespür für Details an, genau das bringt Toby jedes Mal mit. Die Videos setzen unsere Stücke stilvoll und hochwertig in Szene, ganz im Sinne unserer Marke.",
         author: "Velten & Tönnies",
         company: "Juweliere",
         logo: `${K}/velten-toennies.webp`,
       },
       {
         quote:
-          "Smith Visuals hat für uns alles von der Planung über die Struktur bis hin zum Skript übernommen und die Dreharbeiten souverän geleitet. Die Videos haben auf Instagram deutlich mehr Reichweite gebracht und unsere Online-Präsenz spürbar gestärkt.",
+          "Smith Visuals hat für uns alles von der Planung über die Struktur bis hin zum Skript selbstständig übernommen und die Dreharbeiten bei uns in Bonn souverän geleitet. […] Die Videos haben auf Instagram deutlich mehr Reichweite gebracht und unsere Online-Präsenz spürbar gestärkt.",
         author: "SG8 Drive",
         company: "Fahrschule · Bonn",
         logo: `${K}/sg8-drive.webp`,
       },
       {
         quote:
-          "Einen ganzen Drehtag von acht Stunden übernommen und in dieser Zeit acht Imagefilme professionell umgesetzt. Strukturierter Ablauf, durchdachtes Setup, reibungslose Produktion. Wir können Smith Visuals uneingeschränkt weiterempfehlen.",
+          "Smith Visuals hat einen ganzen Drehtag von acht Stunden bei uns übernommen und in dieser Zeit acht Imagefilme professionell umgesetzt. Von der ersten Minute an war der Ablauf strukturiert, das technische Setup durchdacht und die gesamte Produktion lief reibungslos ab.",
         author: "Berufskolleg Bleibergquelle",
         company: "Schule",
         logo: `${K}/berufskolleg-bleibergquelle.webp`,
       },
       {
         quote:
-          "Toby hat ein sehr gutes Auge für Details und setzt unsere Produkte und unsere Marke jedes Mal genau richtig in Szene. Smith Visuals ist mittlerweile ein fester Bestandteil unserer Content-Produktion.",
+          "Toby hat ein sehr gutes Auge für Details und setzt unsere Produkte und unsere Marke jedes Mal genau richtig in Szene. Der gesamte Prozess ist unkompliziert und macht einfach Spaß, von der Planung bis zum fertigen Video läuft alles reibungslos.",
         author: "Maya House of Beauty",
         company: "Beauty",
         logo: `${K}/maya.svg`,
       },
       {
         quote:
-          "Die Produktfotos für unsere Skincare-Linie waren professionell in Szene gesetzt. Auch zwei Jahre später nutzen wir sie noch, weil sie zeitlos und hochwertig sind.",
+          "Vor etwa zwei Jahren haben wir mit Smith Visuals zusammengearbeitet, um hochwertige Produktfotos für unsere Skincare-Linie umzusetzen. […] Auch heute noch nutzen wir diese Fotos, da sie zeitlos und hochwertig sind.",
         author: "Lenimor",
         company: "Skin Care",
         logo: "",
@@ -181,21 +165,19 @@ export const HOME_DEFAULTS: HomeContent = {
     ],
   },
   process: {
-    eyebrow: "Ablauf",
-    title: "In sechs Schritten zum fertigen Film",
+    title: "Ablauf",
     steps: [
       { title: "Erstgespräch", text: "Kostenlos und unverbindlich: Ziel, Zielgruppe, Kanäle, Budget." },
       { title: "Konzept & Storyboard", text: "Idee, Skript und Shotlist, damit am Drehtag jede Minute sitzt." },
       { title: "Produktion", text: "Dreh mit Sony A7V & ZV-E1, GM-Objektiven, Gimbal und Drohne." },
       { title: "Editing & Sound", text: "Schnitt, Color Grading in DaVinci Resolve, Sounddesign, Untertitel." },
-      { title: "Feedback & Revision", text: "Feste Korrekturschleifen, klar abgestimmt statt endlos." },
+      { title: "Feedback & Revision", text: "Je nach Paket ein bis drei Korrekturschleifen." },
       { title: "Finale Übergabe", text: "Optimiert für jede Plattform, pünktlich zum vereinbarten Termin." },
     ],
   },
   cta: {
-    eyebrow: "Projekt starten",
     title: "Genug gelesen.",
-    lead: "Lass uns gemeinsam etwas Großes kreieren. Erzähl mir von deiner Idee, und wir bringen sie auf die Leinwand.",
+    lead: "Erzähl mir von deiner Idee, und wir bringen sie auf die Leinwand.",
     label: "Kostenloses Erstgespräch",
     href: "/kontakt",
   },

@@ -3,7 +3,6 @@ import { bool, ctaGroup, group, image, longtext, repeater, select, text, textLis
 
 export const PORTFOLIO_SCHEMA: PageSchema = {
   hero: group(10, "Kopfbereich", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     lead: longtext(30, "Einleitung"),
   }),
@@ -19,7 +18,7 @@ export const PORTFOLIO_SCHEMA: PageSchema = {
       { value: "foto", label: "Foto" },
     ], { description: "Filter auf der Portfolio-Seite." }),
     year: text(60, "Jahr"),
-    tagline: text(70, "Claim", { description: "Ein Satz, erscheint groß auf der Projektseite." }),
+    tagline: text(70, "Claim", { description: "Ein Satz, erscheint groß auf der Projektseite. Leer lassen, wenn die Beschreibung reicht." }),
     summary: longtext(80, "Beschreibung"),
     services: textList(90, "Leistungen im Projekt"),
     featured: bool(100, "Auf der Startseite", { description: "Zeigt das Projekt unter „Ausgewählte Arbeiten“." }),

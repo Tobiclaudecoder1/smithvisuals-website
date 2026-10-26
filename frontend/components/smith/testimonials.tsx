@@ -60,18 +60,9 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         <blockquote className="mt-2 text-[clamp(1.35rem,2.6vw,2.15rem)] font-light leading-[1.35] text-sv-paper">
           {current.quote}
         </blockquote>
-        <figcaption className="mt-10 flex items-center gap-5">
-          <span className="flex gap-1 text-sv-red-bright" aria-label="5 von 5 Sternen">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <svg key={i} viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-                <path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z" />
-              </svg>
-            ))}
-          </span>
-          <span>
-            <span className="block text-sm font-semibold uppercase tracking-[0.16em] text-sv-paper">{current.author}</span>
-            {current.company ? <span className="block text-sm text-sv-dim">{current.company}</span> : null}
-          </span>
+        <figcaption className="mt-10">
+          <span className="block text-sm font-semibold uppercase tracking-[0.16em] text-sv-paper">{current.author}</span>
+          {current.company ? <span className="block text-sm text-sv-dim">{current.company}</span> : null}
         </figcaption>
       </motion.figure>
         </AnimatePresence>

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/site/motion";
 import PageSectionsRenderer from "@/components/site/page-sections-renderer";
 import ContactForm from "@/components/contact/contact-form";
-import { Container, Eyebrow, PageHero } from "@/components/smith/ui";
+import { ArrowIcon } from "@/components/smith/chat/chat-icons";
+import { Container, PageHero } from "@/components/smith/ui";
 import { getContactFormByKey } from "@/lib/contact/repository";
 import { normalizeContactFormKey } from "@/lib/contact/utils";
 import { getPageDefaults } from "@/lib/page-builder/props-store";
@@ -11,6 +12,9 @@ import { KONTAKT_DEFAULTS } from "@/lib/site/kontakt-content";
 import { mergeContent } from "@/lib/site/merge-content";
 import { PAGE_SECTION_DEFS } from "@/lib/site/page-sections";
 import { buildMetadata, getPageSeo } from "@/lib/seo/get-page-seo";
+
+// Kleine Feldbeschriftung (Kanal, Einsatzgebiet, Studio), eine Definition für alle.
+const LABEL = "block text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-sv-dim";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeo("/kontakt");
@@ -42,13 +46,13 @@ export default async function KontaktPage({ searchParams }: { searchParams: Prom
   ].filter((ch) => ch.href.trim() && ch.value.trim());
 
   const sections: Record<string, React.ReactNode> = {
-    hero: <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />,
+    hero: <PageHero title={c.hero.title} lead={c.hero.lead} />,
     form: (
       <section className="py-16 sm:py-24">
         <Container className="grid gap-16 lg:grid-cols-[1fr_1.35fr] lg:gap-24">
           <Reveal>
             <h2 className="text-6xl text-sv-paper">{c.direct.title}</h2>
-            <p className="mt-4 text-sv-dim">{c.direct.text}</p>
+            {c.direct.text.trim() ? <p className="mt-4 text-sv-dim">{c.direct.text}</p> : null}
             <ul className="mt-10 border-t border-sv-line">
               {channels.map((ch) => (
                 <li key={ch.label} className="border-b border-sv-line">
@@ -59,11 +63,11 @@ export default async function KontaktPage({ searchParams }: { searchParams: Prom
                     className="group flex items-center justify-between gap-6 py-6"
                   >
                     <span>
-                      <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-sv-dim">{ch.label}</span>
+                      <span className={LABEL}>{ch.label}</span>
                       <span className="mt-1 block text-xl text-sv-paper transition-colors group-hover:text-sv-red-bright sm:text-2xl">{ch.value}</span>
                     </span>
-                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-sv-line text-sv-paper transition-all duration-300 group-hover:border-sv-red group-hover:bg-sv-red">
-                      →
+                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-sv-line text-sv-paper transition-[background-color,border-color] duration-300 group-hover:border-sv-red group-hover:bg-sv-red">
+                      <ArrowIcon className="size-5 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </span>
                   </a>
                 </li>
@@ -71,12 +75,12 @@ export default async function KontaktPage({ searchParams }: { searchParams: Prom
             </ul>
             <div className="mt-12 grid gap-8 sm:grid-cols-2">
               <div>
-                <Eyebrow>{c.hours.title}</Eyebrow>
-                <p className="mt-4 text-sm leading-relaxed text-sv-paper/75">{c.hours.text}</p>
+                <p className={LABEL}>{c.hours.title}</p>
+                <p className="mt-3 text-sm leading-relaxed text-sv-paper/75">{c.hours.text}</p>
               </div>
               <address className="not-italic">
-                <Eyebrow>Studio</Eyebrow>
-                <p className="mt-4 text-sm leading-relaxed text-sv-paper/75">
+                <p className={LABEL}>Studio</p>
+                <p className="mt-3 text-sm leading-relaxed text-sv-paper/75">
                   {s.name} · {s.owner}
                   <br />
                   {s.street}
@@ -89,8 +93,8 @@ export default async function KontaktPage({ searchParams }: { searchParams: Prom
 
           <Reveal delay={100} className="border border-sv-line bg-[#0b0c0f] p-6 sm:p-10">
             {requestedPackage ? (
-              <p className="mb-6 border-l-2 border-sv-red-bright pl-4 text-sm text-sv-paper/80">
-                Anfrage zum Paket <strong className="text-sv-paper">{requestedPackage}</strong>. Nenne es gern im Betreff.
+              <p className="mb-8 border-b border-sv-line pb-6 text-sm text-sv-paper/80">
+                Du fragst zum Paket <strong className="font-semibold text-sv-paper">{requestedPackage}</strong> an. Nenn es kurz im Betreff.
               </p>
             ) : null}
             {template ? (

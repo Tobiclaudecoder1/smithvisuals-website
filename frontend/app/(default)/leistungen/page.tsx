@@ -30,7 +30,7 @@ export default async function LeistungenPage() {
   const c = mergeContent(LEISTUNGEN_DEFAULTS, pageProps);
 
   const sections: Record<string, React.ReactNode> = {
-    hero: <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />,
+    hero: <PageHero title={c.hero.title} lead={c.hero.lead} />,
 
     disciplines: (
       <section className="py-16 sm:py-24">
@@ -43,7 +43,7 @@ export default async function LeistungenPage() {
     packages: (
       <section id="pakete" className="scroll-mt-20 overflow-hidden border-y border-sv-line bg-[#08090b] py-24 sm:py-36">
         <Container>
-          <SectionHeading eyebrow={c.packages.eyebrow} title={c.packages.title} lead={c.packages.lead} />
+          <SectionHeading title={c.packages.title} lead={c.packages.lead} />
           <PackageDeck items={c.packages.items} ctaLabel={c.packages.ctaLabel} />
           {c.packages.note ? (
             <Reveal>
@@ -60,7 +60,7 @@ export default async function LeistungenPage() {
       <section className="py-24 sm:py-36">
         <Container className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHeading eyebrow={c.why.eyebrow} title={c.why.title} />
+            <SectionHeading title={c.why.title} />
           </div>
           <ul className="border-t border-sv-line">
             {c.why.items.map((w) => (
@@ -83,8 +83,7 @@ export default async function LeistungenPage() {
     gear: (
       <section className="overflow-hidden border-y border-sv-line py-14 sm:py-16">
         <Container>
-          <p className="sv-eyebrow">{c.gear.eyebrow}</p>
-          <h2 className="mt-3 text-4xl text-sv-paper">{c.gear.title}</h2>
+          <h2 className="text-4xl text-sv-paper">{c.gear.title}</h2>
         </Container>
         <ul className="sr-only">
           {c.gear.items.map((g) => (

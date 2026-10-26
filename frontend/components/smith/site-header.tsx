@@ -137,11 +137,12 @@ export default function SmithHeader({
                 className="transition-[opacity,transform] duration-500"
                 style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms", opacity: open ? 1 : 0, transform: open ? "none" : "translateY(1rem)" }}
               >
-                <Link href={item.href} className="group flex items-baseline gap-4">
-                  <span className="text-xs font-semibold tracking-[0.2em] text-sv-red-bright">{String(i + 1).padStart(2, "0")}</span>
-                  <span className={cn("font-league text-6xl uppercase leading-[1.05]", isActive(item.href) ? "text-sv-paper" : "text-sv-paper/70 group-hover:text-sv-paper")}>
-                    {item.label}
-                  </span>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn("block font-league text-6xl uppercase leading-[1.05]", isActive(item.href) ? "text-sv-paper" : "text-sv-paper/70 hover:text-sv-paper")}
+                >
+                  {item.label}
                 </Link>
               </li>
             ))}

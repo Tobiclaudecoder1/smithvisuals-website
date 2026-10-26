@@ -75,7 +75,7 @@ export default async function HomePage() {
       <section className="py-24 sm:py-36">
         <Container>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <SectionHeading eyebrow={c.work.eyebrow} title={c.work.title} lead={c.work.lead} />
+            <SectionHeading title={c.work.title} lead={c.work.lead} />
             <Reveal className="shrink-0">
               <ButtonLink href="/portfolio" variant="outline">
                 {c.work.linkLabel}
@@ -95,22 +95,12 @@ export default async function HomePage() {
             <div className="relative mx-auto aspect-[4/5] max-w-xl overflow-hidden bg-black">
               <Image src={c.intro.imageSrc} alt={c.intro.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="scale-[1.35] object-cover object-[50%_75%]" />
             </div>
-            <div aria-hidden className="absolute -bottom-6 -right-6 hidden h-40 w-40 border border-sv-red/60 lg:block" />
           </Reveal>
           <div>
-            <SectionHeading eyebrow={c.intro.eyebrow} title={c.intro.title} />
+            <SectionHeading title={c.intro.title} />
             <Reveal delay={100}>
-              <p className="mt-8 text-base leading-relaxed text-sv-paper/75 sm:text-lg">{c.intro.text}</p>
-              <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-sv-line pt-8">
-                {c.intro.stats.map((s) => (
-                  <div key={s.label}>
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd className="font-league text-6xl leading-none text-sv-paper sm:text-7xl">{s.value}</dd>
-                    <dd className="mt-3 text-xs uppercase tracking-[0.16em] text-sv-dim">{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-12">
+              <p className="mt-8 max-w-xl text-base leading-relaxed text-sv-paper/75 sm:text-lg">{c.intro.text}</p>
+              <div className="mt-10">
                 <ButtonLink href="/ueber-mich" variant="ghost">
                   Mehr über mich
                 </ButtonLink>
@@ -124,7 +114,7 @@ export default async function HomePage() {
     services: (
       <section className="py-24 sm:py-36">
         <Container>
-          <SectionHeading eyebrow={c.services.eyebrow} title={c.services.title} lead={c.services.lead} />
+          <SectionHeading title={c.services.title} />
           <ServicesBento items={services} />
         </Container>
       </section>
@@ -133,7 +123,7 @@ export default async function HomePage() {
     testimonials: (
       <section className="border-y border-sv-line bg-[#08090b] py-24 sm:py-36">
         <Container>
-          <SectionHeading eyebrow={c.testimonials.eyebrow} title={c.testimonials.title} lead={c.testimonials.lead} />
+          <SectionHeading title={c.testimonials.title} />
           <div className="mt-16">
             <Testimonials items={c.testimonials.items} />
           </div>
@@ -144,23 +134,23 @@ export default async function HomePage() {
     process: (
       <section className="py-24 sm:py-36">
         <Container>
-          <SectionHeading eyebrow={c.process.eyebrow} title={c.process.title} />
-          <ol className="mt-16 grid gap-px border border-sv-line bg-sv-line sm:grid-cols-2 lg:grid-cols-3">
-            {c.process.steps.map((step, i) => (
-              <Reveal as="li" key={step.title} delay={(i % 3) * 80} className="group relative bg-sv-ink p-8 transition-colors duration-500 hover:bg-[#0d0f12] sm:p-10">
-                <span className="font-league text-8xl leading-none text-sv-paper/10 transition-colors duration-500 group-hover:text-sv-red/60">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-4xl text-sv-paper">{step.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-sv-dim">{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+            <SectionHeading title={c.process.title} className="lg:sticky lg:top-32 lg:self-start" />
+            {/* Reihenfolge trägt die Liste selbst (<ol>), keine Deko-Nummern. */}
+            <ol className="border-t border-sv-line">
+              {c.process.steps.map((step) => (
+                <Reveal as="li" key={step.title} className="grid gap-2 border-b border-sv-line py-7 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-baseline sm:gap-10 sm:py-9">
+                  <h3 className="text-3xl text-sv-paper sm:text-4xl">{step.title}</h3>
+                  <p className="max-w-prose text-base leading-relaxed text-sv-dim">{step.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
     ),
 
-    cta: <CtaBand eyebrow={c.cta.eyebrow} title={c.cta.title} lead={c.cta.lead} label={c.cta.label} href={c.cta.href} />,
+    cta: <CtaBand title={c.cta.title} lead={c.cta.lead} label={c.cta.label} href={c.cta.href} />,
   };
 
   return (

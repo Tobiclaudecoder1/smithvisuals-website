@@ -24,7 +24,7 @@ export default async function PortfolioPage() {
   const pageProps = (props ?? {}) as Record<string, unknown>;
 
   const sections: Record<string, React.ReactNode> = {
-    hero: <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />,
+    hero: <PageHero title={c.hero.title} lead={c.hero.lead} />,
     projects: (
       <section className="py-16 sm:py-24">
         <Container>

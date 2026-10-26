@@ -407,7 +407,7 @@ export default function ContactForm({
       <CardHeader>
         <CardTitle className={cn("text-2xl", titleClassName)}>{formTitle}</CardTitle>
         <CardDescription className={cn(descriptionClassName)}>
-          {formDescription ?? "Schick uns deine Anfrage."}
+          {formDescription ?? ""}
         </CardDescription>
         {!isAuthenticated && showAuthHint ? (
           <p className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground/80">
@@ -782,7 +782,7 @@ export default function ContactForm({
                   setCaptchaInput(e.target.value);
                   setCaptchaError(null);
                 }}
-                placeholder="Ergebnis eingeben"
+                placeholder="Ergebnis"
                 className="h-10 w-32 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 autoComplete="off"
               />

@@ -3,7 +3,6 @@ import { bool, ctaGroup, group, image, longtext, repeater, select, text, textLis
 
 export const LEISTUNGEN_SCHEMA: PageSchema = {
   hero: group(10, "Kopfbereich", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     lead: longtext(30, "Einleitung"),
   }),
@@ -20,7 +19,6 @@ export const LEISTUNGEN_SCHEMA: PageSchema = {
     anchor: text(80, "Sprungmarke", { description: "Ziel für Links wie /leistungen#videografie.", advanced: true }),
   }),
   packages: group(30, "Pakete", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     lead: longtext(30, "Text"),
     ctaLabel: text(40, "Beschriftung Button"),
@@ -34,7 +32,6 @@ export const LEISTUNGEN_SCHEMA: PageSchema = {
     note: longtext(60, "Hinweis unter den Paketen"),
   }),
   why: group(40, "Warum Smith Visuals", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     items: repeater(30, "Argumente", "title", {
       title: text(10, "Titel"),
@@ -42,7 +39,6 @@ export const LEISTUNGEN_SCHEMA: PageSchema = {
     }),
   }),
   gear: group(50, "Equipment", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     items: textList(30, "Equipment"),
   }),

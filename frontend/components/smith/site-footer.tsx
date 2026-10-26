@@ -3,7 +3,7 @@ import type { StudioContent } from "@/lib/site/studio-content";
 import type { SmithNavLink } from "./site-header";
 import { Container } from "./ui";
 
-/** Footer mit großem Abschluss-Claim, Kontakt, Navigation und Rechtlichem. */
+/** Footer: Kontakt groß, darunter Navigation, Adresse, Profile und Rechtliches. */
 export default function SmithFooter({
   studio,
   nav,
@@ -23,28 +23,19 @@ export default function SmithFooter({
   return (
     <footer className="relative border-t border-sv-line bg-[#040506]">
       <Container className="pt-20 sm:pt-28">
-        <div className="flex flex-col gap-10 border-b border-sv-line pb-16 lg:flex-row lg:items-end lg:justify-between">
-          <p className="font-league text-[clamp(3.5rem,12vw,11rem)] uppercase leading-[0.85] text-sv-paper">
-            Let&apos;s create
-            <br />
-            <span className="text-sv-red-bright">something</span> real.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a
-              href={`mailto:${studio.email}`}
-              className="group inline-flex items-center justify-between gap-6 border border-sv-paper/20 px-6 py-4 text-sm text-sv-paper transition-colors hover:border-sv-paper hover:bg-sv-paper hover:text-sv-ink"
-            >
-              {studio.email}
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-            </a>
-            <a
-              href={studio.phoneHref}
-              className="group inline-flex items-center justify-between gap-6 border border-sv-paper/20 px-6 py-4 text-sm text-sv-paper transition-colors hover:border-sv-paper hover:bg-sv-paper hover:text-sv-ink"
-            >
-              {studio.phone}
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-            </a>
-          </div>
+        <div className="flex flex-col gap-6 border-b border-sv-line pb-16 lg:flex-row lg:items-end lg:justify-between">
+          <a
+            href={`mailto:${studio.email}`}
+            className="break-all font-league text-[clamp(2.75rem,8vw,7.5rem)] uppercase leading-[0.9] text-sv-paper transition-colors hover:text-sv-red-bright focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sv-red-bright sm:break-normal"
+          >
+            {studio.email}
+          </a>
+          <a
+            href={studio.phoneHref}
+            className="text-lg text-sv-paper/75 tabular-nums transition-colors hover:text-sv-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sv-red-bright lg:pb-3"
+          >
+            {studio.phone}
+          </a>
         </div>
 
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
@@ -53,7 +44,7 @@ export default function SmithFooter({
               <span className="text-sv-red-bright">Smith</span> Visuals
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-sv-dim">
-              {studio.tagline}. Videografie und Fotografie aus {studio.region}.
+              Videografie und Fotografie aus {studio.region}.
             </p>
           </div>
           <FooterColumn title="Navigation">

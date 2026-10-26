@@ -149,9 +149,6 @@ function WorkDeck({ projects }: { projects: Project[] }) {
                   className="pointer-events-none h-full w-full"
                 />
                 <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,9,0.3)_0%,transparent_35%,rgba(6,7,9,0.9)_100%)]" />
-                <span className="absolute left-4 top-4 border border-sv-paper/25 bg-black/35 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-sv-paper/85 backdrop-blur-sm">
-                  {p.discipline === "foto" ? "Foto" : "Video"}
-                </span>
                 <span className={cn("absolute inset-x-5 bottom-5 transition-opacity duration-300", !isTop && "opacity-0")}>
                   <span className="block text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-sv-paper/65">
                     {p.category} · <span className="tabular-nums">{p.year}</span>

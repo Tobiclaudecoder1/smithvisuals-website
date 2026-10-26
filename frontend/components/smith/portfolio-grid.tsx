@@ -176,9 +176,6 @@ function FilmStrip({ projects }: { projects: Project[] }) {
                     className="h-full w-full"
                   />
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(6,7,9,0.85)_100%)]" />
-                  <span className="absolute left-3 top-3 border border-sv-paper/25 bg-black/35 px-2 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-sv-paper/85 backdrop-blur-sm">
-                    {p.discipline === "foto" ? "Foto" : "Video"}
-                  </span>
                 </Link>
               </div>
             </li>

@@ -281,12 +281,9 @@ export default function ChatWidget({
             )}
           >
             <header className="flex items-start justify-between gap-4 border-b border-sv-line px-5 pt-[max(1.1rem,env(safe-area-inset-top))] pb-4">
-              <div>
-                <h2 id={titleId} className="text-[2rem] leading-none text-sv-paper">
-                  Kurz gefragt
-                </h2>
-                <p className="mt-1.5 text-[0.82rem] text-sv-dim">Antworten zu Paketen, Ablauf und Projekten.</p>
-              </div>
+              <h2 id={titleId} className="text-[2rem] leading-none text-sv-paper">
+                Kurz gefragt
+              </h2>
               <button
                 type="button"
                 onClick={close}
@@ -305,9 +302,8 @@ export default function ChatWidget({
               className="flex-1 [scrollbar-color:rgb(242_239_234/0.2)_transparent] [scrollbar-width:thin] space-y-5 overflow-y-auto overscroll-contain px-5 py-5"
             >
               <p className="text-[0.95rem] leading-relaxed text-sv-paper/90">
-                Hi! Ich beantworte die häufigsten Fragen zu Smith Visuals.{" "}
-                {aiEnabled ? "Wähl ein Thema oder stell deine eigene Frage." : "Wähl ein Thema."} Für ein Angebot schreibst du
-                Toby am besten direkt.
+                {aiEnabled ? "Wähl ein Thema oder stell deine Frage." : "Wähl ein Thema."} Für ein Angebot schreib Toby
+                direkt.
               </p>
 
               {messages.map((m) => (
@@ -387,7 +383,7 @@ export default function ChatWidget({
                     maxLength={MAX_INPUT}
                     autoComplete="off"
                     enterKeyHint="send"
-                    placeholder="Eigene Frage stellen …"
+                    placeholder="Deine Frage …"
                     className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-[0.92rem] text-sv-paper caret-sv-red-bright outline-none placeholder:text-sv-paper/50"
                   />
                   <button

@@ -91,7 +91,7 @@ export function SectionHeading({
         as={Tag}
         text={title}
         delay={eyebrow ? 80 : 0}
-        className={cn("mt-5 block text-[clamp(3rem,7vw,6.5rem)] text-sv-paper", Tag === "h1" && "text-[clamp(3.5rem,10vw,9rem)]")}
+        className={cn(eyebrow && "mt-5", "block text-[clamp(3rem,7vw,6.5rem)] text-sv-paper", Tag === "h1" && "text-[clamp(3.5rem,10vw,9rem)]")}
       />
       {lead ? (
         <Reveal delay={220}>
@@ -107,7 +107,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 }
 
 /** Kopfbereich der Unterseiten: viel Luft, große Headline, feine Linie. */
-export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+export function PageHero({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead: string }) {
   return (
     <section className="relative overflow-hidden border-b border-sv-line pt-40 pb-16 sm:pt-48 sm:pb-24">
       {/* Glühen wandert beim Scrollen langsamer als die Seite — Tiefe ohne Bild. */}

@@ -44,7 +44,7 @@ export type Project = {
 };
 
 export type PortfolioContent = {
-  hero: { eyebrow: string; title: string; lead: string };
+  hero: { title: string; lead: string };
   projects: Project[];
   cta: { title: string; lead: string; label: string; href: string };
 };
@@ -72,9 +72,8 @@ function photo(slug: string, name: string, alt: string, format: ProjectMedia["fo
 
 export const PORTFOLIO_DEFAULTS: PortfolioContent = {
   hero: {
-    eyebrow: "Portfolio",
     title: "Ausgewählte Arbeiten",
-    lead: "Imagefilme, Reels, Aftermovies und Fotografie für Marken, Schulen und Unternehmen zwischen Köln, Bonn und darüber hinaus. Jedes Projekt von der Idee bis zum fertigen Schnitt aus einer Hand.",
+    lead: "Imagefilme, Reels, Aftermovies und Fotografie für Marken, Schulen und Unternehmen.",
   },
   projects: [
     {
@@ -86,7 +85,7 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       year: "2026",
       tagline: "Die Kamera hat den Luftraum erschlossen.",
       summary:
-        "Drei Drehtage am Flugplatz Bonn-Hangelar: Imagefilm, Hero-Video und sämtliche Fotos der neuen Website. Herzstück sind Air-to-Air-Aufnahmen, bei denen aus einem Flugzeug heraus ein zweites im Flug fotografiert und gefilmt wurde — technisch und logistisch die anspruchsvollste Produktion des Jahres.",
+        "Drei Drehtage am Flugplatz Bonn-Hangelar: Imagefilm, Hero-Video und sämtliche Fotos der neuen Website. Herzstück sind Air-to-Air-Aufnahmen: Aus einem Flugzeug heraus habe ich ein zweites im Flug fotografiert und gefilmt.",
       services: ["Konzept", "Air-to-Air-Fotografie", "Imagefilm", "Teamfotos", "Website-Bildwelt"],
       instagramHandle: "@advanced_aviation_training",
       instagramHref: "https://www.instagram.com/advanced_aviation_training/",
@@ -113,7 +112,7 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       year: "2024",
       tagline: "Der Style hat den Feed erobert.",
       summary:
-        "Eine Serie aus Short-Form-Reels für die Streetwear-Marke NOROO: Tracksuits und Shirts in Szene gesetzt mit schnellem Schnitt, sauberem Color Grading und Sounddesign, das im Feed hängen bleibt.",
+        "Eine Serie aus Short-Form-Reels für die Streetwear-Marke NOROO: Tracksuits und Shirts, schnell geschnitten, mit eigenem Color Grading und Sounddesign.",
       services: ["Creative Direction", "Reels", "Color Grading", "Sounddesign"],
       instagramHandle: "@noroo.official",
       instagramHref: "https://www.instagram.com/noroo.official/reels/",
@@ -136,9 +135,9 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       category: "Reels · Luxusjuwelier",
       discipline: "video",
       year: "2026",
-      tagline: "Präzision, die man sieht.",
+      tagline: "",
       summary:
-        "Luxusuhren und Brillantschmuck verlangen Licht, Ruhe und ein Auge fürs Detail. Für Velten & Tönnies entstehen regelmäßig Reels und Imagevideos, die jedes Stück stilvoll und markengerecht inszenieren.",
+        "Luxusuhren und Brillantschmuck verlangen Präzision und ein Auge fürs Detail. Für Velten & Tönnies drehe ich regelmäßig Reels und Imagevideos.",
       services: ["Produktvideo", "Makro-Aufnahmen", "Reels", "Color Grading"],
       websiteHref: "https://www.velten-toennies-juweliere.de/",
       cover: `${M}/velten-toennies/rolex-datejust.webp`,
@@ -159,7 +158,7 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       year: "2026",
       tagline: "Acht Imagefilme an einem Drehtag.",
       summary:
-        "Ein Drehtag, acht Stunden, acht Imagefilme: strukturierter Ablauf, durchdachtes Technik-Setup und Interviews, die zeigen, wofür die Schule steht. Gemacht, um neue Schülerinnen, Schüler und Azubis zu erreichen.",
+        "Acht Stunden Dreh mit strukturiertem Ablauf und durchdachtem Technik-Setup. Die Interviews sollen neue Schülerinnen, Schüler und Azubis erreichen.",
       services: ["Interview-Setup", "Imagefilm", "Recruiting-Content", "Untertitel"],
       websiteHref: "https://www.bkbleibergquelle.de/",
       cover: `${M}/berufskolleg/interview-1.webp`,
@@ -182,7 +181,7 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       year: "2026",
       tagline: "Der Grind hat jetzt seinen Auftritt.",
       summary:
-        "Energie, Schweiß und Community: Reels und Werbespots für Sport-Treff, vom High-Energy-Clip über Athletenportraits bis zum Sommerfest.",
+        "Reels und Werbespots für Sport-Treff: vom High-Energy-Clip über Athletenportraits bis zum Sommerfest.",
       services: ["Reels", "Werbespot", "Athletenportraits", "Event"],
       websiteHref: "https://sport-treff.de/",
       cover: `${M}/sport-treff/high-energy.webp`,
@@ -206,7 +205,7 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       year: "2025–2026",
       tagline: "Feier braucht Erinnerungen.",
       summary:
-        "Vom Fachkongress bis zur Geburtstagsfeier: Aftermovies, die die Atmosphäre eines Abends einfangen. Unter anderem für den EEBUS Summit & Plugfest 2025, das Marriott Hotel und Live-Music-Nächte.",
+        "Aftermovies vom Fachkongress bis zur Geburtstagsfeier, unter anderem für den EEBUS Summit & Plugfest 2025, das Marriott Hotel und Live-Music-Nächte.",
       services: ["Event-Videografie", "Aftermovie", "Highlight-Reels", "Sounddesign"],
       cover: `${M}/events/live-music.webp`,
       coverPreview: `${M}/events/live-music-preview.mp4`,
@@ -226,9 +225,9 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       category: "Reels · Fahrschule",
       discipline: "video",
       year: "2026",
-      tagline: "Mehr Reichweite, mehr Fahrschüler.",
+      tagline: "",
       summary:
-        "Planung, Struktur und Skript komplett übernommen, Dreh in Bonn souverän geleitet: Kurz-Reels für SG8 Drive, die auf Instagram deutlich mehr Reichweite gebracht haben.",
+        "Planung, Struktur und Skript habe ich komplett übernommen und den Dreh in Bonn geleitet. Die Kurz-Reels haben SG8 Drive auf Instagram deutlich mehr Reichweite gebracht.",
       services: ["Skript", "Regie", "Reels", "Sounddesign", "Farbkorrektur"],
       websiteHref: "https://sg8drive.de/",
       cover: `${M}/sg8-drive/sg8-drive.webp`,
@@ -243,9 +242,9 @@ export const PORTFOLIO_DEFAULTS: PortfolioContent = {
       category: "Fotografie · Produkte",
       discipline: "foto",
       year: "2025",
-      tagline: "Zeitlos und druckreif.",
+      tagline: "",
       summary:
-        "Produktfotos für die Skincare-Linie Lenimor und hochwertige Uhren im Studio- und Ladenlicht. Bilder, die auch Jahre später noch auf Website, Print und Social eingesetzt werden.",
+        "Produktfotos für die Skincare-Linie Lenimor und Uhren im Studio- und Ladenlicht. Lenimor nutzt die Bilder zwei Jahre später immer noch.",
       services: ["Produktfotografie", "Studiolicht", "Retusche", "Web & Print"],
       cover: `${M}/produkte/dsc02451.webp`,
       featured: false,

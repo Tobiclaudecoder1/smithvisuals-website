@@ -91,7 +91,7 @@ function buildTopics({ studio, home, leistungen, portfolio }: Sources): ChatTopi
       id: "pakete",
       question: "Welche Pakete gibt es?",
       answer: {
-        text: pk.title ? `${pk.title}: jedes wird auf dich zugeschnitten.` : "Drei Pakete, jedes wird auf dich zugeschnitten.",
+        text: "Jedes Paket wird auf dein Projekt zugeschnitten.",
         items: pk.items.map((p) => ({
           label: p.name,
           detail: [p.claim, p.features.slice(0, 2).join(" · ")].filter(Boolean).join(". "),
@@ -122,20 +122,20 @@ function buildTopics({ studio, home, leistungen, portfolio }: Sources): ChatTopi
     },
     {
       id: "portfolio",
-      question: "Portfolio zeigen",
+      question: "Projekte zeigen",
       answer: {
-        text: "Ein Auszug aus den letzten Produktionen:",
+        text: "Eine Auswahl:",
         items: shown.map((p) => ({ label: p.title, detail: p.category, href: `/portfolio/${p.slug}` })),
         link: { label: "Alle Projekte", href: "/portfolio" },
       },
     },
     {
       id: "termin",
-      question: "Termin / Erstgespräch",
+      question: "Erstgespräch vereinbaren",
       answer: {
-        text: `${home.process.steps[0]?.text ?? "Das Erstgespräch ist kostenlos."} Schreib mir per WhatsApp, ruf an oder nutz das Formular.`,
+        text: "Das Erstgespräch ist kostenlos und unverbindlich.",
         items: [
-          { label: "WhatsApp", detail: studio.phone, href: studio.whatsappHref },
+          { label: "WhatsApp", detail: "Nachricht schreiben", href: studio.whatsappHref },
           { label: "Telefon", detail: studio.phone, href: studio.phoneHref },
           { label: "E-Mail", detail: studio.email, href: `mailto:${studio.email}` },
         ],
@@ -146,7 +146,7 @@ function buildTopics({ studio, home, leistungen, portfolio }: Sources): ChatTopi
       id: "region",
       question: "Wo drehst du?",
       answer: {
-        text: `${studio.name} sitzt in ${studio.city.replace(/^\d+\s*/, "")}, gedreht wird im Raum ${studio.region}. Für Projekte weiter weg: frag einfach an.`,
+        text: `${studio.name} sitzt in ${studio.city.replace(/^\d+\s*/, "")}. Gedreht wird in ${studio.region}.`,
       },
     },
   ];
@@ -185,7 +185,7 @@ function buildSystemPrompt({ studio, home, leistungen, portfolio }: Sources): st
   for (const p of pk.items) add(`- ${p.name} — ${p.claim}: ${p.features.join("; ")}. ${p.photoAddon}`);
   add(`Hinweis: ${pk.note}`);
   add("");
-  add(`Ablauf (${home.process.title}):`);
+  add("Ablauf:");
   home.process.steps.forEach((s, i) => add(`${i + 1}. ${s.title}: ${s.text}`));
   add("");
   add(`Warum ${studio.name}:`);

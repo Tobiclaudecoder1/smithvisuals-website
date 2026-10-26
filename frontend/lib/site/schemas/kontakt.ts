@@ -3,13 +3,12 @@ import { group, longtext, text } from "./fields";
 
 export const KONTAKT_SCHEMA: PageSchema = {
   hero: group(10, "Kopfbereich", {
-    eyebrow: text(10, "Über-Zeile"),
     title: text(20, "Überschrift"),
     lead: longtext(30, "Einleitung"),
   }),
   direct: group(20, "Direktkontakt", {
     title: text(10, "Überschrift"),
-    text: longtext(20, "Text"),
+    text: longtext(20, "Text", { description: "Optional, steht unter der Überschrift." }),
   }),
   form: group(30, "Formular", {
     title: text(10, "Überschrift"),

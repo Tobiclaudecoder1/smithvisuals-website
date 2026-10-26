@@ -56,10 +56,6 @@ export function ProjectTile({
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,9,0.35)_0%,transparent_30%,transparent_50%,rgba(6,7,9,0.85)_100%)]" />
         <span aria-hidden className="sv-spot" />
 
-        <span className="absolute left-4 top-4 border border-sv-paper/25 bg-black/35 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-sv-paper/85 backdrop-blur-sm lg:left-5 lg:top-5">
-          {project.discipline === "foto" ? "Foto" : "Video"}
-        </span>
-
         <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-6 lg:inset-x-6 lg:bottom-6">
           <span className="min-w-0">
             <span className="block text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-sv-paper/65">
