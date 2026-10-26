@@ -30,6 +30,9 @@ export const HOME_SCHEMA: PageSchema = {
     title: text(20, "Überschrift"),
     lead: longtext(30, "Text"),
     linkLabel: text(40, "Beschriftung Link zum Portfolio"),
+    moreTitle: text(50, "Überschrift „Weitere Arbeiten“", {
+      description: "Über den Ordnern mit den Projekten, die nicht auf der Startseite hervorgehoben sind.",
+    }),
   }, { description: "Die Projekte selbst kommen aus der Seite „Portfolio“ (Häkchen „Auf der Startseite“)." }),
   intro: group(40, "Vorstellung", {
     eyebrow: text(10, "Über-Zeile"),
@@ -47,10 +50,11 @@ export const HOME_SCHEMA: PageSchema = {
     title: text(20, "Überschrift"),
     lead: longtext(30, "Text"),
     items: repeater(40, "Leistungen", "title", {
-      number: text(10, "Nummer"),
-      title: text(20, "Titel"),
-      text: longtext(30, "Beschreibung"),
-      href: text(40, "Link", { advanced: true }),
+      title: text(10, "Titel"),
+      text: longtext(20, "Beschreibung"),
+      posterSrc: image(30, "Standbild"),
+      previewSrc: video(40, "Vorschau-Loop", { description: "Kurzer stummer Clip. Leer lassen, um nur das Standbild zu zeigen." }),
+      href: text(50, "Link", { advanced: true }),
     }),
   }),
   testimonials: group(60, "Kundenstimmen", {

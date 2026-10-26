@@ -6,7 +6,15 @@
 // lib/site/schemas/home.ts.
 // ---------------------------------------------------------------------------
 
-export type HomeService = { number: string; title: string; text: string; href: string };
+export type HomeService = {
+  title: string;
+  text: string;
+  href: string;
+  /** Standbild der Bento-Kachel. */
+  posterSrc: string;
+  /** Stummer Loop, läuft beim Überfahren bzw. im Bild. Leer = nur Standbild. */
+  previewSrc: string;
+};
 export type Testimonial = { quote: string; author: string; company: string; logo: string };
 export type ClientLogo = { name: string; logo: string; href: string };
 export type ProcessStep = { title: string; text: string };
@@ -26,7 +34,7 @@ export type HomeContent = {
     rotatingWords: string[];
   };
   clients: { eyebrow: string; items: ClientLogo[] };
-  work: { eyebrow: string; title: string; lead: string; linkLabel: string };
+  work: { eyebrow: string; title: string; lead: string; linkLabel: string; moreTitle: string };
   intro: {
     eyebrow: string;
     title: string;
@@ -81,6 +89,7 @@ export const HOME_DEFAULTS: HomeContent = {
     title: "Bilder, die bleiben.",
     lead: "Vom Air-to-Air-Shooting über der Rheinebene bis zum Reel für eine Streetwear-Marke: ein Auszug aus den letzten Produktionen.",
     linkLabel: "Alle Projekte",
+    moreTitle: "Weitere Arbeiten",
   },
   intro: {
     eyebrow: "Smith Visuals",
@@ -100,22 +109,25 @@ export const HOME_DEFAULTS: HomeContent = {
     lead: "Drei Disziplinen, eine Bildsprache. Jedes Paket wird individuell auf Marke und Branche zugeschnitten.",
     items: [
       {
-        number: "01",
         title: "Social Media Content",
         text: "TikToks, Reels und Karussells, die hängen bleiben. Strategisch fundierter Content, der organische Reichweite aufbaut.",
         href: "/leistungen#social-media",
+        posterSrc: "/media/projekte/sport-treff/ramtin.webp",
+        previewSrc: "/media/projekte/sport-treff/ramtin-preview.mp4",
       },
       {
-        number: "02",
         title: "Videografie",
         text: "Cineastische Imagefilme, High-End-Testimonials und Drohnenaufnahmen, die Emotionen wecken und Vertrauen schaffen.",
         href: "/leistungen#videografie",
+        posterSrc: "/media/projekte/events/eebus-summit.webp",
+        previewSrc: "/media/projekte/events/eebus-summit-preview.mp4",
       },
       {
-        number: "03",
         title: "Foto-Shootings",
         text: "Produkt-, Lifestyle- und Corporate-Shootings, druckreif geliefert und abgestimmt auf Web, Print und Social.",
         href: "/leistungen#fotografie",
+        posterSrc: "/media/projekte/produkte/dsc02586.webp",
+        previewSrc: "",
       },
     ],
   },

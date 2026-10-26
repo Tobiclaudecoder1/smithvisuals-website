@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/lib/site/home-content";
 import { usePrefersReducedMotion } from "@/components/site/motion";
 
 /**
  * Ein großes Zitat zur Zeit, mit Logo-Leiste als Auswahl. Wechselt alle neun
- * Sekunden, pausiert bei Hover/Fokus und bei reduzierter Bewegung.
+ * Sekunden, pausiert bei Hover/Fokus und bei reduzierter Bewegung. Der Wechsel
+ * ist ein Fokuszug (unscharf → scharf); auf dem Handy lässt sich das Zitat
+ * seitlich wischen.
  */
 export function Testimonials({ items }: { items: Testimonial[] }) {
   const list = items.filter((t) => t && t.quote);
@@ -35,7 +38,24 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
       onBlurCapture={() => setPaused(false)}
       className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20"
     >
-      <figure key={active} className="animate-in fade-in slide-in-from-bottom-2 duration-700" aria-live="polite">
+      <div className="relative" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.figure
+            key={active}
+            className="touch-pan-y"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, filter: "blur(10px)", y: 10 }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)", y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, filter: "blur(8px)", y: -6 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            drag={list.length > 1 ? "x" : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.25}
+            onDragEnd={(_, info) => {
+              if (Math.abs(info.offset.x) < 60 && Math.abs(info.velocity.x) < 400) return;
+              const dir = info.offset.x < 0 ? 1 : -1;
+              setActive((v) => (v + dir + list.length) % list.length);
+            }}
+          >
         <span aria-hidden className="block font-league text-[9rem] leading-[0.6] text-sv-red-bright">“</span>
         <blockquote className="mt-2 text-[clamp(1.35rem,2.6vw,2.15rem)] font-light leading-[1.35] text-sv-paper">
           {current.quote}
@@ -53,7 +73,9 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             {current.company ? <span className="block text-sm text-sv-dim">{current.company}</span> : null}
           </span>
         </figcaption>
-      </figure>
+      </motion.figure>
+        </AnimatePresence>
+      </div>
 
       <ul className="grid grid-cols-3 content-start gap-px self-start border border-sv-line bg-sv-line lg:grid-cols-2" aria-label="Kundenstimme wählen">
         {list.map((t, i) => (

@@ -7,6 +7,8 @@ import { getStudio } from "@/lib/site/studio";
 import { SMITH_FONT_VARIABLES } from "@/lib/site/fonts";
 import SmithHeader, { type SmithNavLink } from "./site-header";
 import SmithFooter from "./site-footer";
+import SmoothScroll from "./motion/smooth-scroll";
+import ChatAssistant from "./chat-assistant";
 
 const toLinks = (items: NavItem[]): SmithNavLink[] =>
   items.filter((i) => i.href).map((i) => ({ href: i.href as string, label: i.label }));
@@ -30,6 +32,8 @@ export default async function SmithSiteShell({ children }: { children: React.Rea
 
   return (
     <div className={`smith sv-grain min-h-screen ${SMITH_FONT_VARIABLES}`}>
+      {/* Globales Smooth-Scrolling; pausiert selbst bei Scroll-Sperren (Menü, Lightbox). */}
+      <SmoothScroll />
       <SmithHeader
         items={nav}
         whatsappHref={studio.whatsappHref}
@@ -38,6 +42,9 @@ export default async function SmithSiteShell({ children }: { children: React.Rea
       />
       <main id="main-content">{children}</main>
       <SmithFooter studio={studio} nav={nav} legal={legal} />
+      <Suspense fallback={null}>
+        <ChatAssistant />
+      </Suspense>
       <Suspense fallback={null}>
         <AdminBarGate />
       </Suspense>

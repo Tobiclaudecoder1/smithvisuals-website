@@ -5,7 +5,6 @@
 
 export type Discipline = {
   anchor: string;
-  number: string;
   title: string;
   lead: string;
   bullets: string[];
@@ -42,7 +41,6 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
   disciplines: [
     {
       anchor: "social-media",
-      number: "01",
       title: "Social Media Content",
       lead: "TikToks, Reels und Karussells, die hängen bleiben. Strategisch fundierter Content, der organische Reichweite aufbaut und deine Marke im Feed wiedererkennbar macht.",
       bullets: ["Short-Form-Videos 9:16", "Hooks, Skript & Shotlist", "Untertitel & Motion Graphics", "Posting-Strategie auf Wunsch"],
@@ -52,7 +50,6 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
     },
     {
       anchor: "videografie",
-      number: "02",
       title: "Videografie",
       lead: "Cineastische Imagefilme, High-End-Testimonials, Aftermovies und Drohnenaufnahmen, die Emotionen wecken und Vertrauen schaffen. Ideal für Schulen, Akademien und Unternehmen, die neue Talente gewinnen wollen.",
       bullets: ["Imagefilme & Recruiting-Videos", "Interviews & Testimonials", "Event-Aftermovies", "Drohnen- & Air-to-Air-Aufnahmen"],
@@ -62,7 +59,6 @@ export const LEISTUNGEN_DEFAULTS: LeistungenContent = {
     },
     {
       anchor: "fotografie",
-      number: "03",
       title: "Foto-Shootings",
       lead: "Produkt-, Lifestyle- und Corporate-Shootings, druckreif geliefert und abgestimmt auf Web, Print und Social. Auf Wunsch direkt beim selben Drehtermin.",
       bullets: ["Produktfotografie", "Team- & Business-Portraits", "Location & Architektur", "Retusche & Farbabgleich"],

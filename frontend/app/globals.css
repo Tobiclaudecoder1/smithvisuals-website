@@ -643,3 +643,318 @@
   .sv-grain::after { animation: none; }
   .smith .animate-sv-marquee { animation: none; }
 }
+
+/* === B1: home/portfolio === */
+/* Foto-Mappe („Weitere Arbeiten“): Rückwand, drei Clips, Vorderlasche.
+   Alle Maße relativ zur Mappe (Originalkoordinaten 808×682), damit sie in
+   jeder Breite gleich aussieht. Zustände hängen an [data-open] bzw. --peek
+   (scroll-gekoppeltes Herauslugen, gesetzt von FolderCard). */
+.sv-folder {
+  position: relative;
+  aspect-ratio: 808 / 682;
+  container-type: inline-size;
+  --peek: 0;
+}
+.sv-folder__shell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgb(242 239 234 / 0.09);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.sv-folder__back {
+  z-index: 1;
+  filter: drop-shadow(0 2.5cqw 4cqw rgb(0 0 0 / 0.55));
+}
+.sv-folder__front {
+  z-index: 10;
+  filter: drop-shadow(0 -0.8cqw 1.4cqw rgb(0 0 0 / 0.45));
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Lichtkante auf der Lasche, folgt dem Zeiger; auf die Laschenform maskiert. */
+.sv-folder__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(70cqw 50cqw at var(--mx, 30%) var(--my, 40%), rgb(242 239 234 / 0.07), transparent 70%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 808 682' preserveAspectRatio='none'%3E%3Cpath d='M788 62C799.046 62 808 70.9543 808 82V662C808 673.046 799.046 682 788 682H20C8.9543 682 0 673.046 0 662V196.116C0 185.071 8.9543 176.116 20 176.116H320.563C331.609 176.116 340.563 167.162 340.563 156.116V82C340.563 70.9543 349.518 62 360.563 62H788Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 808 682' preserveAspectRatio='none'%3E%3Cpath d='M788 62C799.046 62 808 70.9543 808 82V662C808 673.046 799.046 682 788 682H20C8.9543 682 0 673.046 0 662V196.116C0 185.071 8.9543 176.116 20 176.116H320.563C331.609 176.116 340.563 167.162 340.563 156.116V82C340.563 70.9543 349.518 62 360.563 62H788Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  transition: opacity 0.4s ease;
+}
+.sv-folder__glow {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  z-index: 2;
+  width: 110%;
+  aspect-ratio: 1.4;
+  translate: -50% -50%;
+  scale: 0.85;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(225 69 69 / 0.32), rgb(161 25 25 / 0.12) 45%, transparent 72%);
+  filter: blur(4cqw);
+  transition: opacity 0.6s ease, scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Clips nur oberhalb der Mappenunterkante sichtbar, seitlich und oben frei. */
+.sv-folder__photos {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  clip-path: inset(-300% -300% 0 -300%);
+}
+.sv-folder__photo {
+  position: absolute;
+  width: 66.09%;
+  height: 97.95%;
+  overflow: hidden;
+  border-radius: 1.2cqw;
+  border: 1px solid rgb(6 7 9 / 0.9);
+  background: #121419;
+  transform-origin: 50% 88%;
+  box-shadow: 0 -0.6cqw 2.6cqw rgb(0 0 0 / 0.5);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, filter 0.6s ease;
+  filter: brightness(0.72) saturate(0.85);
+}
+.sv-folder__photo--a { left: 3.71%; top: 3.96%; z-index: 3; transform: translateY(calc(var(--peek) * -7%)) rotate(calc(var(--peek) * -2.5deg)); }
+.sv-folder__photo--b { left: 8.29%; top: 6.45%; z-index: 4; transform: translateY(calc(var(--peek) * -10%)); }
+.sv-folder__photo--c { left: 18.94%; top: 12.32%; z-index: 5; transform: translateY(calc(var(--peek) * -6%)) rotate(calc(var(--peek) * 2.5deg)); }
+
+.sv-folder[data-open="true"] .sv-folder__photo {
+  filter: none;
+  box-shadow: 0 -0.8cqw 4cqw rgb(0 0 0 / 0.6), 0 0 0 1px rgb(242 239 234 / 0.08);
+  will-change: transform;
+}
+.sv-folder[data-open="true"] .sv-folder__photo--a { transform: translate(-22.1%, -29.3%) rotate(-15deg); transition-delay: 0s; }
+.sv-folder[data-open="true"] .sv-folder__photo--b { transform: translate(-0.75%, -35.3%) rotate(-3.75deg); transition-delay: 0.05s; }
+.sv-folder[data-open="true"] .sv-folder__photo--c { transform: translate(28.1%, -25.1%) rotate(15deg); transition-delay: 0.1s; }
+.sv-folder[data-open="true"] .sv-folder__glow { opacity: 1; scale: 1; }
+.sv-folder[data-open="true"] .sv-folder__front { transform: perspective(60cqw) rotateX(-9deg); }
+.sv-folder[data-open="true"] .sv-folder__sheen { opacity: 1; }
+
+/* Weicher Kontaktschatten unter der Mappe, wächst beim Öffnen leicht mit. */
+.sv-folder::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  z-index: 0;
+  width: 70%;
+  height: 9%;
+  translate: -50% 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.7), transparent 72%);
+  opacity: 0.8;
+  transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+  pointer-events: none;
+}
+.sv-folder[data-open="true"]::after { scale: 1.15 1; opacity: 1; }
+
+/* Bento-Kachel: Lichtkegel unter dem Zeiger. */
+.sv-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), rgb(242 239 234 / 0.13), transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.4s ease;
+}
+.group:hover > .sv-spot,
+.group:hover .sv-spot { opacity: 1; }
+
+/* Bento: beim Überfahren einer Kachel treten die anderen zurück. */
+@media (hover: hover) {
+  .sv-bento:has(a:hover) > li:not(:has(a:hover)) a { opacity: 0.5; filter: saturate(0.4); }
+}
+
+/* Karussell ohne Scrollbalken, Fokusring auf dem Viewport. */
+.sv-embla { overflow: hidden; }
+.sv-embla:focus-visible { outline: 2px solid var(--sv-red-bright); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-folder__photo,
+  .sv-folder__front,
+  .sv-folder__glow,
+  .sv-folder::after { transition-duration: 0.001ms; transition-delay: 0s; }
+  .sv-folder__photo--a,
+  .sv-folder__photo--b,
+  .sv-folder__photo--c { --peek: 0; }
+}
+
+/* === B2: motion/subpages === */
+/* Lenis (globales Smooth-Scrolling, components/smith/motion/smooth-scroll.tsx). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent],
+.lenis.lenis-smooth [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Wort-Masken-Reveal (SplitReveal). Polster unten, damit die Maske nichts
+   abschneidet; der negative Rand hält die Zeilenhöhe unverändert. */
+.smith .sv-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.smith .sv-split-word {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.smith .sv-split[data-shown] .sv-split-word {
+  transform: none;
+}
+
+/* Lichtkegel unter der Maus (Spotlight). */
+.smith .sv-lamp {
+  --sx: 50%;
+  --sy: -30%;
+}
+.smith .sv-lamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(28rem circle at var(--sx) var(--sy), rgb(242 239 234 / 0.07), transparent 60%);
+  transition: opacity 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .smith .sv-lamp:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smith .sv-split-word {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* === Hero === */
+/* Startseiten-Hero (components/smith/hero-stage.tsx). Die Werte der Variablen
+   schreibt die Komponente pro Bild; hier stehen Ausgangslage, die beiden
+   Formate und das ruhige Standbild für reduzierte Bewegung. */
+.sv-hero {
+  --platte: 1;
+  --film: 1.12;
+  --balken: 1;
+  --dunkel: 0;
+  --z1: 0;
+  --z2: 0;
+  --tx: 0;
+  --ak: 0;
+  --hw: 1;
+  --balken-h: 0px;
+  height: 170svh;
+}
+.sv-hero__film { transform: scale(var(--film)); transform-origin: 50% 50%; }
+.sv-hero__video { animation: sv-hero-belichten 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.sv-hero__dunkel { opacity: var(--dunkel); }
+.sv-hero__platte { opacity: var(--platte); }
+.sv-hero__platte--breit { display: none; }
+.sv-hero__wort {
+  font-family: var(--font-league-gothic), "Arial Narrow", sans-serif;
+  font-size: min(38vw, 22svh);
+}
+.sv-hero__balken {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  height: var(--balken-h);
+  background: var(--sv-ink);
+  transform: scaleY(var(--balken));
+}
+.sv-hero__balken--oben { top: 0; transform-origin: 50% 0; }
+.sv-hero__balken--unten { bottom: 0; transform-origin: 50% 100%; }
+/* Kopfzeile und Ecken sitzen an der Kante des Kinoformats, aber nie unter dem Header. */
+.sv-hero__kopf { transform: translateY(calc(max(var(--balken-h) * var(--balken), 5rem) + 1.1rem)); }
+.sv-hero__ecke {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-color: rgb(242 239 234 / 0.45);
+  opacity: calc(1 - var(--dunkel));
+}
+.sv-hero__ecke--lo, .sv-hero__ecke--ro { top: 0; transform: translateY(calc(max(var(--balken-h) * var(--balken), 5rem) + 4.4rem)); }
+.sv-hero__ecke--lu, .sv-hero__ecke--ru { bottom: 0; transform: translateY(calc(-1 * (var(--balken-h) * var(--balken) + 1.25rem))); }
+.sv-hero__ecke--lo, .sv-hero__ecke--lu { left: 1.25rem; border-left-width: 1px; }
+.sv-hero__ecke--ro, .sv-hero__ecke--ru { right: 1.25rem; border-right-width: 1px; }
+.sv-hero__ecke--lo, .sv-hero__ecke--ro { border-top-width: 1px; }
+.sv-hero__ecke--lu, .sv-hero__ecke--ru { border-bottom-width: 1px; }
+.sv-hero__rec { animation: sv-hero-rec 1.6s steps(1) infinite; }
+.sv-hero__hinweis { opacity: var(--hw); }
+.sv-hero__linie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sv-red-bright);
+  animation: sv-hero-linie 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+/* Titelzeilen schieben sich aus einer Kante nach oben, wie ein Filmtitel. */
+.sv-hero__zeile { display: block; overflow: hidden; padding-top: 0.06em; margin-top: -0.06em; }
+.sv-hero__zeile-innen { display: block; }
+.sv-hero__zeile-innen--1 { transform: translateY(calc((1 - var(--z1)) * 108%)); }
+.sv-hero__zeile-innen--2 { transform: translateY(calc((1 - var(--z2)) * 108%)); }
+.sv-hero__lead { opacity: var(--tx); transform: translateY(calc((1 - var(--tx)) * 1.5rem)); }
+.sv-hero__aktionen { opacity: var(--ak); transform: translateY(calc((1 - var(--ak)) * 1.5rem)); }
+.sv-hero[data-bedienbar="nein"] .sv-hero__aktionen { pointer-events: none; }
+
+@media (min-width: 768px) and (min-aspect-ratio: 4/3) {
+  .sv-hero {
+    --balken-h: max(0px, calc((100svh - 100vw / 2.39) / 2));
+    height: 240vh;
+  }
+  .sv-hero__platte--breit { display: block; }
+  .sv-hero__platte--schmal { display: none; }
+  .sv-hero__wort { font-size: min(22vw, 40svh); }
+  .sv-hero__balken { display: block; }
+  .sv-hero__ecke--lo, .sv-hero__ecke--lu { left: 2rem; }
+  .sv-hero__ecke--ro, .sv-hero__ecke--ru { right: 2rem; }
+  .sv-hero__ecke--lo, .sv-hero__ecke--ro { transform: translateY(calc(max(var(--balken-h) * var(--balken), 5rem) + 1.25rem)); }
+  .sv-hero__kopf { transform: translateY(calc(max(var(--balken-h) * var(--balken), 5rem) + 1.6rem)); padding-inline: 2.25rem; }
+}
+
+@keyframes sv-hero-belichten { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sv-hero-rec { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.2; } }
+@keyframes sv-hero-linie { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+
+/* Ruhiges Standbild: kein Pin, keine Fläche, kein Autoplay — der fertige Rahmen. */
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero {
+    --platte: 0;
+    --film: 1;
+    --balken: 0;
+    --dunkel: 1;
+    --z1: 1;
+    --z2: 1;
+    --tx: 1;
+    --ak: 1;
+    --hw: 0;
+    height: auto;
+  }
+  .sv-hero__buehne { position: relative; height: auto; min-height: 100svh; }
+  .sv-hero__platte, .sv-hero__balken, .sv-hero__hinweis { display: none !important; }
+  .sv-hero__video, .sv-hero__rec, .sv-hero__linie::after { animation: none; }
+}

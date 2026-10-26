@@ -5,11 +5,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { ProjectMedia } from "@/lib/site/portfolio-content";
 import { HoverVideo } from "./hover-video";
+import { VideoPlayer } from "./video-player";
 
 /**
  * Medien eines Projekts als Raster plus Vollbild-Ansicht. Videos laufen im
- * Raster als stummer Loop und in der Vollbild-Ansicht mit Ton und Steuerung.
+ * Raster als stummer Loop und in der Vollbild-Ansicht mit Ton im eigenen
+ * Player (`VideoPlayer`).
  * Tastatur: Pfeile blättern, Esc schließt; Wischen auf Touch-Geräten.
+ * Im Video: Leertaste/K Play-Pause, Umschalt+Pfeile oder J/L spulen 5 s,
+ * M Ton, F Vollbild — die nackten Pfeiltasten bleiben fürs Blättern.
  */
 export function ProjectGallery({ media, projectTitle }: { media: ProjectMedia[]; projectTitle: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -116,7 +120,11 @@ function Lightbox({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // Was der Player schon behandelt hat (Spulen mit Umschalt+Pfeil), bleibt dort.
+      if (e.defaultPrevented) return;
+      // Esc im Vollbild beendet nur das Vollbild, nicht die Lightbox.
+      if (e.key === "Escape" && !document.fullscreenElement) onClose();
+      if (e.shiftKey) return;
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
@@ -172,14 +180,15 @@ function Lightbox({
         )}
       >
         {item.kind === "video" ? (
-          <video
+          <VideoPlayer
             key={item.src}
             src={item.src}
             poster={item.poster}
-            controls
+            format={item.format === "vertical" ? "vertical" : "landscape"}
             autoPlay
-            playsInline
-            className="max-h-[82vh] w-full bg-black object-contain"
+            keyboard="global"
+            arrowSeek={false}
+            maxHeight="82vh"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- Vollbild in Originalgröße, kein Zuschnitt

@@ -8,7 +8,6 @@ export const LEISTUNGEN_SCHEMA: PageSchema = {
     lead: longtext(30, "Einleitung"),
   }),
   disciplines: repeater(20, "Disziplinen", "title", {
-    number: text(10, "Nummer"),
     title: text(20, "Titel"),
     lead: longtext(30, "Beschreibung"),
     bullets: textList(40, "Stichpunkte"),

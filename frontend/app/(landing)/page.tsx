@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Reveal } from "@/components/site/motion";
 import PageSectionsRenderer from "@/components/site/page-sections-renderer";
 import { ButtonLink, Container, CtaBand, Eyebrow, SectionHeading } from "@/components/smith/ui";
-import { ProjectCard } from "@/components/smith/project-card";
-import { RotatingWords } from "@/components/smith/rotating-words";
+import { HeroStage } from "@/components/smith/hero-stage";
+import { ClientMarquee } from "@/components/smith/client-marquee";
+import { MoreWork } from "@/components/smith/more-work";
+import { ServicesBento } from "@/components/smith/services-bento";
+import { WorkBento } from "@/components/smith/work-bento";
 import { Testimonials } from "@/components/smith/testimonials";
 import { getPageDefaults } from "@/lib/page-builder/props-store";
 import { HOME_DEFAULTS } from "@/lib/site/home-content";
@@ -34,52 +36,29 @@ export default async function HomePage() {
   const featured = portfolio.projects.filter((p) => p.featured);
   const work = (featured.length > 0 ? featured : portfolio.projects).slice(0, 5);
   const clients = c.clients.items.filter((l) => l && l.logo);
+  // Alles, was nicht hervorgehoben ist, liegt unter „Weitere Arbeiten“ in Mappen.
+  const moreWork = portfolio.projects.filter((p) => !work.some((w) => w.slug === p.slug)).slice(0, 6);
+  // Ältere gespeicherte Leistungen haben noch keine Medien: dann die des Code-Defaults mit gleichem Link.
+  const services = c.services.items.map((s) => {
+    const d = HOME_DEFAULTS.services.items.find((x) => x.href === s.href);
+    return { ...s, posterSrc: s.posterSrc || d?.posterSrc || "", previewSrc: s.previewSrc || (s.posterSrc ? "" : d?.previewSrc || "") };
+  });
 
   const sections: Record<string, React.ReactNode> = {
     hero: (
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={c.hero.videoSrc}
-          poster={c.hero.posterSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden
-        />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,9,0.55)_0%,rgba(6,7,9,0.15)_35%,rgba(6,7,9,0.65)_70%,#060709_100%)]" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(161,25,25,0.35),transparent_55%)]" />
-
-        <Container className="relative pb-14 pt-40 sm:pb-20">
-          <div className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-sv-paper/80">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sv-red-bright opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sv-red-bright" />
-            </span>
-            {c.hero.eyebrow}
-          </div>
-          <h1 className="mt-6 text-[clamp(4.2rem,13.5vw,13.5rem)] leading-[0.82] text-sv-paper">
-            <span className="block">{c.hero.titleLine1}</span>
-            <span className="block text-sv-red-bright">{c.hero.titleLine2}</span>
-          </h1>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-xl">
-              <p className="text-base leading-relaxed text-sv-paper/80 sm:text-lg">{c.hero.lead}</p>
-              <p className="mt-6 font-league text-3xl uppercase text-sv-paper/50 sm:text-4xl">
-                Ich produziere <RotatingWords words={c.hero.rotatingWords} />
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={c.hero.primaryHref}>{c.hero.primaryLabel}</ButtonLink>
-              <ButtonLink href={c.hero.secondaryHref} variant="outline">
-                {c.hero.secondaryLabel}
-              </ButtonLink>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <HeroStage
+        eyebrow={c.hero.eyebrow}
+        titleLine1={c.hero.titleLine1}
+        titleLine2={c.hero.titleLine2}
+        lead={c.hero.lead}
+        rotatingWords={c.hero.rotatingWords}
+        primaryLabel={c.hero.primaryLabel}
+        primaryHref={c.hero.primaryHref}
+        secondaryLabel={c.hero.secondaryLabel}
+        secondaryHref={c.hero.secondaryHref}
+        videoSrc={c.hero.videoSrc}
+        posterSrc={c.hero.posterSrc}
+      />
     ),
 
     clients:
@@ -88,28 +67,7 @@ export default async function HomePage() {
           <Container>
             <Eyebrow>{c.clients.eyebrow}</Eyebrow>
           </Container>
-          <div className="relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-            <ul className="flex w-max animate-sv-marquee items-center hover:[animation-play-state:paused]">
-              {[...clients, ...clients].map((logo, i) => {
-                const img = (
-                  <span className="relative block h-12 w-36 sm:h-14 sm:w-44">
-                    <Image src={logo.logo} alt={i < clients.length ? logo.name : ""} fill sizes="176px" className="object-contain brightness-0 invert" />
-                  </span>
-                );
-                return (
-                  <li key={`${logo.name}-${i}`} aria-hidden={i >= clients.length} className="px-8 opacity-45 transition-opacity duration-300 hover:opacity-100 sm:px-12">
-                    {logo.href ? (
-                      <a href={logo.href} target="_blank" rel="noopener noreferrer" tabIndex={i >= clients.length ? -1 : undefined}>
-                        {img}
-                      </a>
-                    ) : (
-                      img
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <ClientMarquee clients={clients} />
         </section>
       ) : null,
 
@@ -124,34 +82,8 @@ export default async function HomePage() {
               </ButtonLink>
             </Reveal>
           </div>
-          <ul className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-6">
-            {work.map((p, i) => (
-              <Reveal
-                as="li"
-                key={p.slug}
-                delay={(i % 3) * 80}
-                className={
-                  i === 0
-                    ? "md:col-span-4"
-                    : i === 1
-                      ? "md:col-span-2 md:mt-40"
-                      : i === 2
-                        ? "md:col-span-2"
-                        : i === 3
-                          ? "md:col-span-2 md:mt-24"
-                          : "md:col-span-2 md:mt-48"
-                }
-              >
-                <ProjectCard
-                  project={p}
-                  index={i}
-                  aspect={i === 0 ? "aspect-[16/10]" : "aspect-[4/5]"}
-                  sizes={i === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-                  priority={i === 0}
-                />
-              </Reveal>
-            ))}
-          </ul>
+          <WorkBento projects={work} />
+          <MoreWork title={c.work.moreTitle} projects={moreWork} />
         </Container>
       </section>
     ),
@@ -193,21 +125,7 @@ export default async function HomePage() {
       <section className="py-24 sm:py-36">
         <Container>
           <SectionHeading eyebrow={c.services.eyebrow} title={c.services.title} lead={c.services.lead} />
-          <ul className="mt-16 border-t border-sv-line">
-            {c.services.items.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 80} className="border-b border-sv-line">
-                <Link href={s.href || "/leistungen"} className="group relative grid gap-4 py-10 sm:grid-cols-[6rem_1fr_1.2fr_auto] sm:items-center sm:gap-10 sm:py-14">
-                  <span className="text-sm font-semibold tracking-[0.2em] text-sv-red-bright">{s.number}</span>
-                  <h3 className="text-5xl text-sv-paper transition-transform duration-500 group-hover:translate-x-2 sm:text-7xl">{s.title}</h3>
-                  <p className="max-w-lg text-base leading-relaxed text-sv-dim">{s.text}</p>
-                  <span aria-hidden className="hidden h-14 w-14 items-center justify-center rounded-full border border-sv-line text-xl text-sv-paper transition-all duration-500 group-hover:border-sv-red group-hover:bg-sv-red sm:flex">
-                    →
-                  </span>
-                  <span aria-hidden className="absolute bottom-[-1px] left-0 h-px w-full origin-left scale-x-0 bg-sv-red-bright transition-transform duration-700 group-hover:scale-x-100" />
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          <ServicesBento items={services} />
         </Container>
       </section>
     ),
