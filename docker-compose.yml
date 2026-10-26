@@ -1,0 +1,186 @@
+# Compose project name. Explicit, because the directory is called "frontend" and
+# would otherwise collide with any sibling checkout of the same name.
+#
+# ⚠️  Zweiter Klon auf derselben Maschine: COMPOSE_PROJECT_NAME setzen (in `.env`
+# oder als Env-Var), sonst hängt sich der zweite Klon still an die Postgres- und
+# MinIO-Volumes des ersten — `docker compose up -d` meldet Erfolg, beide teilen
+# sich EINE Datenbank. Volumes heißen `<projekt>_postgres_data` /
+# `<projekt>_minio_data`, der Name trennt sie also vollständig.
+# Denk daran, dann auch POSTGRES_PORT / MINIO_PORT / MINIO_CONSOLE_PORT und
+# DATABASE_URL umzubiegen — sonst kollidieren die Host-Ports.
+name: ${COMPOSE_PROJECT_NAME:-nextcms}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRESPW:-postgres}
+      POSTGRES_DB: nextcms
+    # Host port 5433 — 5432 is commonly taken by another local Postgres.
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "${MINIO_PORT:-9000}:9000" # S3 API
+      - "${MINIO_CONSOLE_PORT:-9001}:9001" # Web console
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Einmalig pro Start: Schema, Seed und MinIO-Buckets. Laeuft durch und
+  # beendet sich; die Anwendung wartet darauf.
+  #
+  # Das schliesst die letzte Luecke in "laeuft autark": bis hierher brauchte ein
+  # frischer Rechner trotz Compose noch Node und pnpm auf dem HOST, nur um
+  # einmal `pnpm db:setup` auszufuehren — das Runtime-Image hat weder tsx noch
+  # drizzle-kit. Jetzt macht das die `migrator`-Stufe im Dockerfile, die beides
+  # mitbringt, ohne dass davon etwas im Laufzeit-Image landet.
+  #
+  # Wiederholbar, deshalb ohne Sonderbehandlung bei jedem `up`: Migrationen
+  # laufen ueber das Drizzle-Journal, die Seeds sind ON-CONFLICT-Upserts.
+  # SEED_PRESET=minimal laesst die Demo-Inhalte weg.
+  migrate:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: migrator
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRESPW:-postgres}@postgres:5432/nextcms
+      SEED_PRESET: ${SEED_PRESET:-demo}
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      NEXT_PUBLIC_FRONTEND_MEDIA_BUCKET: ${NEXT_PUBLIC_FRONTEND_MEDIA_BUCKET:-frontend}
+      NEXT_PUBLIC_CONTACT_FORM_UPLOAD_BUCKET: ${NEXT_PUBLIC_CONTACT_FORM_UPLOAD_BUCKET:-form}
+
+  # Die Anwendung. Laeuft mit `docker compose up -d`, ohne Extra-Flag.
+  #
+  #   docker compose up -d --build     alles: Postgres, MinIO, Anwendung
+  #   docker compose up -d postgres minio    nur die Infrastruktur, fuer `pnpm dev`
+  #
+  # Compose ist der Build-und-Start-Weg (`next build` + `node server.js` im
+  # Image). Entwickelt wird OHNE Compose fuer diesen Service: Infrastruktur
+  # hochfahren, dann `pnpm dev` auf dem Host mit Hot Reload.
+  #
+  # ACHTUNG, das Schema legt dieser Service NICHT an. Das Standalone-Image hat
+  # keine devDependencies, also weder tsx noch drizzle-kit. Einmalig vom Host:
+  #   cd frontend && pnpm db:setup && pnpm storage:setup
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      # NEXT_PUBLIC_* werden beim Bauen in das Client-Bundle einkompiliert und
+      # sind zur Laufzeit nicht mehr aenderbar — sie muessen HIER stehen, nicht
+      # unten unter environment. Nach einer Aenderung neu bauen (--build).
+      args:
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-NextCMS}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+        # Muss vom BROWSER erreichbar sein, nicht aus dem Compose-Netz —
+        # deshalb localhost und nicht der Servicename `minio`.
+        NEXT_PUBLIC_S3_PUBLIC_ENDPOINT: ${NEXT_PUBLIC_S3_PUBLIC_ENDPOINT:-http://localhost:${MINIO_PORT:-9000}}
+        NEXT_PUBLIC_FRONTEND_MEDIA_BUCKET: ${NEXT_PUBLIC_FRONTEND_MEDIA_BUCKET:-frontend}
+        NEXT_PUBLIC_PAGEBUILDER_MEDIA_BUCKET: ${NEXT_PUBLIC_PAGEBUILDER_MEDIA_BUCKET:-frontend}
+        NEXT_PUBLIC_CONTACT_FORM_UPLOAD_BUCKET: ${NEXT_PUBLIC_CONTACT_FORM_UPLOAD_BUCKET:-form}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      # Ohne Schema startet die Anwendung zwar, kann aber nichts anzeigen.
+      migrate:
+        condition: service_completed_successfully
+    # Serverseitige Adressen gelten IM Compose-Netz und weichen deshalb bewusst
+    # von der .env ab: dort steht localhost:5433 / localhost:9000, weil die .env
+    # fuer `pnpm dev` auf dem HOST gilt. Im Netz heissen sie postgres:5432 und
+    # minio:9000. Eine einzige .env kann beide Sichten nicht bedienen, also
+    # ueberschreibt der Service genau die zwei Adressen und erbt den Rest.
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRESPW:-postgres}@postgres:5432/nextcms
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET fehlt in der .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:${APP_PORT:-3000}}
+      ENABLE_SMTP: ${ENABLE_SMTP:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_EMAIL: ${SMTP_EMAIL:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # Geplante Veroeffentlichung. `pages.publish_at` und `blog_posts.publish_at`
+  # halten den Zeitpunkt, umgeschaltet wird erst, wenn jemand
+  # POST /api/cron/publish aufruft — ohne Aufrufer passiert schlicht nichts, und
+  # das ist der Fehler, den ein frischer Klon nicht bemerkt.
+  #
+  # Der Weg geht bewusst ueber HTTP und nicht direkt in die Datenbank:
+  # Veroeffentlichen muss `revalidatePath()` aufrufen, und das wirkt nur
+  # innerhalb eines Next.js-Requests.
+  #
+  # Ohne CRON_SECRET antwortet der Endpunkt immer mit 401. Dann laeuft der
+  # Dienst absichtlich leer statt im Minutentakt gegen eine Wand.
+  cron:
+    image: curlimages/curl:8.11.1
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_healthy
+    environment:
+      CRON_SECRET: ${CRON_SECRET:-}
+      CRON_INTERVAL_SECONDS: ${CRON_INTERVAL_SECONDS:-3600}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -z "$$CRON_SECRET" ]; then
+          echo "[cron] CRON_SECRET ist leer - geplante Veroeffentlichung ist aus."
+          echo "[cron] Token erzeugen: openssl rand -hex 32, dann in die .env."
+          while true; do sleep 3600; done
+        fi
+        echo "[cron] Veroeffentlichungslauf alle $$CRON_INTERVAL_SECONDS Sekunden."
+        while true; do
+          curl -fsS -X POST -H "Authorization: Bearer $$CRON_SECRET" \
+            http://frontend:3000/api/cron/publish \
+            && echo "" || echo "[cron] Lauf fehlgeschlagen"
+          sleep "$$CRON_INTERVAL_SECONDS"
+        done
+
+volumes:
+  postgres_data:
+  minio_data:

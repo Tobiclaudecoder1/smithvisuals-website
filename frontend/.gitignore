@@ -1,0 +1,99 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnpm-store/
+
+# ── Lockfiles ─────────────────────────────────────────────────────────────────
+# pnpm is the package manager (Dockerfile: `pnpm install --frozen-lockfile`).
+# pnpm-lock.yaml IS committed; a second lockfile silently drifts from it.
+package-lock.json
+yarn.lock
+
+# ── Next.js build output ──────────────────────────────────────────────────────
+# Next.js build output: `.next` plus jedes `.next-<name>` aus NEXT_DIST_DIR.
+/.next*/
+/out/
+/build
+/dist
+next-env.d.ts
+*.tsbuildinfo
+.swc/
+.turbo/
+
+# ── Environment files (credentials — never commit) ────────────────────────────
+# Covers .env, .env.local, .env.deploy, .env.production, *.bak variants …
+#
+# AUSNAHME: `frontend/.env` selbst ist ein versionierter SYMLINK auf `../.env`
+# (force-added, `git ls-files -s frontend/.env` zeigt Modus 120000). Git
+# speichert davon nur das Linkziel "../.env", keinen Inhalt — die echte Datei
+# im Repo-Root bleibt durch die Root-.gitignore ausgeschlossen. Der Symlink ist
+# versioniert, damit ein frischer Klon nach `cp .env.example .env` sofort laeuft
+# und niemand den Handgriff vergisst. Nicht loeschen; falls doch:
+# `ln -s ../.env frontend/.env`.
+.env
+.env.*
+!.env.example
+
+# ── Secrets / keys ────────────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Test / QA artifacts ───────────────────────────────────────────────────────
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/.playwright-mcp
+.nyc_output
+
+# ── Tool caches ───────────────────────────────────────────────────────────────
+.eslintcache
+.stylelintcache
+.cache/
+*.tgz
+
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ── Hosting ───────────────────────────────────────────────────────────────────
+.vercel
+
+# ── AI / agent workspaces ─────────────────────────────────────────────────────
+.claude/
+.aider*
+
+# ── One-off maintenance / debug scripts ───────────────────────────────────────
+# Throwaway .mts runners; anything meant to stay is a committed .ts in scripts/.
+scripts/*.mts
+
+# ── Backup / dump artifacts ───────────────────────────────────────────────────
+scripts/backup_*.json
+*.bak
+*.orig
+*.rej
+

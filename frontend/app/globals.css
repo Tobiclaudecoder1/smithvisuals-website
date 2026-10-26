@@ -1,0 +1,645 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind liest .gitignore nur innerhalb eines Git-Repos. Ohne Repo (oder in
+   einem frischen Checkout ohne .git) scannt es sonst die Build-Ordner mit und
+   erzeugt aus minifiziertem JS kaputte Utility-Kandidaten — Symptom:
+   "Parsing CSS source code failed" an einer Zeile, die globals.css nicht hat. */
+@source not "../.next";
+@source not "../.next-*";
+
+/* Pagebuilder utility contract. Tailwind v4 cannot discover class names saved
+   in Page Documents, so the editor-supported subset is generated explicitly. */
+@source inline("{sm:,md:,lg:,xl:,2xl:,hover:,focus:,dark:}{block,inline,inline-block,hidden,flex,inline-flex,grid,relative,absolute,sticky,overflow-hidden,overflow-auto,w-full,h-full,min-h-screen,mx-auto,text-left,text-center,text-right,font-normal,font-medium,font-semibold,font-bold,italic,underline,uppercase,object-cover,object-contain}");
+@source inline("{sm:,md:,lg:,xl:,2xl:,hover:,focus:}{p,px,py,pt,pr,pb,pl,m,mx,my,mt,mr,mb,ml,gap,space-x,space-y}-{0,1,2,3,4,5,6,8,10,12,16,20,24,32}");
+@source inline("{sm:,md:,lg:,xl:,2xl:}{grid-cols,col-span}-{1,2,3,4,5,6,12}");
+@source inline("{sm:,md:,lg:,xl:,2xl:}{text-xs,text-sm,text-base,text-lg,text-xl,text-2xl,text-3xl,text-4xl,text-5xl,text-6xl,max-w-sm,max-w-md,max-w-lg,max-w-xl,max-w-2xl,max-w-3xl,max-w-4xl,max-w-5xl,max-w-6xl,max-w-7xl}");
+@source inline("{hover:,focus:,dark:}{bg-background,bg-card,bg-primary,bg-secondary,bg-muted,bg-accent,bg-transparent,text-foreground,text-primary,text-primary-foreground,text-muted-foreground,text-accent-foreground,text-white,text-black,border,border-0,border-border,border-primary,border-accent,rounded,rounded-md,rounded-lg,rounded-xl,rounded-2xl,rounded-full,shadow-sm,shadow-md,shadow-lg,opacity-0,opacity-50,opacity-75,opacity-100}");
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  /* Neutral light theme — orange accent (#F57A26), warm black as primary, white base.
+     Fix eingestellt; der frühere Farbthema-Umschalter (data-theme) ist entfernt. */
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(20 14% 16%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(20 14% 16%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(20 14% 16%);
+  --primary: hsl(20 14% 16%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(28 85% 95%);
+  --secondary-foreground: hsl(20 14% 16%);
+  --muted: hsl(24 16% 96%);
+  --muted-foreground: hsl(20 8% 42%);
+  --accent: hsl(24 92% 52%);
+  --accent-foreground: hsl(0 0% 100%);
+  /* a11y: darker orange for accent-coloured TEXT on light surfaces.
+     #F57A26 on white is only ~2.6:1; this lands at ~4.7:1 (WCAG AA). Use the
+     light --accent only for fills/borders/icons, --accent-ink for text. */
+  --accent-ink: hsl(24 84% 38%);
+  --destructive: hsl(5 62% 43%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(24 14% 88%);
+  --input: hsl(24 14% 88%);
+  --ring: hsl(24 92% 52%);
+  --accent-gold: hsl(36 92% 50%);
+  --chart-1: hsl(24 92% 52%);
+  --chart-2: hsl(20 14% 30%);
+  --chart-3: hsl(36 92% 62%);
+  --chart-4: hsl(14 68% 52%);
+  --chart-5: hsl(30 30% 46%);
+  --sidebar: hsl(24 20% 98%);
+  --sidebar-foreground: hsl(20 14% 16%);
+  --sidebar-primary: hsl(20 14% 16%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(28 85% 93%);
+  --sidebar-accent-foreground: hsl(20 14% 16%);
+  --sidebar-border: hsl(24 14% 88%);
+  --sidebar-ring: hsl(24 92% 52%);
+
+  --header-brand-top: rgb(120 80 50);
+  --header-brand-grad-start: rgb(38 32 30);
+  --header-brand-grad-end: rgb(245 122 38);
+  --header-brand-top-dark: rgb(250 160 90);
+  --header-brand-grad-start-dark: rgb(250 160 90);
+  --header-brand-grad-end-dark: rgb(245 122 38);
+}
+
+.dark {
+  --background: hsl(20 14% 9%);
+  --foreground: hsl(30 15% 92%);
+  --card: hsl(20 12% 12%);
+  --card-foreground: hsl(30 15% 92%);
+  --popover: hsl(20 12% 12%);
+  --popover-foreground: hsl(30 15% 92%);
+  --primary: hsl(24 92% 54%);
+  --primary-foreground: hsl(20 20% 10%);
+  --secondary: hsl(20 12% 18%);
+  --secondary-foreground: hsl(30 15% 92%);
+  --muted: hsl(20 10% 15%);
+  --muted-foreground: hsl(24 8% 64%);
+  --accent: hsl(24 92% 52%);
+  --accent-foreground: hsl(20 20% 10%);
+  /* dark mode: accent text sits on a dark bg, so a lighter orange is fine */
+  --accent-ink: hsl(28 92% 64%);
+  --destructive: hsl(5 55% 48%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(20 10% 20%);
+  --input: hsl(20 10% 20%);
+  --ring: hsl(24 92% 54%);
+  --accent-gold: hsl(36 92% 55%);
+  --chart-1: hsl(24 92% 56%);
+  --chart-2: hsl(36 80% 62%);
+  --chart-3: hsl(14 68% 58%);
+  --chart-4: hsl(30 30% 60%);
+  --chart-5: hsl(20 14% 50%);
+  --sidebar: hsl(20 16% 7%);
+  --sidebar-foreground: hsl(30 15% 92%);
+  --sidebar-primary: hsl(24 92% 54%);
+  --sidebar-primary-foreground: hsl(20 20% 10%);
+  --sidebar-accent: hsl(20 12% 16%);
+  --sidebar-accent-foreground: hsl(30 15% 92%);
+  --sidebar-border: hsl(20 10% 20%);
+  --sidebar-ring: hsl(24 92% 54%);
+
+  --header-brand-top: rgb(250 160 90);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent-gold: var(--accent-gold);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-display: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* Admin UI is deliberately squarer than the public campaign site: one token
+     flip re-radiuses every rounded-sm/md/lg inside /admin. */
+  .admin-scope {
+    --radius: 0.25rem;
+  }
+  /* System CJK / Arabic fallbacks so non-Latin locales (ar, zh, ja, ko) render
+     with proper script fonts WITHOUT shipping multi-MB webfonts. The browser
+     picks the first installed family that has the glyph. */
+  :root {
+    --font-i18n: "Noto Sans", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP",
+      "Noto Sans KR", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo",
+      "Microsoft YaHei", "Yu Gothic", "Malgun Gothic", "Geeza Pro";
+  }
+  body {
+    font-family: var(--font-body), var(--font-i18n), ui-sans-serif, system-ui, sans-serif;
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), var(--font-body), var(--font-i18n), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* a11y: visible keyboard focus baseline. Applies wherever a component hasn't
+     defined its own focus ring (and harmlessly coexists where it has). Only
+     keyboard/AT focus triggers :focus-visible, so mouse clicks stay clean. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* a11y: skip-to-content link — visually hidden until focused via keyboard. */
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    transform: translateY(-150%);
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+/* a11y: honour the user's reduced-motion preference for CSS-driven animation,
+   transitions and smooth-scroll. JS/Framer animations are gated separately via
+   useReducedMotion() in the components. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skip-link {
+    transition: none;
+  }
+}
+
+@keyframes loader-pulse {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0.35;
+  }
+}
+
+@keyframes notfound-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes notfound-grid-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+@keyframes notfound-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    letter-spacing: 0.5em;
+  }
+  50% {
+    opacity: 1;
+    letter-spacing: 0.56em;
+  }
+}
+
+@layer components {
+  .header-brand-lockup {
+    display: grid;
+    width: 108px;
+    line-height: 1;
+  }
+
+  .header-brand-line-1 {
+    color: var(--header-brand-top);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .header-brand-line-2 {
+    background: linear-gradient(
+      115deg,
+      var(--header-brand-grad-start),
+      var(--header-brand-grad-end)
+    );
+    background-clip: text;
+    color: transparent;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .header-brand-lockup--on-dark .header-brand-line-1 {
+    color: var(--header-brand-top-dark);
+  }
+
+  .header-brand-lockup--on-dark .header-brand-line-2 {
+    background: linear-gradient(
+      115deg,
+      var(--header-brand-grad-start-dark),
+      var(--header-brand-grad-end-dark)
+    );
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer components {
+  /* Lesbarer Fließtext für Blog-/Aktuelles-Beiträge (ersetzt das nicht
+     installierte @tailwindcss/typography-Plugin, markenkonform via Tokens). */
+  .blog-content {
+    color: var(--foreground);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .blog-content > * + * {
+    margin-top: 1.25em;
+  }
+
+  .blog-content p {
+    margin-block: 0;
+  }
+
+  .blog-content h2,
+  .blog-content h3,
+  .blog-content h4,
+  .blog-content h5 {
+    color: var(--primary);
+    font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .blog-content h2 {
+    margin-top: 2.5rem;
+    font-size: 1.6rem;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .blog-content h3 {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+  }
+
+  .blog-content h4 {
+    margin-top: 1.75rem;
+    font-size: 1.1rem;
+  }
+
+  .blog-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+
+  .blog-content a:hover {
+    text-decoration: none;
+  }
+
+  .blog-content strong {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .blog-content ul,
+  .blog-content ol {
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .blog-content ul {
+    list-style: disc;
+  }
+
+  .blog-content ol {
+    list-style: decimal;
+  }
+
+  .blog-content li {
+    padding-left: 0.25rem;
+  }
+
+  .blog-content li::marker {
+    color: var(--accent);
+  }
+
+  .blog-content blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    color: var(--muted-foreground);
+    font-style: italic;
+  }
+
+  .blog-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin-block: 2.5rem;
+  }
+
+  .blog-content code {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.875em;
+    background: var(--muted);
+    padding: 0.15em 0.4em;
+    border-radius: 0.3rem;
+  }
+
+  /* Bilder im Beitrag: volle Spaltenbreite, Nachweis als Bildunterschrift */
+  .blog-content .blog-figure {
+    margin-block: 2.5rem;
+  }
+
+  .blog-content .blog-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .blog-content .blog-figure figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  /* Tabellen — der größte Lesbarkeitsgewinn bei datenlastigen Beiträgen */
+  .blog-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+
+  .blog-content thead {
+    background: var(--primary);
+  }
+
+  .blog-content th {
+    color: var(--primary-foreground);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.6rem 0.85rem;
+    white-space: nowrap;
+  }
+
+  .blog-content td {
+    padding: 0.55rem 0.85rem;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .blog-content tbody tr:nth-child(even) {
+    background: var(--muted);
+  }
+
+  /* Tabellen auf schmalen Screens horizontal scrollbar machen */
+  .blog-content .table-scroll {
+    overflow-x: auto;
+  }
+
+  .blog-content :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ==========================================================================
+   Smith Visuals — öffentliche Seite.
+   Alles hängt an `.smith` (Wrapper in den beiden öffentlichen Layouts), damit
+   /admin seine eigenen Tokens behält. Die Seite ist bewusst nur dunkel:
+   Fotos und Filme wirken auf Schwarz, so wie im Kino.
+   ========================================================================== */
+@theme inline {
+  --font-league: var(--font-league-gothic), "Arial Narrow", sans-serif;
+  --font-geist: var(--font-geist-sans), system-ui, sans-serif;
+  --color-sv-red: var(--sv-red);
+  --color-sv-red-bright: var(--sv-red-bright);
+  --color-sv-ink: var(--sv-ink);
+  --color-sv-paper: var(--sv-paper);
+  --color-sv-line: var(--sv-line);
+  --color-sv-dim: var(--sv-dim);
+  --animate-sv-marquee: sv-marquee 45s linear infinite;
+}
+
+:root:has(.smith) {
+  background: #060709;
+  color-scheme: dark;
+}
+
+.smith {
+  --sv-red: #a11919;
+  --sv-red-bright: #e14545;
+  --sv-ink: #060709;
+  --sv-paper: #f2efea;
+  --sv-line: rgb(242 239 234 / 0.1);
+  --sv-dim: rgb(242 239 234 / 0.56);
+
+  --radius: 0.25rem;
+  --background: #060709;
+  --foreground: #f2efea;
+  --card: #0d0f12;
+  --card-foreground: #f2efea;
+  --popover: #0d0f12;
+  --popover-foreground: #f2efea;
+  --primary: #f2efea;
+  --primary-foreground: #060709;
+  --secondary: #121419;
+  --secondary-foreground: #f2efea;
+  --muted: #121419;
+  --muted-foreground: rgb(242 239 234 / 0.56);
+  --accent: #a11919;
+  --accent-foreground: #ffffff;
+  --accent-ink: #e14545;
+  --destructive: #e14545;
+  --destructive-foreground: #ffffff;
+  --border: rgb(242 239 234 / 0.12);
+  --input: rgb(242 239 234 / 0.16);
+  --ring: #e14545;
+
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--sv-ink);
+  color: var(--sv-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+.smith h1,
+.smith h2,
+.smith h3,
+.smith h4 {
+  font-family: var(--font-league-gothic), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  /* Unter 0.95 stoßen die Umlautpunkte an die Zeile darüber. */
+  line-height: 0.95;
+}
+
+.smith ::selection {
+  background: var(--sv-red);
+  color: #fff;
+}
+
+/* Feines Filmkorn über der ganzen Seite. Fix positioniert, klickt nicht mit. */
+.sv-grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: sv-grain 1.2s steps(6) infinite;
+}
+
+@keyframes sv-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes sv-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes sv-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes sv-word {
+  0% { opacity: 0; transform: translateY(60%); }
+  12%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-60%); }
+}
+
+/* Kleine Laufschrift im Stil einer Kamera-Einblendung. */
+.sv-eyebrow {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sv-dim);
+}
+.sv-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.75rem;
+  border-radius: 999px;
+  background: var(--sv-red-bright);
+  vertical-align: 0.05rem;
+}
+
+/* Rechtstexte aus der DB bringen eigene, helle Tailwind-Klassen mit. */
+.smith .sv-legal :is(p, li, td, span, address) { color: rgb(242 239 234 / 0.78) !important; }
+.smith .sv-legal :is(h1, h2, h3, h4, strong) { color: var(--sv-paper) !important; }
+.smith .sv-legal :is(section, div, table, tr, td, th, h2) { border-color: var(--sv-line) !important; background: transparent !important; }
+.smith .sv-legal a { color: var(--sv-red-bright) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-grain::after { animation: none; }
+  .smith .animate-sv-marquee { animation: none; }
+}

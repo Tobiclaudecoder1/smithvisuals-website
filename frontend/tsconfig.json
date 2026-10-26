@@ -1,0 +1,69 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  // `.next*` deckt das Standard-Build-Verzeichnis UND jedes per NEXT_DIST_DIR
+  // gesetzte `.next-<name>` ab (parallele Dev-Server, siehe README) — statt für
+  // jeden Agenten/Branch eine weitere Zeile anzuhängen.
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next*/types/**/*.ts",
+    ".next*/dev/types/**/*.ts",
+    ".next-cleanup/types/**/*.ts",
+    ".next-cleanup/dev/types/**/*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-privacy/types/**/*.ts",
+    ".next-privacy/dev/types/**/*.ts",
+    ".next-neutral/types/**/*.ts",
+    ".next-neutral/dev/types/**/*.ts",
+    ".next-i18n/types/**/*.ts",
+    ".next-i18n/dev/types/**/*.ts",
+    ".next-verify/types/**/*.ts",
+    ".next-verify/dev/types/**/*.ts",
+    ".next-comp/types/**/*.ts",
+    ".next-comp/dev/types/**/*.ts",
+    ".next-props/types/**/*.ts",
+    ".next-props/dev/types/**/*.ts",
+    ".next-schemasrc/types/**/*.ts",
+    ".next-schemasrc/dev/types/**/*.ts",
+    ".next-verify-build/types/**/*.ts",
+    ".next-verify-build/dev/types/**/*.ts",
+    ".next-old/types/**/*.ts",
+    ".next-old/dev/types/**/*.ts",
+    ".next-apicheck/types/**/*.ts",
+    ".next-apicheck/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

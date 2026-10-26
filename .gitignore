@@ -1,0 +1,43 @@
+# ── Repo-Root ────────────────────────────────────────────────────────────────
+# Die Anwendung liegt in `frontend/` und bringt ihre eigene, ausfuehrliche
+# .gitignore mit. Hier steht nur, was den Root betrifft.
+
+# ── Environment (Credentials — niemals committen) ────────────────────────────
+# `.env` liegt bewusst HIER, nicht in frontend/: docker-compose.yml steht im
+# Root und interpoliert ${POSTGRES_PORT}, ${COMPOSE_PROJECT_NAME} & Co.
+# ausschliesslich aus einer .env neben sich. `frontend/.env` ist ein Symlink
+# hierauf, damit Next.js und die Scripts dieselbe Datei lesen — eine Wahrheit,
+# kein Abgleich von Hand.
+.env
+.env.*
+!.env.example
+
+# ── Secrets / Keys ───────────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Editor / OS ──────────────────────────────────────────────────────────────
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ── AI / Agent-Workspaces ────────────────────────────────────────────────────
+.claude/
+.aider*
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+
+# Rohmaterial der alten Seite (Mirror, nicht Teil der Anwendung)
+_source/
+.playwright-mcp/
+# Skill-Installationen der Agents
+.agents/

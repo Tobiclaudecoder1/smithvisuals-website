@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+*.md
+.DS_Store
+.vscode
+.idea
+*.log
+npm-debug.log*
+.turbo
+coverage
+.claude
+
