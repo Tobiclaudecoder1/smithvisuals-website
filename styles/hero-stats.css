@@ -271,3 +271,8 @@
   .hero--video .hero__video-container { background-color: #14131b; }
   .hero--video .hero__video { object-fit: cover; }
 }
+
+/* Stabil auf allen Grafikkarten: flache Ebenen statt preserve-3d/translateZ (siehe interactions.css) */
+.hs-card { transform-style: flat !important; }
+.hs-chart, .hs-num, .hs-label, .hs-sub { transform: none !important; }
+.hs-glare { background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 50%) !important; }

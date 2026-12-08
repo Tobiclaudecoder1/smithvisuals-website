@@ -74,23 +74,21 @@
     });
   });
 
-  // Maus: Frage öffnet sich beim Darüberfahren. Die vorher offene schließt sich
-  // sofort, die Scrollposition wird ausgeglichen, damit nichts unter dem Cursor springt.
+  // Maus: Frage öffnet sich, wenn der Zeiger kurz darauf ruht. Damit unter dem
+  // Zeiger nichts springt, schließen sich nur Fragen UNTERHALB, weich animiert.
+  // Fragen darüber bleiben offen; es wird nie automatisch gescrollt.
   if (fine && items.length) {
     var hoverTimer = null;
-    items.forEach(function (item) {
+    items.forEach(function (item, idx) {
       item.addEventListener('mouseenter', function () {
         clearTimeout(hoverTimer);
         if (item.open && !item.classList.contains('is-closing')) return;
         hoverTimer = setTimeout(function () {
-          var before = item.getBoundingClientRect().top;
-          items.forEach(function (other) {
-            if (other !== item && other.open) setOpen(other, false, false);
+          items.forEach(function (other, j) {
+            if (j > idx && other.open && !other.classList.contains('is-closing')) setOpen(other, false, true);
           });
-          var shift = item.getBoundingClientRect().top - before;
-          if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
           setOpen(item, true, true);
-        }, 140);
+        }, 250);
       });
       item.addEventListener('mouseleave', function () { clearTimeout(hoverTimer); });
     });

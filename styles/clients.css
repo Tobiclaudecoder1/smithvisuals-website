@@ -128,3 +128,11 @@
     display: none;
   }
 }
+
+/* JS-Steuerung: weiches Abbremsen statt hartem Stopp */
+.clients__marquee.is-js .clients__track { animation: none; will-change: transform; }
+.clients__logo { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.clients__logo img { transition: filter .45s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) and (pointer: fine) {
+  .clients__logo:hover { transform: translateY(-3px) scale(1.06); }
+}

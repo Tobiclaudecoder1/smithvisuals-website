@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Carlution x RTL | Event-Produktion in Köln | Smith Visuals</title>
+  <meta name="description" content="Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und einen Recap-Film produziert." />
   <link rel="canonical" href="https://smithvisuals.de/projekt-carlution-rtl.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Carlution x RTL | Event-Produktion in Köln | Smith Visuals" />
-  <meta property="og:description" content="Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und ein Recap-Video produziert. Daraus ist eine fortlaufende Zusammenarbeit mit weiteren Produktionen entstanden." />
+  <meta property="og:description" content="Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und einen Recap-Film produziert." />
   <meta property="og:url" content="https://smithvisuals.de/projekt-carlution-rtl.html" />
   <meta property="og:image" content="https://smithvisuals.de/assets/portfolio/og-image.jpg" />
   <meta property="og:locale" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="description" content="Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und ein Recap-Video produziert. Daraus ist eine fortlaufende Zusammenarbeit mit weiteren Produktionen entstanden.">
   <link rel="icon" type="image/svg+xml" href="assets/Favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/favicon-512.png">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="styles/tokens.css?v=1">
   <link rel="stylesheet" href="styles/base.css?v=1">
   <link rel="stylesheet" href="styles/portfolio.css?v=1">
+  <link rel="stylesheet" href="styles/project-story.css?v=3">
   <style>
     body { background: var(--c-bg); color: var(--c-text); }
     .project-header {
@@ -86,22 +87,8 @@
       align-items: flex-start;
       gap: var(--space-3);
     }
-    .project-bts {
-      margin-bottom: var(--space-6);
-      background: var(--c-bg-elevated);
-      border: 1px solid var(--c-border-hair);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .project-bts img {
-      width: 100%;
-      max-height: 28rem;
-      object-fit: cover;
-      object-position: center 40%;
-      display: block;
-    }
-    .project-bts figcaption {
-      padding: var(--space-3) var(--space-4);
+    .project-credit {
+      margin-top: var(--space-4);
       font-size: var(--fs-body-sm);
       color: var(--c-text-dim);
     }
@@ -112,53 +99,93 @@
     <div class="container">
       <a href="index.html#portfolio" class="back-btn">&larr; Zurück zur Übersicht</a>
       <h1 class="project-title section-title">Carlution x RTL | Event-Produktion in Köln</h1>
-      <p class="project-lead">Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und ein Recap-Video produziert. Daraus ist eine fortlaufende Zusammenarbeit mit weiteren Produktionen entstanden.</p>
+      <p class="project-lead">Für das gemeinsame Kundenevent von Carlution und RTL in Köln habe ich Vorträge, Gäste-Interviews und einen Recap-Film produziert. Daraus ist eine fortlaufende Zusammenarbeit mit weiteren Produktionen entstanden.</p>
       <div class="project-facts">
-        <div class="project-fact">
-          <span class="project-fact__label">Kunde</span>
-          <span class="project-fact__value">Carlution x RTL (Kundenevent Köln)</span>
-        </div>
-        <div class="project-fact">
-          <span class="project-fact__label">Format</span>
-          <span class="project-fact__value">Recap-Aftermovie, Gäste-Interviews & Vorträge</span>
-        </div>
-        <div class="project-fact">
-          <span class="project-fact__label">Setup</span>
-          <span class="project-fact__value">Zwei Kameras, Live-Regiemonitor & direkter Tonabgriff</span>
-        </div>
-        <div class="project-fact">
-          <span class="project-fact__label">Ergebnis</span>
-          <span class="project-fact__value">Langfristige Folge-Zusammenarbeit für weitere Produktionen</span>
-        </div>
+        <div class="project-fact"><span class="project-fact__label">Kunde</span><span class="project-fact__value">Carlution x RTL, Kundenevent in Köln</span></div>
+        <div class="project-fact"><span class="project-fact__label">Format</span><span class="project-fact__value">Recap-Film, Interviews und Vorträge</span></div>
+        <div class="project-fact"><span class="project-fact__label">Setup</span><span class="project-fact__value">Zwei Kameras und direkter Tonabgriff</span></div>
+        <div class="project-fact"><span class="project-fact__label">Ergebnis</span><span class="project-fact__value">Folgeaufträge in den Autohäusern</span></div>
       </div>
     </div>
   </header>
 
   <main class="container" style="padding-bottom: var(--space-8);">
-    <figure class="project-bts">
-      <img src="assets/fotos/W12_unternehmen-carlution.webp" alt="Interview-Set beim Kundenevent von Carlution und RTL mit Kamera und Live-Regiemonitor" loading="lazy" width="750" height="1000" />
-      <figcaption>Behind the Scenes: Interview-Set beim Kundenevent von Carlution und RTL in Köln</figcaption>
-    </figure>
+    <section class="ps-film ps-film--wide" aria-labelledby="cr-film-title">
+      <div class="ps-player ps-player--wide" data-video="assets/projects/carlution-rtl/rtl-recap-wide.mp4">
+            <button type="button" class="ps-player__btn" aria-label="Recap-Film zum Event von Carlution und RTL abspielen">
+              <img src="assets/projects/carlution-rtl/rtl-recap-wide.jpg" alt="" loading="lazy" />
+              <span class="ps-player__icon" aria-hidden="true"></span>
+              <span class="ps-player__label">Recap · 1:16 Min.</span>
+            </button>
+          </div>
+      <div>
+        <p class="ps-eyebrow">Der Recap-Film</p>
+        <h2 class="ps-h2" id="cr-film-title">Ein Abend bei RTL in Köln.</h2>
+        <p class="ps-text">Carlution und RTL haben gemeinsam Autohäuser zu einem Kundenevent nach Köln eingeladen. Ich habe den Tag begleitet: Vorträge auf der Bühne, Gespräche mit Gästen und Speakern und die Eindrücke hinter den Kulissen. Der Recap-Film fasst das Event in gut einer Minute zusammen.</p>
+        <ul class="ps-film__list">
+          <li>Recap im Querformat und als Hochformat-Reel</li>
+          <li>Interviews mit Speakern und Gästen</li>
+          <li>Vorträge mit zwei Kameras aufgezeichnet</li>
+          <li>Direkter Tonabgriff für sauberen Ton</li>
+        </ul>
+        <p class="ps-meta">Zum Abspielen auf einen Film klicken. Die Filme laufen mit Ton.</p>
+      </div>
+    </section>
 
-    <ul class="portfolio__grid">
-      <li class="portfolio__item">
-        <video class="portfolio__img portfolio__media" data-src="assets/projects/carlution-rtl/rtl-speaker.mp4" poster="assets/projects/carlution-rtl/rtl-speaker-poster.webp" muted loop playsinline aria-label="Vortrag beim Kundenevent von Carlution und RTL"><track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache"></video>
-      </li>
-      <li class="portfolio__item">
-        <video class="portfolio__img portfolio__media" data-src="assets/projects/carlution-rtl/rtl-panel.mp4" poster="assets/projects/carlution-rtl/rtl-panel-poster.webp" muted loop playsinline aria-label="Panel-Talk beim Kundenevent von Carlution und RTL"><track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache"></video>
-      </li>
-      <li class="portfolio__item">
-        <video class="portfolio__img portfolio__media" data-src="assets/projects/carlution-rtl/rtl-event.mp4" poster="assets/projects/carlution-rtl/rtl-event-poster.webp" muted loop playsinline aria-label="Publikum und Stimmung beim Kundenevent von Carlution und RTL"><track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache"></video>
-      </li>
-    </ul>
+    <section class="ps-section" aria-labelledby="cr-ablauf">
+      <p class="ps-eyebrow">So lief das Projekt</p>
+      <h2 class="ps-h2" id="cr-ablauf">Ein Event, mehrere Formate.</h2>
+      <div class="ps-steps">
+        <div class="ps-step"><span class="ps-step__num">01</span><h3>Vorbereitung</h3><p>Ablauf und Interviews vorab mit Carlution abgestimmt, damit am Eventtag jeder Moment sitzt.</p></div>
+        <div class="ps-step"><span class="ps-step__num">02</span><h3>Eventtag</h3><p>Vorträge mit zwei Kameras und direktem Ton, dazwischen Interviews mit Gästen und Eindrücke vom Abend.</p></div>
+        <div class="ps-step"><span class="ps-step__num">03</span><h3>Ergebnis</h3><p>Recap-Film, Hochformat-Reels mit den Interviews und Material für das laufende Marketing von Carlution.</p></div>
+      </div>
+    </section>
+
+    <section class="ps-section" aria-labelledby="cr-filme">
+      <p class="ps-eyebrow">Interviews vom Event</p>
+      <h2 class="ps-h2" id="cr-filme">Stimmen aus dem Saal.</h2>
+      <ul class="ps-gallery ps-gallery--films ps-gallery--reels">
+        <li class="ps-tile">
+          <div class="ps-player ps-player--portrait" data-video="assets/projects/carlution-rtl/rtl-benjamin.mp4">
+            <button type="button" class="ps-player__btn" aria-label="Speaker im Interview abspielen">
+              <img src="assets/projects/carlution-rtl/rtl-benjamin.jpg" alt="" loading="lazy" />
+              <span class="ps-player__icon" aria-hidden="true"></span>
+              <span class="ps-player__label">1:04 Min.</span>
+            </button>
+          </div>
+          <p class="ps-tile__cap"><span class="ps-tile__title">Speaker im Interview</span><span class="ps-tile__desc">Interview-Reel vom Eventabend</span></p>
+        </li>
+        <li class="ps-tile">
+          <div class="ps-player ps-player--portrait" data-video="assets/projects/carlution-rtl/rtl-interview-2.mp4">
+            <button type="button" class="ps-player__btn" aria-label="Stimme vom Event abspielen">
+              <img src="assets/projects/carlution-rtl/rtl-interview-2.jpg" alt="" loading="lazy" />
+              <span class="ps-player__icon" aria-hidden="true"></span>
+              <span class="ps-player__label">0:43 Min.</span>
+            </button>
+          </div>
+          <p class="ps-tile__cap"><span class="ps-tile__title">Stimme vom Event</span><span class="ps-tile__desc">Speaker im Gespräch vor der Carlution-Wand</span></p>
+        </li>
+        <li class="ps-tile">
+          <div class="ps-player ps-player--portrait" data-video="assets/projects/carlution-rtl/rtl-interview-3.mp4">
+            <button type="button" class="ps-player__btn" aria-label="Gäste im Gespräch abspielen">
+              <img src="assets/projects/carlution-rtl/rtl-interview-3.jpg" alt="" loading="lazy" />
+              <span class="ps-player__icon" aria-hidden="true"></span>
+              <span class="ps-player__label">0:54 Min.</span>
+            </button>
+          </div>
+          <p class="ps-tile__cap"><span class="ps-tile__title">Gäste im Gespräch</span><span class="ps-tile__desc">Zwei Gäste im Interview</span></p>
+        </li>
+      </ul>
+    </section>
 
     <div class="project-cta">
       <h2 class="section-title" style="font-size: clamp(1.8rem, 1.4rem + 2vw, 3rem);">Ähnliches Projekt geplant?</h2>
-      <p style="color: var(--c-text-dim); max-width: 55ch;">Lassen Sie uns in einem kostenfreien Erstgespräch klären, wie wir Ihre Einrichtung, Ihr Unternehmen oder Ihr Event optimal in Szene setzen.</p>
+      <p style="color: var(--c-text-dim); max-width: 55ch;">Lassen Sie uns in einem kostenfreien Erstgespräch klären, wie wir Ihr Event filmisch begleiten und daraus Content für Wochen machen.</p>
       <a href="index.html?anfrage=Event#kontakt" class="btn btn--primary">Kostenfreies Erstgespräch vereinbaren</a>
     </div>
   </main>
 
-  <script src="js/video-interaction.js?v=3"></script>
+  <script src="js/project-player.js?v=1" defer></script>
 </body>
 </html>

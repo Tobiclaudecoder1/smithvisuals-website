@@ -132,3 +132,16 @@
 .ps-tile__desc { display: block; margin-top: .15rem; font-size: var(--fs-body-sm); color: var(--c-text-dim); }
 .ps-gallery--films .ps-player__icon { width: 3.25rem; height: 3.25rem; margin: -1.625rem 0 0 -1.625rem; }
 .ps-gallery--films .ps-player__icon::before { border-width: .6rem 0 .6rem 1rem; margin-left: .2rem; }
+
+/* Reel-Raster (Hochformat-Filme) */
+.ps-gallery--reels { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-4); }
+@media (min-width: 48rem) { .ps-gallery--reels { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (min-width: 64rem) { .ps-gallery--reels { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 54rem; } }
+.ps-gallery--reels .ps-player--portrait { max-width: none; width: 100%; }
+.ps-gallery--reels .ps-player__icon { width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; }
+.ps-gallery--reels .ps-player__icon::before { border-width: .55rem 0 .55rem .9rem; margin-left: .2rem; }
+.ps-gallery--reels .ps-tile__cap { margin-top: .6rem; }
+.ps-group-label { margin: var(--space-6) 0 var(--space-3); font-size: var(--fs-body-sm); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent-on-dark); }
+.ps-quote { margin: var(--space-7) 0 0; padding: var(--space-5) var(--space-6); background: var(--c-bg-elevated); border: 1px solid var(--c-border-hair); border-left: 4px solid var(--c-accent); border-radius: var(--radius-md); }
+.ps-quote p { font-size: clamp(1.15rem, 1rem + .5vw, 1.45rem); font-weight: 600; color: var(--c-text); }
+.ps-quote footer { margin-top: var(--space-2); font-size: var(--fs-body-sm); font-weight: 700; color: var(--c-accent-on-dark); text-transform: uppercase; letter-spacing: .06em; }
