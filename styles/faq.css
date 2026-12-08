@@ -1,0 +1,123 @@
+/* =========================================================
+   Smith Visuals — FAQ-Sektion (Kapitel 04)
+   ========================================================= */
+
+.faq {
+  background: var(--c-light);
+  color: var(--c-text-dark);
+  padding-block: var(--space-8);
+}
+
+.faq__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-7);
+  max-width: 56rem;
+}
+
+.faq__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.faq__eyebrow {
+  color: var(--c-accent);
+}
+
+.faq__title {
+  color: var(--c-text-dark);
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.faq__item {
+  width: 100%;
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-soft);
+}
+
+.faq__item[open] {
+  border-color: var(--c-accent);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-body-lg);
+  color: var(--c-text-dark);
+  user-select: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--c-light);
+  color: var(--c-accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-soft), background-color var(--dur-fast) var(--ease-soft), color var(--dur-fast) var(--ease-soft);
+}
+
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+.faq__answer {
+  padding: 0 var(--space-5) var(--space-4);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim-on-light);
+}
+
+.faq__inline-link {
+  color: var(--c-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.faq__footer-text {
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  color: var(--c-text-dark);
+}

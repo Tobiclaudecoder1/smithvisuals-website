@@ -1,0 +1,155 @@
+/* =========================================================
+   Smith Visuals — So arbeite ich (Section 6: 3 Foto-Karten W28, W26, W29)
+   ========================================================= */
+
+.usp {
+  background-color: var(--c-bg);
+  background-image: radial-gradient(circle at 100% 100%, rgba(161, 25, 25, 0.25) 0%, transparent 65%);
+  padding-block: var(--space-8);
+}
+
+.usp__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.usp__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.usp__title {
+  color: var(--c-text);
+}
+
+.usp__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+@media (min-width: 58rem) {
+  .usp__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.usp__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-soft), border-color var(--dur-fast) var(--ease-soft);
+}
+
+.usp__card--highlight {
+  border-color: rgba(217, 56, 56, 0.55);
+}
+
+@media (hover: hover) {
+  .usp__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--c-accent);
+  }
+}
+
+.usp__card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.usp__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.usp__num {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: rgba(6, 7, 9, 0.82);
+  border: 1px solid var(--c-border-hair);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  color: var(--c-accent-on-dark);
+}
+
+.usp__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-card-pad);
+  flex: 1;
+}
+
+.usp__card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--c-text);
+  line-height: 1.25;
+}
+
+.usp__card-text {
+  font-size: var(--fs-body);
+  color: var(--c-text-dim);
+  line-height: var(--lh-body);
+}
+
+.usp__quote {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-left: 4px solid var(--c-accent);
+  border-radius: var(--radius-md);
+}
+
+.usp__quote-text {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  font-weight: 600;
+  line-height: var(--lh-body);
+  color: var(--c-text);
+}
+
+.usp__quote-cite {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body-sm);
+  font-weight: 700;
+  color: var(--c-accent-on-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.usp__tech {
+  text-align: center;
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dim);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.usp__tech strong {
+  color: var(--c-text);
+}

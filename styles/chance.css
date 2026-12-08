@@ -1,0 +1,141 @@
+/* =========================================================
+   Smith Visuals — Die Chance (Section 5: Vollbreites Band mit Foto W10)
+   ========================================================= */
+
+.chance {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-8);
+  background: var(--c-bg);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.chance__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.chance__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.chance__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 7, 9, 0.88) 0%,
+    rgba(6, 7, 9, 0.72) 55%,
+    rgba(6, 7, 9, 0.45) 100%
+  );
+}
+
+.chance__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.chance__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.chance__bar {
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  background: var(--c-accent);
+}
+
+.chance__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 2.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-white);
+}
+
+.chance__headline-accent {
+  color: var(--c-accent-on-dark);
+}
+
+.chance__text {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 38rem;
+}
+
+.chance__actions {
+  margin-top: var(--space-2);
+}
+
+
+/* ---------------------------------------------------------
+   Desktop: Foto als Hochformat-Karte rechts statt hochskaliertes
+   Vollbild (W10 ist nur 750 x 1000 px und wirkt sonst unscharf).
+   Mobil bleibt das Hintergrundbild wie bisher.
+   --------------------------------------------------------- */
+.chance__badge { display: none; }
+
+@media (min-width: 960px) {
+  .chance {
+    min-height: 0;
+    padding-block: var(--space-9, 7rem);
+    background:
+      radial-gradient(ellipse at 85% 50%, rgba(180, 30, 30, 0.14), transparent 60%),
+      var(--c-bg);
+  }
+  .chance__media {
+    inset: auto;
+    top: 50%;
+    right: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+    transform: translateY(-50%) rotate(1.5deg);
+    width: min(30vw, 440px);
+    aspect-ratio: 3 / 4;
+    border-radius: 18px;
+    overflow: visible;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .chance__bg-img {
+    border-radius: 18px;
+    object-position: center center;
+  }
+  .chance__overlay { display: none; }
+  .chance__badge {
+    display: block;
+    position: absolute;
+    left: -2.5rem;
+    bottom: 2.5rem;
+    transform: rotate(-1.5deg);
+    margin: 0;
+    padding: 0.9rem 1.25rem;
+    background: var(--c-accent);
+    color: var(--c-white);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .chance__badge strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+  }
+  .chance__content { max-width: min(44rem, 52vw); }
+}

@@ -1,0 +1,44 @@
+<section class="hero hero--video" id="hero">
+  <h1 class="visually-hidden">Smith Visuals: Videoproduktion aus Köln und Bonn, deutschlandweit. Ein Drehtag, Content für Monate.</h1>
+
+  <div class="hero__video-container">
+    <video
+      id="hero-video"
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="assets/portfolio/hero-showreel-poster.webp"
+      preload="metadata"
+      aria-label="Smith Visuals Showreel: Ein Drehtag. Content für Monate."
+    >
+      <source src="assets/portfolio/hero-showreel-vertical.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)" />
+      <source src="assets/portfolio/hero-showreel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+      <source src="assets/portfolio/hero-showreel.mp4" type="video/mp4" />
+      <track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache">
+    </video>
+  </div>
+
+  <div class="hero__controls">
+    <button type="button" class="hero__sound-toggle" id="hero-sound-toggle" aria-label="Ton einschalten" title="Ton ein-/ausschalten">
+      <svg class="hero__sound-icon hero__sound-icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="hero__sound-icon hero__sound-icon--unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <span class="hero__sound-label">Ton an</span>
+    </button>
+  </div>
+
+  <a class="hero__scroll" href="#hero-intro" aria-label="Nach unten scrollen">
+    <span class="hero__scroll-label">Scroll</span>
+    <svg class="hero__scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  </a>
+</section>

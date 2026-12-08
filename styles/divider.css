@@ -1,0 +1,51 @@
+/* =========================================================
+   Smith Visuals — Divider Section
+   Video-Akkordeon zwischen Services und How-We-Operate: alle Panels
+   im Ruhezustand gleich hoch, das gehoverte Panel wächst auf Kosten
+   der anderen (klassisches Flexbox-Akkordeon-Muster).
+   ========================================================= */
+
+.divider {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(26rem, 55vw, 44rem);
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.divider__panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden;
+  transition: flex-grow var(--dur-slow) var(--ease-soft);
+}
+
+.divider__panel:hover {
+  flex-grow: 5;
+}
+
+.divider__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-soft);
+}
+
+/* Zusätzlicher, dezenter Zoom obendrauf (Figma-Annotation: "Bild wird
+   beim Hover etwas größer") — das Wachsen der Panel-Höhe allein liest
+   sich sonst nur als Layout-Sprung, nicht als bewusster Zoom. */
+.divider__panel:hover .divider__video {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divider__panel { transition: none; }
+  .divider__panel:hover { flex-grow: 1; }
+  .divider__video { transition: none; }
+  .divider__panel:hover .divider__video { transform: none; }
+}

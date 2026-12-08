@@ -1,0 +1,128 @@
+/* =========================================================
+   Smith Visuals — Pakete Section (Section 11, vor FAQ & Kontakt)
+   ========================================================= */
+
+.pakete {
+  background: var(--c-bg);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--c-border-hair);
+}
+
+.pakete__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.pakete__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  max-width: 46rem;
+}
+
+.pakete__title {
+  color: var(--c-text);
+}
+
+.pakete__lead {
+  color: var(--c-text-dim);
+  font-size: var(--fs-body-lg);
+}
+
+.pakete__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .pakete__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 78rem) {
+  .pakete__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.paket-card--highlight {
+  border-color: rgba(225, 69, 69, 0.45);
+  box-shadow: 0 8px 30px rgba(161, 25, 25, 0.14);
+}
+
+.paket-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.paket-card__audience {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-label-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+
+.paket-card .paket-card__tagline {
+  margin-top: 0;
+}
+
+.pakete__included {
+  width: 100%;
+  padding: var(--space-5);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pakete__included-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+
+.pakete__included-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .pakete__included-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pakete__included-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  line-height: var(--lh-body);
+}
+
+.pakete__included-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--c-accent-on-dark);
+  font-weight: 700;
+}

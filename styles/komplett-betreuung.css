@@ -1,0 +1,163 @@
+/* =========================================================
+   Smith Visuals — Abschnitt 6a: Komplett-Betreuung (Foto W34)
+   ========================================================= */
+
+.komplett {
+  background: var(--c-light);
+  color: var(--c-text-dark);
+  padding-block: var(--space-8);
+}
+
+.komplett__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .komplett__split {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-8);
+  }
+}
+
+.komplett__media {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.komplett__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.komplett__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.komplett__content .eyebrow {
+  color: var(--c-accent);
+}
+
+.komplett__title {
+  color: var(--c-text-dark);
+}
+
+.komplett__lead {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim-on-light);
+}
+
+.komplett__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 42rem) {
+  .komplett__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.komplett__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.komplett__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+.komplett__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.komplett__item-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--c-text-dark);
+}
+
+.komplett__item-text {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim-on-light);
+}
+
+.komplett__note {
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dim-on-light);
+  font-style: italic;
+}
+
+.komplett__actions {
+  margin-top: var(--space-1);
+}
+
+/* ---------------------------------------------------------
+   Hover: Karten heben sich an, dunkelroter Schatten (3D-Gefühl)
+   --------------------------------------------------------- */
+.komplett__item {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.28s ease;
+  will-change: transform;
+}
+.komplett__icon {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .komplett__item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(140, 20, 20, 0.35);
+    box-shadow:
+      0 2px 0 rgba(120, 15, 15, 0.9),
+      0 14px 28px -8px rgba(120, 15, 15, 0.45),
+      0 28px 50px -18px rgba(10, 10, 12, 0.55);
+  }
+  .komplett__item:hover .komplett__icon {
+    transform: scale(1.08);
+  }
+}
+.komplett__item:active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -6px rgba(120, 15, 15, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .komplett__item,
+  .komplett__icon { transition: none; }
+  .komplett__item:hover { transform: none; }
+}

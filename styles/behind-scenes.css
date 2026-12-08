@@ -1,0 +1,404 @@
+/* =========================================================
+   Smith Visuals — Über mich Section (Toby Smith, Kapitel 03)
+   ========================================================= */
+
+.behind-scenes {
+  --bs-media-ratio: 665 / 780;
+  --bs-fade-height: 20%;
+
+  background: var(--c-light);
+  color: var(--c-text-dark);
+  padding-block: var(--space-8);
+}
+
+.behind-scenes__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.behind-scenes__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .behind-scenes__top {
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: var(--space-8);
+  }
+}
+
+.behind-scenes__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.behind-scenes__eyebrow {
+  color: var(--c-accent);
+}
+
+.behind-scenes__heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 4.5vw, 6rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__subline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--c-accent);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.behind-scenes__lead {
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 600;
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim-on-light);
+}
+
+.behind-scenes__prose--desktop {
+  display: none;
+}
+
+.behind-scenes__prose--mobile {
+  display: flex;
+}
+
+@media (min-width: 48rem) {
+  .behind-scenes__prose--desktop {
+    display: flex;
+  }
+  .behind-scenes__prose--mobile {
+    display: none;
+  }
+}
+
+/* ---------- Media ---------- */
+.behind-scenes__media {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--bs-media-ratio);
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---------- 4 Kennzahlen-Karten ---------- */
+.behind-scenes__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 56rem) {
+  .behind-scenes__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.behind-scenes__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.behind-scenes__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.behind-scenes__stat-label {
+  font-weight: 700;
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-dark);
+}
+
+/* ---------- Checkliste & Abschluss-Box ---------- */
+.behind-scenes__bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .behind-scenes__bottom {
+    grid-template-columns: 1.25fr 0.85fr;
+  }
+}
+
+.behind-scenes__trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-card-pad);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__trust-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__trust-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.behind-scenes__trust-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__trust-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.behind-scenes__cta-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-card-pad);
+  background: var(--c-bg);
+  color: var(--c-text);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-white);
+}
+
+.behind-scenes__cta-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim);
+}
+
+.behind-scenes__media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.behind-scenes__media {
+  margin: 0;
+  max-width: none;
+}
+
+.behind-scenes__photo {
+  aspect-ratio: 3 / 2;
+  object-position: 60% center;
+}
+
+.behind-scenes__secondary-media {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__secondary-photo {
+  width: 7.5rem;
+  height: 7.5rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  object-position: 60% 35%;
+}
+
+.behind-scenes__caption {
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}
+
+/* ---------------------------------------------------------
+   Über mich: haptischer 3D-Hover für Kacheln, Karten und Fotos
+   (gleiche Sprache wie die Komplett-Betreuung-Karten)
+   --------------------------------------------------------- */
+.behind-scenes__stat,
+.behind-scenes__trust,
+.behind-scenes__cta-box,
+.behind-scenes__media,
+.behind-scenes__secondary-media {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.behind-scenes__photo,
+.behind-scenes__secondary-photo,
+.behind-scenes__stat-num {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .behind-scenes__stat:hover,
+  .behind-scenes__trust:hover,
+  .behind-scenes__media:hover,
+  .behind-scenes__secondary-media:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 0 rgba(120, 15, 15, 0.9),
+      0 14px 28px -8px rgba(120, 15, 15, 0.45),
+      0 28px 50px -18px rgba(10, 10, 12, 0.55);
+  }
+  .behind-scenes__cta-box:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 2px 0 rgba(180, 25, 25, 0.95),
+      0 18px 36px -10px rgba(180, 25, 25, 0.5),
+      0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  }
+  .behind-scenes__stat:hover .behind-scenes__stat-num { transform: scale(1.08); }
+  .behind-scenes__media:hover .behind-scenes__photo,
+  .behind-scenes__secondary-media:hover .behind-scenes__secondary-photo { transform: scale(1.04); }
+}
+.behind-scenes__stat:active,
+.behind-scenes__trust:active,
+.behind-scenes__cta-box:active {
+  transform: translateY(-2px);
+}
+.behind-scenes__media,
+.behind-scenes__secondary-media { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .behind-scenes__stat, .behind-scenes__trust, .behind-scenes__cta-box,
+  .behind-scenes__media, .behind-scenes__secondary-media,
+  .behind-scenes__photo, .behind-scenes__secondary-photo, .behind-scenes__stat-num { transition: none; }
+  .behind-scenes__stat:hover, .behind-scenes__trust:hover, .behind-scenes__cta-box:hover,
+  .behind-scenes__media:hover, .behind-scenes__secondary-media:hover { transform: none; }
+}
+
+/* Zusätzliche Behind-the-Scenes-Fotos unter der Cockpit-Karte */
+.behind-scenes__bts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.behind-scenes__bts-item {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.behind-scenes__bts-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (hover: hover) {
+  .behind-scenes__bts-item:hover {
+    transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-4px);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.18);
+  }
+}
+
+/* LinkedIn-Profil im Über-mich-Bereich */
+.behind-scenes__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: var(--space-4);
+  padding: .6rem 1.1rem .6rem .6rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(6, 7, 9, 0.12);
+  box-shadow: 0 6px 18px rgba(6, 7, 9, 0.06);
+  color: #060709;
+  text-decoration: none;
+  transition: background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.behind-scenes__linkedin:hover,
+.behind-scenes__linkedin:focus-visible {
+  background: #eef5fc;
+  border-color: rgba(10, 102, 194, 0.55);
+  transform: translateY(-2px);
+}
+.behind-scenes__linkedin:focus-visible { outline: 2px solid #0a66c2; outline-offset: 3px; }
+.behind-scenes__linkedin-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: #0a66c2; color: #fff;
+}
+.behind-scenes__linkedin-text { display: flex; flex-direction: column; line-height: 1.2; }
+.behind-scenes__linkedin-label { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0a66c2; }
+.behind-scenes__linkedin-name { font-weight: 700; font-size: var(--fs-body); color: #060709; }
+.behind-scenes__linkedin-arrow { margin-left: .2rem; transition: transform .3s ease; }
+.behind-scenes__linkedin:hover .behind-scenes__linkedin-arrow { transform: translateX(4px); }
