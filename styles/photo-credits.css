@@ -1,0 +1,11 @@
+/* Bildnachweis-Badge (Carlution) */
+.photo-credit {
+  position: absolute; right: .6rem; bottom: .6rem; z-index: 3;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .28rem .55rem; border-radius: 999px;
+  background: rgba(10,10,12,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  pointer-events: none; line-height: 1;
+}
+.photo-credit__txt { font-size: .62rem; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.85); text-transform: uppercase; }
+.photo-credit img { display: block; width: auto !important; height: .8rem !important; max-width: none; object-fit: contain; position: static !important; transform: none !important; filter: none !important; opacity: 1 !important; }
+@media (max-width: 40rem) { .photo-credit { right: .45rem; bottom: .45rem; padding: .22rem .45rem; } .photo-credit img { height: .68rem !important; } }

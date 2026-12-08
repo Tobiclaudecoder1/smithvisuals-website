@@ -227,6 +227,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/kontakt.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/footer.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/interactions.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/photo-credits.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet" href="styles/zielgruppen.css?v=$V" />
     <link rel="stylesheet" href="styles/short-form.css?v=$V" />
@@ -291,6 +292,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/portfolio-video.js?v=$V" defer></script>
   <script src="js/sf-steps.js?v=$V" defer></script>
   <script src="js/clients-marquee.js?v=$V" defer></script>
+  <script src="js/photo-credits.js?v=$V" defer></script>
   <script src="js/hero-stats.js?v=$V" defer></script>
   <script src="js/interactions.js?v=$V" defer></script>
   <script src="js/testimonials-showcase.js?v=$V" defer></script>
