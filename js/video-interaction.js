@@ -66,17 +66,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       interactionTarget.addEventListener('mouseleave', () => { video.muted = true; });
     } else {
-      interactionTarget.addEventListener('click', (e) => {
-        const link = interactionTarget.tagName.toLowerCase() === 'a' ? interactionTarget : interactionTarget.closest('a');
-        if (video.muted) {
-          if (link) e.preventDefault();
-          videos.forEach(v => { if (v !== video) v.muted = true; });
-          video.muted = false;
-        } else {
-          if (link) e.preventDefault();
-          video.muted = true;
-        }
-      });
+      // Karten mit Link öffnen auf dem Handy immer die Projektseite.
+      // Ton per Tap nur bei Videos ohne Link.
+      const link = video.closest('a');
+      if (!link) {
+        interactionTarget.addEventListener('click', () => {
+          if (video.muted) {
+            videos.forEach(v => { if (v !== video) v.muted = true; });
+            video.muted = false;
+          } else {
+            video.muted = true;
+          }
+        });
+      }
     }
   });
 });
