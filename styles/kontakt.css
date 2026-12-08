@@ -762,3 +762,8 @@ a.kontakt__item-value:focus-visible {
   .kf.is-stepped .kf-step.is-active { animation: none; }
   .kf-progress__bar i { transition: none; }
 }
+
+/* Versteckte Zustände immer wirklich ausblenden (display:flex würde [hidden] sonst überschreiben) */
+.kontakt__form[hidden],
+.kontakt__success[hidden],
+.kontakt__feedback[hidden] { display: none !important; }

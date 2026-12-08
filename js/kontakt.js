@@ -204,6 +204,7 @@
       }
       form.reset();
       applyChannel();
+      go(1, { noScroll: true, focus: false });
     }
 
     if (success) {
