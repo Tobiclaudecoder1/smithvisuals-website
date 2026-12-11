@@ -129,3 +129,13 @@
 .hero__top-cta:hover { background: var(--c-accent-hover); transform: translateY(-1px); }
 @media (max-width: 1099px) { .hero__menu { display: none; } .hero__top-cta { margin-left: auto; } }
 @media (max-width: 479px) { .hero__top-cta { padding: .6rem .85rem; font-size: .7rem; } .hero__brand span { font-size: .74rem; } .hero__brand-icon { width: 2rem; height: 2rem; } }
+
+/* Einheitlich Querformat: festes 16:9-Fenster, exakt auf die Footage-Karte des Showreels gezoomt (Laptop + Handy) */
+.hero--split .hero__media { aspect-ratio: 1.789 / 1; max-height: none; border-radius: 16px; background: #0d0e11;
+  box-shadow: 0 0 0 1px rgba(6,7,9,.06), 0 28px 56px -28px rgba(6,7,9,.45); }
+.hero--split .hero__video { position: absolute; width: 187.6%; height: auto; max-width: none; left: -79%; top: -44.4%; object-fit: fill; object-position: 0 0; }
+.hero--split .hero__controls { right: .7rem; bottom: .7rem; }
+@media (max-width: 899px) {
+  .hero--split .hero__media { aspect-ratio: 1.789 / 1; border-radius: 12px; }
+  .hero--split .hero__video { width: 187.6%; left: -79%; top: -44.4%; }
+}
