@@ -10,7 +10,8 @@
   };
   var mqPortrait = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
   var mqSmall = window.matchMedia('(max-width: 767px)');
-  function pick() { return mqPortrait.matches ? 'portrait' : (mqSmall.matches ? 'small' : 'wide'); }
+  var landscapeOnly = video.hasAttribute('data-landscape-only');
+  function pick() { return (mqPortrait.matches && !landscapeOnly) ? 'portrait' : (mqSmall.matches ? 'small' : 'wide'); }
   var current = null;
   function apply() {
     var k = pick();
@@ -31,4 +32,18 @@
   [mqPortrait, mqSmall].forEach(function (mq) {
     if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
   });
+})();
+// Split-Hero: nur den Footage-Teil loopen (Logo-Wand am Ende passt nicht ins Fenster)
+(function () {
+  var v = document.getElementById('hero-video');
+  if (!v) return;
+  var end = parseFloat(v.getAttribute('data-loop-end'));
+  if (!end) return;
+  function check() { if (v.currentTime >= end) { v.currentTime = 0; } }
+  if (v.requestVideoFrameCallback) {
+    var tick = function () { check(); v.requestVideoFrameCallback(tick); };
+    v.requestVideoFrameCallback(tick);
+  } else {
+    v.addEventListener('timeupdate', check);
+  }
 })();

@@ -287,3 +287,17 @@
     text-align: center;
   }
 }
+
+/* Fokus-Modus (aus der Hero-Auswahl): passende Projekte nach vorn */
+.pf-focus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
+  margin: 0 0 var(--space-4, 1rem); padding: .7rem 1rem; border-radius: 12px;
+  background: rgba(161,25,25,.12); border: 1px solid rgba(225,69,69,.35); }
+.pf-focus[hidden] { display: none; }
+.pf-focus__label { font: 600 .92rem/1.3 var(--font-body); color: var(--c-text); }
+.pf-focus__label b { color: var(--c-accent-on-dark); }
+.pf-focus__all { background: none; border: 0; padding: .2rem 0; cursor: pointer; font: 700 .82rem/1 var(--font-body); color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; }
+.portfolio__featured-grid.is-focused .portfolio__featured-card { transition: opacity .5s ease, filter .5s ease; }
+.portfolio__featured-grid.is-focused .portfolio__featured-card.is-match { order: -1; }
+.portfolio__featured-grid.is-focused .portfolio__featured-card:not(.is-match) { opacity: .35; filter: grayscale(.6); }
+.portfolio__featured-grid.is-focused .portfolio__featured-card:not(.is-match):hover { opacity: 1; filter: none; }
+.pf-focus, #portfolio-video { scroll-margin-top: 5.5rem; }

@@ -203,6 +203,8 @@ cat > _head.html <<HEADEOF
   <link rel="stylesheet" href="styles/nav.css?v=$V" />
   <link rel="stylesheet" href="styles/hero.css?v=$V" />
   <link rel="stylesheet" href="styles/hero-stats.css?v=$V" />
+  <link rel="stylesheet" href="styles/hero-split.css?v=$V" />
+  <link rel="stylesheet" href="styles/project-nudge.css?v=$V" />
   <link rel="stylesheet" href="styles/clients.css?v=$V" />
   <link rel="stylesheet" href="styles/grain.css?v=$V" />
   <link rel="stylesheet" href="styles/preloader.css?v=$V" />
@@ -286,6 +288,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/nav.js?v=$V" defer></script>
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-source.js?v=$V" defer></script>
+  <script src="js/hero-choices.js?v=$V" defer></script>
   <!-- <script src="js/hero-typewriter.js?v=$V" defer></script> -->
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
