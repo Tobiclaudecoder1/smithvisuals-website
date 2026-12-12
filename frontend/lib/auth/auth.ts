@@ -169,8 +169,23 @@ async function enforce(
   await recordAttempt(bucket, route, limit.windowSeconds);
 }
 
+// Eine feste Origin (BETTER_AUTH_URL) — oder, für Installationen ohne feste
+// Domain wie PR-Vorschauen unter `<nr>.domain`, eine Positivliste von Hosts
+// (BETTER_AUTH_ALLOWED_HOSTS, kommagetrennt, `*.` erlaubt). Dann bestimmt
+// better-auth die Origin je Request, nimmt aber nur Hosts aus der Liste an.
+const AUTH_ALLOWED_HOSTS = (process.env.BETTER_AUTH_ALLOWED_HOSTS ?? "")
+  .split(",")
+  .map((h) => h.trim())
+  .filter(Boolean);
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: AUTH_ALLOWED_HOSTS.length
+    ? {
+        allowedHosts: AUTH_ALLOWED_HOSTS,
+        protocol: "https",
+        fallback: process.env.BETTER_AUTH_URL || undefined,
+      }
+    : process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
 
   // SECONDARY, per-IP throttle. It runs inside `auth.handler`, so it covers

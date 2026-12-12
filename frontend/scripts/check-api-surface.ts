@@ -85,6 +85,11 @@ const SURFACE: Record<string, Rule> = {
     requires: ["constructEvent"],
     why: "Ein Webhook ohne Signaturprüfung nimmt Zahlungsereignisse von jedem entgegen.",
   },
+  media: {
+    consumer: "den Browser (Medien unter der eigenen Origin)",
+    requires: ["PUBLIC_MEDIA_BUCKETS"],
+    why: "Liest aus dem Object Store. Ohne Bucket-Positivliste wäre jeder Bucket lesbar, auch die Kontakt-Anhänge.",
+  },
   health: {
     consumer: "Monitoring",
     requires: [],

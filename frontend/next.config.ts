@@ -110,6 +110,18 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: SECURITY_HEADERS,
       },
+      // Medien aus dem Object Store unter der eigenen Origin (app/api/media):
+      // hochgeladene Dateien, auch SVG, duerfen hier nie als Dokument mit
+      // Skripten laufen. Spaetere Regel gewinnt bei gleichem Header-Namen.
+      {
+        source: "/api/media/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+          },
+        ],
+      },
     ];
   },
   async redirects() {

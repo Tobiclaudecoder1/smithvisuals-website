@@ -30,7 +30,9 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    # Offizielle MinIO-Images sind nicht mehr ladbar; derselbe gepinnte Fork wie
+    # in docker-compose.coolify.yml.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
