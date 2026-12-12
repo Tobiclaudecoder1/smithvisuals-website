@@ -275,3 +275,9 @@
 .sv .portfolio-intro__inner .heading-tip,
 .sv .ablauf__header .heading-tip,
 .sv .pakete__header .heading-tip { justify-content: center; }
+
+/* Kein Akzent-Seitenbalken an Boxen */
+.sv .ev-benefits { border-left: 1px solid var(--c-border-hair); }
+
+/* Passt alles auf eine Seite, steht die Leiste mittig statt linksbündig */
+.sv .sv-carousel[data-static] .sv-carousel__track { justify-content: center; }
