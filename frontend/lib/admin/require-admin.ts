@@ -77,3 +77,17 @@ export async function requireAdminApiAuth(requiredPermission?: AdminPermission):
   const permission = requiredPermission ?? (pathname ? permissionForAdminPath(pathname) : "system.full");
   return (await permissionsForRole(extractUserRole(user))).includes(permission);
 }
+
+/**
+ * Like `requireAdminAccess(permission)`, but returns the user or `null` instead
+ * of redirecting. For flows that must keep their own return path — the OAuth
+ * consent page sends an anonymous visitor to the login WITH `?next=` back to
+ * itself, which `requireAdminAccess()` (bare `/auth/login`) would lose.
+ * The permission is mandatory: there is no path header to derive it from.
+ */
+export async function getAdminUserWith(requiredPermission: AdminPermission) {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const permissions = await permissionsForRole(extractUserRole(user));
+  return permissions.includes(requiredPermission) ? user : null;
+}

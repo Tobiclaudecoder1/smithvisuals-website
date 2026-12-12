@@ -14,6 +14,7 @@
  *   /api/public     eigene UI, anonym        keine, dafür Rate-Limit + Envelope
  *   /api/v1         fremde Clients           API-Token
  *   /api/mcp        KI-Clients               API-Token
+ *   /api/oauth      KI-Clients (Anmeldung)   anonym, Rate-Limit + PKCE/Code
  *   /api/auth       better-auth              eigener Mechanismus
  *   /api/cron       Scheduler                CRON_SECRET
  *   /api/webhooks   Zahlungsanbieter         Signaturprüfung
@@ -63,6 +64,11 @@ const SURFACE: Record<string, Rule> = {
     consumer: "KI-Clients",
     requires: ["authenticateMcpToken"],
     why: "Der MCP-Endpunkt prüft das Token zentral im Route-Handler.",
+  },
+  oauth: {
+    consumer: "KI-Clients bei der Anmeldung (DCR, Token, Widerruf)",
+    requires: ["rateLimitGuard"],
+    why: "Anonym erreichbar, wie OAuth es verlangt. Zugriff entsteht nur ueber einen vom Admin freigegebenen Code mit PKCE; ohne Rate-Limit waere das Raten von Codes und das Vollschreiben der Client-Tabelle gratis.",
   },
   auth: {
     consumer: "better-auth",

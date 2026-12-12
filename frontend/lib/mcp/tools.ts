@@ -627,12 +627,63 @@ export const MCP_TOOLS: McpTool[] = [
 
 export const TOOLS_BY_NAME = new Map(MCP_TOOLS.map((t) => [t.name, t]));
 
+/**
+ * Anzeigename und Verhaltens-Hinweise je Werkzeug (MCP `annotations`).
+ *
+ * Clients entscheiden daran, was sie ohne Rueckfrage ausfuehren: ChatGPT und
+ * Claude fragen bei `readOnlyHint: false` nach, bei `destructiveHint: true`
+ * deutlicher. `openWorldHint: false` — alles bleibt in dieser Instanz.
+ * Hinweise, keine Sicherheitsgrenze: die Schreibsperre sitzt am Token.
+ */
+const TOOL_META: Record<string, { title: string; destructive?: boolean; idempotent?: boolean }> = {
+  list_pages: { title: "Seiten auflisten" },
+  get_page: { title: "Seite lesen" },
+  list_blocks: { title: "Verfuegbare Bloecke" },
+  update_page_props: { title: "Seiteninhalte aendern", idempotent: true },
+  update_block_props: { title: "Block bearbeiten", idempotent: true },
+  add_block: { title: "Block hinzufuegen" },
+  remove_block: { title: "Block entfernen", destructive: true },
+  create_page: { title: "Seite anlegen" },
+  set_page_status: { title: "Seite veroeffentlichen/zurueckziehen", idempotent: true },
+};
+
+function definitionOf(t: McpTool) {
+  const meta = TOOL_META[t.name] ?? { title: t.name };
+  return {
+    name: t.name,
+    title: meta.title,
+    description: t.description,
+    inputSchema: t.inputSchema,
+    annotations: {
+      title: meta.title,
+      readOnlyHint: !t.write,
+      destructiveHint: t.write ? Boolean(meta.destructive) : false,
+      idempotentHint: !t.write || Boolean(meta.idempotent),
+      openWorldHint: false,
+    },
+  };
+}
+
 /** Nur die Felder, die der MCP-Wire kennt. */
-export const TOOL_DEFINITIONS = MCP_TOOLS.map((t) => ({
-  name: t.name,
-  description: t.description,
-  inputSchema: t.inputSchema,
-}));
+export const TOOL_DEFINITIONS = MCP_TOOLS.map(definitionOf);
+
+/** Was ein Token sieht: ein Nur-Lese-Token bekommt schreibende Werkzeuge gar
+ * nicht erst angeboten — ein Modell, das sie nicht kennt, versucht sie nicht. */
+export function toolDefinitionsFor(canWrite: boolean) {
+  return MCP_TOOLS.filter((t) => canWrite || !t.write).map(definitionOf);
+}
+
+/** Server-Instructions: landen bei Claude/ChatGPT im Systemkontext. */
+export const MCP_SERVER_INSTRUCTIONS = [
+  "Inhaltsverwaltung dieser Website (Seiten, Bloecke, Felder).",
+  "Ablauf: list_pages → get_page(slug) → aendern. Der Seitentyp entscheidet den Weg:",
+  "builder_page ueber Bloecke (update_block_props, add_block, remove_block),",
+  "alle anderen Seiten ueber update_page_props.",
+  "Vor add_block mit list_blocks die verfuegbaren Block-Typen und ihre Felder holen.",
+  "Aenderungen an veroeffentlichten Seiten sind sofort live — im Zweifel erst nachfragen.",
+  "Bei einem Revisionskonflikt (409) die Seite neu lesen und erneut versuchen.",
+  "Jede Aenderung ist im Admin unter „Schnittstellen“ einzeln zuruecknehmbar.",
+].join(" ");
 
 /**
  * Rekursiv mischen, damit `props: { hero: { title: "x" } }` nicht den ganzen

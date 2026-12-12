@@ -8,7 +8,9 @@ import { getModuleConfig } from "@/lib/modules/module-store";
 import { rateLimitGuard, clientIpFromHeaders } from "@/lib/security/rate-limit";
 import { authenticateMcpToken, bearerFromHeaders, type AuthedToken } from "@/lib/mcp/tokens";
 import { recordAudit, truncateError } from "@/lib/mcp/audit";
-import { TOOL_DEFINITIONS, TOOLS_BY_NAME, type ToolResult } from "@/lib/mcp/tools";
+import { MCP_SERVER_INSTRUCTIONS, TOOLS_BY_NAME, toolDefinitionsFor, type ToolResult } from "@/lib/mcp/tools";
+import { resolveSiteUrl } from "@/lib/site-url";
+import { CORS_HEADERS, preflight } from "@/lib/mcp/oauth-http";
 
 /**
  * MCP-Endpunkt dieser Instanz.
@@ -26,6 +28,12 @@ import { TOOL_DEFINITIONS, TOOLS_BY_NAME, type ToolResult } from "@/lib/mcp/tool
  *
  * Der Client MUSS `Accept: application/json, text/event-stream` senden, sonst
  * antwortet der Transport mit 406, noch bevor unser Code laeuft.
+ *
+ * ZWEI WEGE ZUM TOKEN, EINE PRUEFUNG: ein im Admin erzeugtes Token (Claude
+ * Code, Cursor, Skripte) oder eine OAuth-Verbindung (ChatGPT, Claude.ai —
+ * siehe lib/mcp/oauth.ts). Beides landet in `mcp_tokens` und laeuft durch
+ * `authenticateMcpToken`. Der 401 traegt `resource_metadata` (RFC 9728) —
+ * daran findet ein Client den Weg zur Anmeldung.
  */
 
 export const runtime = "nodejs";
@@ -34,8 +42,14 @@ export const dynamic = "force-dynamic";
 function jsonRpcError(status: number, code: number, message: string): Response {
   return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code, message } }), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...CORS_HEADERS },
   });
+}
+
+function withCors(res: Response): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
 /** Liest den Tool-Namen aus dem Body, ohne den Request zu verbrauchen. */
@@ -72,15 +86,20 @@ async function handle(req: Request): Promise<Response> {
     headers: req.headers,
     message: "Zu viele MCP-Anfragen",
   });
-  if (limited) return limited;
+  if (limited) return withCors(limited);
 
   const token: AuthedToken | null = await authenticateMcpToken(bearerFromHeaders(req.headers));
   if (!token) {
     // Kein Hinweis darauf, WORAN es lag — fehlend, falsch, abgelaufen oder
     // deaktiviert sind von aussen ununterscheidbar.
+    const siteUrl = await resolveSiteUrl();
     return new Response(JSON.stringify({ error: "unauthorized" }), {
       status: 401,
-      headers: { "Content-Type": "application/json", "WWW-Authenticate": 'Bearer realm="nextcms-mcp"' },
+      headers: {
+        "Content-Type": "application/json",
+        "WWW-Authenticate": `Bearer realm="nextcms-mcp", resource_metadata="${siteUrl}/.well-known/oauth-protected-resource/api/mcp", scope="mcp:read mcp:write"`,
+        ...CORS_HEADERS,
+      },
     });
   }
 
@@ -98,28 +117,15 @@ async function handle(req: Request): Promise<Response> {
       subject: `mcp-token:${token.id}`,
       message: "Zu viele Werkzeug-Aufrufe fuer dieses Token",
     });
-    if (perToken) return perToken;
-  }
-
-  // Schreibsperre: ein Nur-Lese-Token kommt an schreibende Werkzeuge nicht heran.
-  if (call.tool) {
-    const tool = TOOLS_BY_NAME.get(call.tool);
-    if (tool?.write && !token.canWrite) {
-      await recordAudit({
-        tokenId: token.id, tokenName: token.name, tool: call.tool, ok: false, ip,
-        error: "Token darf nicht schreiben", args: call.args,
-        responseMs: Date.now() - startedAt,
-      });
-      return jsonRpcError(403, -32000, `Dieses Token darf nur lesen. "${call.tool}" schreibt.`);
-    }
+    if (perToken) return withCors(perToken);
   }
 
   const server = new Server(
-    { name: "nextcms", version: "1.0.0" },
-    { capabilities: { tools: {} } },
+    { name: "nextcms", title: "NextCMS", version: "1.1.0" },
+    { capabilities: { tools: {} }, instructions: MCP_SERVER_INSTRUCTIONS },
   );
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOL_DEFINITIONS }));
+  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: toolDefinitionsFor(token.canWrite) }));
 
   // Per-Request-Closure statt AsyncLocalStorage: der Server entsteht ohnehin
   // pro Request, damit reicht eine gewoehnliche Variable.
@@ -135,6 +141,21 @@ async function handle(req: Request): Promise<Response> {
       return {
         isError: true,
         content: [{ type: "text" as const, text: JSON.stringify({ error: toolError }) }],
+      };
+    }
+
+    // Schreibsperre: ein Nur-Lese-Token kommt an schreibende Werkzeuge nicht
+    // heran. Als Werkzeug-Fehler statt HTTP 403 — ein 403 werten ChatGPT und
+    // Claude als kaputte Verbindung, eine Werkzeug-Antwort liest das Modell.
+    if (tool.write && !token.canWrite) {
+      toolError = "Token darf nicht schreiben";
+      await recordAudit({
+        tokenId: token.id, tokenName: token.name, tool: name, ok: false, ip,
+        error: toolError, args, responseMs: Date.now() - toolStart,
+      });
+      return {
+        isError: true,
+        content: [{ type: "text" as const, text: JSON.stringify({ error: `Diese Verbindung darf nur lesen. "${name}" schreibt.` }) }],
       };
     }
 
@@ -178,7 +199,7 @@ async function handle(req: Request): Promise<Response> {
 
   try {
     await server.connect(transport);
-    return await transport.handleRequest(req);
+    return withCors(await transport.handleRequest(req));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await recordAudit({
@@ -192,6 +213,7 @@ async function handle(req: Request): Promise<Response> {
   }
 }
 
+export const OPTIONS = preflight;
 export const POST = handle;
 export const GET = handle;
 export const DELETE = handle;

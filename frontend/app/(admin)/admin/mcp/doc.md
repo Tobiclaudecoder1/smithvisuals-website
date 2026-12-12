@@ -6,12 +6,57 @@ zeigt das Änderungsprotokoll mit Rücknahme.
 | Schnittstelle | Endpunkt | Wofür |
 |---|---|---|
 | REST | `/api/v1` | Skripte, Automatisierung, andere Anwendungen, `curl` |
-| MCP | `/api/mcp` | KI-Werkzeuge (Claude Desktop, Cursor …) |
+| MCP | `/api/mcp` | KI-Assistenten (ChatGPT, Claude, Cursor …) |
 
 **Ein Token gilt für beide.** Sie sind zwei Transporte über derselben
 Operations-Registry (`lib/mcp/tools.ts`) — dort steht die Fachlogik, hier nur
 Auth, Protokoll und Formatumwandlung. Zwei Schnittstellen mit zwei
 Verhaltensweisen wären zwei Fehlerquellen, von denen man nur eine repariert.
+
+## OAuth — „Verbinden“ aus ChatGPT und Claude
+
+ChatGPT und Claude.ai nehmen keine kopierten Tokens, sie verlangen OAuth 2.1
+mit Discovery und Dynamic Client Registration. Der Ablauf:
+
+1. Client ruft `/api/mcp` ohne Token → **401** mit
+   `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/api/mcp"`
+2. Discovery: `/.well-known/oauth-protected-resource[/api/mcp]` (RFC 9728) →
+   `/.well-known/oauth-authorization-server` (RFC 8414)
+3. `POST /api/oauth/register` (RFC 7591) — anonym, rate-limitiert. Gewährt
+   nichts, legt nur Name + erlaubte Redirect-URIs fest (`mcp_oauth_clients`).
+4. Browser → `/oauth/authorize` — Admin-Login (mit `?next=` zurück), dann
+   Zustimmungsseite. Freigeben darf nur, wer `interfaces.manage` hat; Haken
+   „darf schreiben“ = Schreibrecht der Verbindung.
+5. `POST /api/oauth/token` — Code + PKCE (S256 Pflicht) → Access-Token (1 h)
+   + Refresh-Token (30 Tage gleitend, rotiert bei jedem Refresh).
+6. `POST /api/oauth/revoke` (RFC 7009) trennt die Verbindung.
+
+**Eine Verbindung ist eine Zeile in `mcp_tokens` mit `kind = 'oauth'`.** Damit
+gilt für sie dieselbe Prüfung (`authenticateMcpToken`), dieselbe Schreibsperre,
+dasselbe Protokoll — und Sperren/Löschen in der Liste trennt sie. Es gibt
+keinen zweiten Autorisierungspfad. `token_hash` ist das jeweils aktuelle
+Access-Token, `access_expires_at` sein Ablauf, `expires_at` der der Verbindung.
+
+Code: `lib/mcp/oauth.ts` (Logik, keine Guards), `lib/mcp/oauth-http.ts`
+(CORS, Fehlerformat), `lib/mcp/oauth-actions.ts` (Zustimmung, Guard +
+Modul-Gate), `app/oauth/authorize/`, `app/api/oauth/*`, `app/.well-known/*`.
+
+Fallen:
+- **Issuer und Resource kommen aus `resolveSiteUrl()`.** Ohne korrektes
+  `SITE_URL` stimmen Discovery-URLs nicht, und ChatGPT/Claude brechen ab.
+  Die Instanz muss per HTTPS aus dem Internet erreichbar sein.
+- Unbekannte Client-ID oder nicht registrierte `redirect_uri` → Fehlerseite,
+  **nie** Weiterleitung (Open Redirect). Alle anderen Fehler gehen per
+  Redirect mit `error=` an den Client.
+- Die Zustimmungs-Action prüft die komplette Anfrage neu — die versteckten
+  Felder sind Benutzereingabe. Sie gibt die Ziel-URL zurück, der Browser
+  navigiert per `window.location` (CSP `form-action 'self'` bleibt intakt).
+- Ein Code ist einmalig, auch nach einem Fehlversuch (`DELETE … RETURNING`).
+- Nur-Lese-Verbindungen bekommen in `tools/list` keine schreibenden Werkzeuge
+  angeboten; ein Aufruf trotzdem endet als Werkzeug-Fehler (`isError`), nicht
+  als HTTP 403 — einen 403 werten die Clients als kaputte Verbindung.
+- `/oauth` und `/.well-known` stehen in `SKIP_PREFIXES` (kein Locale-Redirect)
+  und in `MAINTENANCE_ALLOW_PREFIXES` (Wartungsmodus trennt keine Clients).
 
 ## Datenfluss
 
@@ -21,6 +66,9 @@ Verhaltensweisen wären zwei Fehlerquellen, von denen man nur eine repariert.
 | Token anlegen | `mcp_tokens` | Server Action `createTokenAction` |
 | Token sperren/freigeben | `mcp_tokens` | Server Action `toggleTokenAction` |
 | Token löschen | `mcp_tokens` | Server Action `deleteTokenAction` |
+| OAuth-Client registrieren | `mcp_oauth_clients` | `POST /api/oauth/register` |
+| Zugriff freigeben | `mcp_oauth_codes` | Server Action `approveAuthorizationAction` |
+| Code/Refresh → Token | `mcp_tokens` (`kind = 'oauth'`) | `POST /api/oauth/token` |
 | Protokoll laden | `mcp_audit_log` | `listAuditEntries()` (lib/mcp/audit.ts) |
 | Änderung zurücknehmen | je nach Typ | Server Action `undoAction` → `applyUndo()` |
 | Operationsliste anzeigen | — | `describeApi()` (lib/api/operations.ts), abgeleitet aus der Registry |
@@ -48,7 +96,9 @@ Route-Handler (`lib/api/handler.ts` bzw. `app/api/mcp/route.ts`) — genau wie
 `lib/mcp/tools.ts` sind deshalb Repository-Code ohne eigene Guards und von außen
 nicht erreichbar. Es gibt **keinen Cookie-Pfad** in die Schnittstellen; ein
 zufällig als Admin eingeloggter Browser kommt dort nicht rein, und damit ist
-CSRF gegen sie kein Thema.
+CSRF gegen sie kein Thema. Einzige Stelle, an der die Session zählt, ist die
+OAuth-Zustimmung (`/oauth/authorize`) — dort entsteht ein Code, kein Zugriff,
+und die Server Action trägt Next' eingebauten Origin-Check.
 
 ## Hinweise / Fallen
 - **Der Klartext eines Tokens existiert genau einmal.** Gespeichert wird nur

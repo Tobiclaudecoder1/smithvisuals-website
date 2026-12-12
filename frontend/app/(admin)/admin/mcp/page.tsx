@@ -28,7 +28,7 @@ export default async function AdminMcpPage() {
     <main className="mx-auto w-full max-w-7xl px-6 py-8">
       <AdminPageHeader
         title="Schnittstellen (API & MCP)"
-        description="Zugangstoken und Änderungsprotokoll für die REST-API und den MCP-Endpunkt dieser Instanz. Ein Token gilt für beide."
+        description="KI-Assistenten (ChatGPT, Claude) verbinden, Zugangstoken verwalten und Änderungen zurücknehmen. Ein Token gilt für REST-API und MCP."
         icon={<Plug className="h-5 w-5" />}
         breadcrumbs={[{ label: "Admin", href: "/admin" }, { label: "Schnittstellen" }]}
       />

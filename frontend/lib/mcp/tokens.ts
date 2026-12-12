@@ -38,6 +38,8 @@ export type McpTokenRow = {
   prefix: string;
   isActive: boolean;
   canWrite: boolean;
+  /** "manual" = im Admin erzeugt, "oauth" = per Verbinden-Knopf freigegeben. */
+  kind: "manual" | "oauth";
   lastUsedAt: string | null;
   expiresAt: string | null;
   createdAt: string;
@@ -50,6 +52,7 @@ function toRow(r: typeof mcpTokens.$inferSelect): McpTokenRow {
     prefix: r.prefix,
     isActive: r.isActive,
     canWrite: r.canWrite,
+    kind: r.kind === "oauth" ? "oauth" : "manual",
     lastUsedAt: r.lastUsedAt?.toISOString() ?? null,
     expiresAt: r.expiresAt?.toISOString() ?? null,
     createdAt: r.createdAt.toISOString(),
@@ -116,6 +119,9 @@ export async function authenticateMcpToken(plain: string | null): Promise<Authed
         eq(mcpTokens.tokenHash, hash),
         eq(mcpTokens.isActive, true),
         or(isNull(mcpTokens.expiresAt), gt(mcpTokens.expiresAt, now)),
+        // OAuth-Verbindungen: das Access-Token laeuft nach einer Stunde ab,
+        // die Verbindung (expires_at) erst nach 30 Tagen ohne Refresh.
+        or(isNull(mcpTokens.accessExpiresAt), gt(mcpTokens.accessExpiresAt, now)),
       ),
     )
     .limit(1);
@@ -124,7 +130,11 @@ export async function authenticateMcpToken(plain: string | null): Promise<Authed
 
   // Fire-and-forget waere hier falsch: in einer serverlosen Umgebung friert der
   // Prozess nach der Antwort ein und der Write ginge verloren.
-  await db.update(mcpTokens).set({ lastUsedAt: now }).where(eq(mcpTokens.id, row.id));
+  // Hoechstens einmal pro Minute schreiben — sonst kostet jeder Werkzeug-
+  // Aufruf eines Chat-Clients einen UPDATE mehr, ohne neue Information.
+  if (!row.lastUsedAt || now.getTime() - row.lastUsedAt.getTime() > 60_000) {
+    await db.update(mcpTokens).set({ lastUsedAt: now }).where(eq(mcpTokens.id, row.id));
+  }
 
   return { id: row.id, name: row.name, canWrite: row.canWrite };
 }

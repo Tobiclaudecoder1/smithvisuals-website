@@ -79,7 +79,7 @@ export default function McpClient(props: Props) {
           </div>
 
           <div>
-            <p className="text-sm font-medium">MCP — für KI-Werkzeuge (Claude Desktop, Cursor …)</p>
+            <p className="text-sm font-medium">MCP — für KI-Assistenten (ChatGPT, Claude, Cursor …)</p>
             <div className="mt-2 flex items-center gap-2">
               <code className="flex-1 rounded bg-secondary px-3 py-2 font-mono text-sm">{props.mcpEndpoint}</code>
               <Button variant="outline" size="sm" onClick={() => copy(props.mcpEndpoint, "mcp")}>
@@ -130,12 +130,60 @@ curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/js
         </details>
       </section>
 
+      {/* ── KI-Assistent verbinden ──────────────────────────────── */}
+      <section className="rounded-lg border border-border p-5">
+        <h2 className="text-base font-semibold">KI-Assistent verbinden</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          ChatGPT und Claude melden sich per OAuth an: MCP-Adresse eintragen, auf
+          &bdquo;Verbinden&ldquo; klicken, hier einloggen und freigeben. Kein Token nötig —
+          die Verbindung erscheint danach unten in der Liste und lässt sich dort sperren
+          oder löschen.
+        </p>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="rounded-md border border-border p-3 text-sm">
+            <p className="font-medium">Claude (claude.ai, Desktop, Mobile)</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
+              <li>Einstellungen → Konnektoren → <em>Benutzerdefinierten Konnektor hinzufügen</em></li>
+              <li>Name frei wählen, URL: <code className="font-mono text-xs">{props.mcpEndpoint}</code></li>
+              <li>Hinzufügen → Verbinden → hier freigeben</li>
+            </ol>
+          </div>
+          <div className="rounded-md border border-border p-3 text-sm">
+            <p className="font-medium">ChatGPT</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
+              <li>Einstellungen → Apps &amp; Konnektoren → Erweitert → <em>Entwicklermodus</em> an</li>
+              <li><em>Erstellen</em>, MCP-Server-URL: <code className="font-mono text-xs">{props.mcpEndpoint}</code></li>
+              <li>Authentifizierung: OAuth → Erstellen → hier freigeben</li>
+            </ol>
+          </div>
+          <div className="rounded-md border border-border p-3 text-sm md:col-span-2">
+            <p className="font-medium">Claude Code, Cursor &amp; Co.</p>
+            <p className="mt-1 text-muted-foreground">
+              Per OAuth (Login im Browser) oder mit einem Token von unten:
+            </p>
+            <pre className="mt-2 overflow-x-auto rounded bg-secondary px-3 py-2 font-mono text-xs leading-relaxed">
+{`# OAuth — danach in Claude Code /mcp → nextcms → Authenticate
+claude mcp add --transport http nextcms ${props.mcpEndpoint}
+
+# oder mit Token
+claude mcp add --transport http nextcms ${props.mcpEndpoint} \
+  --header "Authorization: Bearer $TOKEN"`}
+            </pre>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Voraussetzung: die Instanz ist unter ihrer öffentlichen HTTPS-Adresse erreichbar
+          (<code className="font-mono">SITE_URL</code>). ChatGPT und Claude.ai verbinden sich aus dem
+          Internet, nicht von deinem Rechner.
+        </p>
+      </section>
+
       {/* ── Neues Token ─────────────────────────────────────────── */}
       <section className="rounded-lg border border-border p-5">
         <h2 className="text-base font-semibold">Neues Token</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Gilt für beide Endpunkte. &bdquo;darf schreiben&ldquo; aus lassen, wenn der Zugang
-          nur lesen soll — dann laufen alle ändernden Aufrufe in ein 403.
+          nur lesen soll — dann werden alle ändernden Aufrufe abgelehnt.
         </p>
         <form
           className="mt-3 flex flex-wrap items-end gap-3"
@@ -195,9 +243,9 @@ curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/js
 
       {/* ── Tokens ──────────────────────────────────────────────── */}
       <section className="rounded-lg border border-border p-5">
-        <h2 className="text-base font-semibold">Tokens</h2>
+        <h2 className="text-base font-semibold">Tokens &amp; Verbindungen</h2>
         {props.tokens.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Noch kein Token angelegt.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Noch kein Token und keine Verbindung.</p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
@@ -214,7 +262,17 @@ curl -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/js
               <tbody>
                 {props.tokens.map((t) => (
                   <tr key={t.id} className="border-t border-border">
-                    <td className="py-2 pr-4">{t.name}</td>
+                    <td className="py-2 pr-4">
+                      {t.name}
+                      <span className="ml-2 rounded bg-secondary px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                        {t.kind === "oauth" ? "OAuth" : "Token"}
+                      </span>
+                      {!t.isActive && (
+                        <span className="ml-1 rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-destructive">
+                          gesperrt
+                        </span>
+                      )}
+                    </td>
                     <td className="py-2 pr-4 font-mono text-xs text-muted-foreground">{t.prefix}…</td>
                     <td className="py-2 pr-4">{t.canWrite ? "lesen + schreiben" : "nur lesen"}</td>
                     <td className="py-2 pr-4 text-muted-foreground">{fmt(t.lastUsedAt)}</td>

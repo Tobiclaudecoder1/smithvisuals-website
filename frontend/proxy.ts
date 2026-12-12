@@ -15,7 +15,9 @@ const PREFIXED = SECONDARY_LOCALES as readonly string[];
 const LOCALE_HEADER = "x-next-locale";
 
 // Areas that must never get a locale prefix (internal / non-page).
-const SKIP_PREFIXES = ["/api", "/admin", "/auth", "/login", "/preview", "/maintenance", "/setup"];
+// `/oauth` und `/.well-known`: OAuth-Zustimmung und Discovery fuer KI-Clients —
+// ein Locale-Redirect dorthin wuerde die Discovery-URL fuer den Client brechen.
+const SKIP_PREFIXES = ["/api", "/admin", "/auth", "/login", "/preview", "/maintenance", "/setup", "/oauth", "/.well-known"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

@@ -20,6 +20,22 @@ export const mcpTokens = pgTable("mcp_tokens", {
   isActive: boolean("is_active").notNull().default(true),
   /** Nur schreibende Werkzeuge sperren, ohne das Token zu löschen. */
   canWrite: boolean("can_write").notNull().default(true),
+  /**
+   * `manual` = im Admin angelegt, Klartext einmal angezeigt.
+   * `oauth`  = durch eine OAuth-Freigabe entstanden (ChatGPT, Claude …). Die
+   * Zeile ist dann die *Verbindung*: `token_hash` ist das aktuelle
+   * Access-Token, `refresh_token_hash` das aktuelle Refresh-Token, beide
+   * rotieren bei jedem Refresh in derselben Zeile. Sperren/Löschen im Admin
+   * trennt die Verbindung — genau wie bei einem manuellen Token.
+   */
+  kind: text("kind").notNull().default("manual"),
+  /** Nur `oauth`: der registrierte Client (kein FK — Clients werden aufgeräumt). */
+  oauthClientId: text("oauth_client_id"),
+  /** Nur `oauth`: wer die Freigabe erteilt hat (better-auth user.id). */
+  userId: text("user_id"),
+  refreshTokenHash: text("refresh_token_hash").unique(),
+  /** Nur `oauth`: Ablauf des Access-Tokens. `expires_at` ist der der Verbindung. */
+  accessExpiresAt: timestamp("access_expires_at", { withTimezone: true }),
   lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
   expiresAt: timestamp("expires_at", { withTimezone: true }),
   createdBy: text("created_by"),
@@ -68,4 +84,43 @@ export const mcpAuditLog = pgTable(
     index("mcp_audit_log_created_at_idx").on(t.createdAt.desc()),
     index("mcp_audit_log_token_idx").on(t.tokenId),
   ],
+);
+
+/**
+ * Per Dynamic Client Registration (RFC 7591) angemeldete OAuth-Clients.
+ *
+ * Anmelden darf sich jeder — das ist bei DCR so gewollt und harmlos: ein
+ * Client ist nur ein Name plus erlaubte Redirect-URIs. Zugriff entsteht erst,
+ * wenn ein Admin auf der Zustimmungsseite freigibt.
+ */
+export const mcpOauthClients = pgTable("mcp_oauth_clients", {
+  clientId: text("client_id").primaryKey(),
+  /** SHA-256, nur bei vertraulichen Clients (client_secret_post/basic). */
+  clientSecretHash: text("client_secret_hash"),
+  clientName: text("client_name").notNull(),
+  redirectUris: jsonb("redirect_uris").$type<string[]>().notNull(),
+  tokenEndpointAuthMethod: text("token_endpoint_auth_method").notNull().default("none"),
+  lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Autorisierungscodes — einmalig, kurzlebig (5 min), gehasht.
+ * Eingelöst wird per `DELETE … RETURNING`: zwei parallele Einlösungen
+ * desselben Codes können nicht beide gewinnen.
+ */
+export const mcpOauthCodes = pgTable(
+  "mcp_oauth_codes",
+  {
+    codeHash: text("code_hash").primaryKey(),
+    clientId: text("client_id").notNull(),
+    userId: text("user_id").notNull(),
+    redirectUri: text("redirect_uri").notNull(),
+    codeChallenge: text("code_challenge").notNull(),
+    canWrite: boolean("can_write").notNull(),
+    resource: text("resource"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("mcp_oauth_codes_expires_idx").on(t.expiresAt)],
 );

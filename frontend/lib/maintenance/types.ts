@@ -22,4 +22,8 @@ export const MAINTENANCE_ALLOW_PREFIXES = [
   // An install with no administrator has nobody who could switch maintenance
   // off, so the bootstrap route must never be swallowed by it.
   "/setup",
+  // KI-Clients (MCP/OAuth): die Schnittstelle laeuft im Wartungsmodus weiter,
+  // genau wie /api — sonst bricht jede Verbindung, sobald jemand umbaut.
+  "/oauth",
+  "/.well-known",
 ] as const;
