@@ -43,10 +43,10 @@ for (const key of ["lead", "eyebrow", "statYearsActive", "titleLine1", "portrait
 // handgeschriebene Schema herauskommen, nicht ein leeres Objekt.
 const home = resolvePageSchema("home", {});
 assert.ok(Object.keys(home).length > 0, "home fiel auf ein leeres Schema zurück");
-assert.equal(home.hero?.label, "Kopfbereich");
+assert.equal(home.heroSplit?.label, "Kopfbereich");
 
-const hero = home.hero;
-assert.ok(hero && hero.type === "group", "hero ist keine Gruppe mehr");
+const hero = home.heroSplit;
+assert.ok(hero && hero.type === "group", "heroSplit ist keine Gruppe mehr");
 if (hero.type === "group") {
   assert.equal(hero.schema.lead?.label, "Einleitungstext");
   assert.equal(hero.schema.eyebrow?.label, "Über-Zeile");

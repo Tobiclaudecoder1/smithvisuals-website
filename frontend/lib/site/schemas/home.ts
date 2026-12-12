@@ -1,73 +1,26 @@
 import type { PageSchema } from "./types";
-import { ctaGroup, group, image, longtext, repeater, text, textList, video } from "./fields";
+import { CHROME_SCHEMA } from "../home/chrome";
+import { HERO_SPLIT_SCHEMA } from "../home/hero-split";
+import { HERO_INTRO_SCHEMA } from "../home/hero-intro";
+import { LOGOS_SCHEMA } from "../home/logos";
+import { ZIELGRUPPEN_SCHEMA } from "../home/zielgruppen";
+import { LEISTUNGEN_SCHEMA } from "../home/leistungen";
+import { PORTFOLIO_SCHEMA } from "../home/portfolio";
+import { KENNZAHLEN_SCHEMA } from "../home/kennzahlen";
+import { STIMMEN_SCHEMA } from "../home/stimmen";
+import { FAQ_KURZ_SCHEMA } from "../home/faq";
 
+// Struktur: je Abschnitt eine Gruppe, definiert neben ihrem Default in lib/site/home/.
+// Der Kontaktabschnitt am Ende wird auf der Seite „kontakt" gepflegt.
 export const HOME_SCHEMA: PageSchema = {
-  hero: group(10, "Kopfbereich", {
-    eyebrow: text(10, "Über-Zeile", { description: "Kleine Zeile über der Headline." }),
-    titleLine1: text(20, "Headline, Zeile 1"),
-    titleLine2: text(30, "Headline, Zeile 2", { description: "Erscheint in Rot." }),
-    lead: longtext(40, "Einleitungstext"),
-    rotatingWords: textList(50, "Wechselnde Begriffe", {
-      description: "Laufen unter der Headline durch, z. B. Imagefilme, Reels.",
-    }),
-    primaryLabel: text(60, "Button 1, Beschriftung"),
-    primaryHref: text(70, "Button 1, Ziel", { advanced: true }),
-    secondaryLabel: text(80, "Button 2, Beschriftung"),
-    secondaryHref: text(90, "Button 2, Ziel", { advanced: true }),
-    videoSrc: video(100, "Showreel-Video", { description: "Läuft stumm im Hintergrund, am besten 16:9." }),
-    posterSrc: image(110, "Standbild", { description: "Wird gezeigt, bis das Video lädt.", advanced: true }),
-  }, { description: "Erster Bildschirm mit Showreel im Hintergrund." }),
-  clients: group(20, "Kundenlogos", {
-    eyebrow: text(10, "Über-Zeile"),
-    items: repeater(20, "Logos", "name", {
-      name: text(10, "Name"),
-      logo: image(20, "Logo", { description: "Am besten hell auf transparent." }),
-      href: text(30, "Website", { advanced: true }),
-    }),
-  }),
-  work: group(30, "Ausgewählte Arbeiten", {
-    title: text(20, "Überschrift"),
-    lead: longtext(30, "Text"),
-    linkLabel: text(40, "Beschriftung Link zum Portfolio"),
-    moreTitle: text(50, "Überschrift „Weitere Arbeiten“", {
-      description: "Über den Ordnern mit den Projekten, die nicht auf der Startseite hervorgehoben sind.",
-    }),
-  }, { description: "Die Projekte selbst kommen aus der Seite „Portfolio“ (Häkchen „Auf der Startseite“)." }),
-  intro: group(40, "Vorstellung", {
-    title: text(20, "Überschrift"),
-    text: longtext(30, "Text"),
-    imageSrc: image(40, "Bild"),
-    imageAlt: text(50, "Bildbeschreibung", { advanced: true }),
-  }),
-  services: group(50, "Leistungen", {
-    title: text(20, "Überschrift"),
-    lead: longtext(30, "Kurzbeschreibung für den Chat", {
-      description: "Steht nicht auf der Seite. Der Chat-Assistent antwortet damit auf „Was produzierst du?“.",
-      advanced: true,
-    }),
-    items: repeater(40, "Leistungen", "title", {
-      title: text(10, "Titel"),
-      text: longtext(20, "Beschreibung"),
-      posterSrc: image(30, "Standbild"),
-      previewSrc: video(40, "Vorschau-Loop", { description: "Kurzer stummer Clip. Leer lassen, um nur das Standbild zu zeigen." }),
-      href: text(50, "Link", { advanced: true }),
-    }),
-  }),
-  testimonials: group(60, "Kundenstimmen", {
-    title: text(20, "Überschrift"),
-    items: repeater(40, "Stimmen", "author", {
-      quote: longtext(10, "Zitat"),
-      author: text(20, "Name / Firma"),
-      company: text(30, "Zusatz", { description: "Branche oder Ort." }),
-      logo: image(40, "Logo"),
-    }),
-  }),
-  process: group(70, "Ablauf", {
-    title: text(20, "Überschrift"),
-    steps: repeater(30, "Schritte", "title", {
-      title: text(10, "Schritt"),
-      text: longtext(20, "Beschreibung"),
-    }),
-  }),
-  cta: ctaGroup(80),
+  chrome: CHROME_SCHEMA,
+  heroSplit: HERO_SPLIT_SCHEMA,
+  heroIntro: HERO_INTRO_SCHEMA,
+  logos: LOGOS_SCHEMA,
+  zielgruppen: ZIELGRUPPEN_SCHEMA,
+  leistungen: LEISTUNGEN_SCHEMA,
+  portfolio: PORTFOLIO_SCHEMA,
+  kennzahlen: KENNZAHLEN_SCHEMA,
+  stimmen: STIMMEN_SCHEMA,
+  faqKurz: FAQ_KURZ_SCHEMA,
 };

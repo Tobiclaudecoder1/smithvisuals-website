@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getPortfolio } from "@/lib/site/portfolio";
+import { getProjekte } from "@/lib/site/projekte";
+import { PAGE_SECTION_DEFS } from "@/lib/site/page-sections";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { pageSeo, pages } from "@/lib/db/schema/pages";
@@ -52,7 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const excludeSet = new Set<string>([
     ...noIndexRoutes.map((r) => r.route),
     ...config.excludePaths,
-    "/events", // consolidated → /termine (see next.config redirects)
     // Deaktivierte Module antworten mit 404 — nicht in die Sitemap.
     ...(modules.blog ? [] : ["/blog"]),
     ...(modules.quiz ? [] : ["/quiz"]),
@@ -95,21 +95,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Curated public routes ─────────────────────────────────────────────────
   const staticRoutes: Array<{ path: string; priority: number; changeFrequency: ChangeFreq }> = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
-    { path: "/portfolio", priority: 0.9, changeFrequency: "weekly" },
     { path: "/leistungen", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/projekte", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/events", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ueber-mich", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
     { path: "/kontakt", priority: 0.8, changeFrequency: "yearly" },
     { path: "/impressum", priority: 0.2, changeFrequency: "yearly" },
     { path: "/datenschutz", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/agb", priority: 0.2, changeFrequency: "yearly" },
   ];
   for (const r of staticRoutes) push(r.path, r.priority, r.changeFrequency);
 
-  // ── Projektseiten aus der Seite „portfolio" ───────────────────────────────
-  const portfolio = await getPortfolio().catch((error) => {
-    console.error("[sitemap] Portfolio konnte nicht geladen werden", error);
+  // ── Projektseiten aus der Seite „projekte" ────────────────────────────────
+  const projekte = await getProjekte().catch((error: unknown) => {
+    console.error("[sitemap] Projektseiten konnten nicht geladen werden", error);
     return null;
   });
-  for (const project of portfolio?.projects ?? []) push(`/portfolio/${project.slug}`, 0.7, "monthly");
+  for (const project of projekte?.projects ?? []) push(`/projekte/${project.slug}`, 0.7, "monthly");
 
   // ── Dynamic pages (builder + landing + services) ─────────────────────────
   // Auto-includes any future published page not curated above; dedupe keeps the
@@ -124,7 +127,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
 
     for (const page of pagesData) {
-      if (page.slug === "home") continue; // already "/"
+      // Code-Seiten stehen oben schon als feste Routen („home" ist „/").
+      if (page.slug === "home" || page.slug in PAGE_SECTION_DEFS) continue;
       const lastModified = page.updatedAt ?? new Date();
       if (page.pageType === "service_page") {
         if (!config.includeServices) continue;

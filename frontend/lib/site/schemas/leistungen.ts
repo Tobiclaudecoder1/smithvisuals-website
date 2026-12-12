@@ -1,46 +1,19 @@
 import type { PageSchema } from "./types";
-import { bool, ctaGroup, group, image, longtext, repeater, select, text, textList, video } from "./fields";
+import { LEISTUNGEN_SCHEMA } from "../home/leistungen";
+import { SHORT_FORM_SCHEMA } from "../home/short-form";
+import { CHANCE_SCHEMA } from "../home/chance";
+import { USP_SCHEMA } from "../home/usp";
+import { KOMPLETT_SCHEMA } from "../home/komplett";
+import { ABLAUF_SCHEMA } from "../home/ablauf";
+import { PAKETE_SCHEMA } from "../home/pakete";
 
-export const LEISTUNGEN_SCHEMA: PageSchema = {
-  hero: group(10, "Kopfbereich", {
-    title: text(20, "Überschrift"),
-    lead: longtext(30, "Einleitung"),
-  }),
-  disciplines: repeater(20, "Disziplinen", "title", {
-    title: text(20, "Titel"),
-    lead: longtext(30, "Beschreibung"),
-    bullets: textList(40, "Stichpunkte"),
-    mediaKind: select(50, "Medienart", [
-      { value: "video", label: "Video-Loop" },
-      { value: "image", label: "Bild" },
-    ]),
-    mediaSrc: video(60, "Medium", { description: "Video-Loop oder Bild neben dem Text." }),
-    posterSrc: image(70, "Standbild (Video)", { advanced: true }),
-    anchor: text(80, "Sprungmarke", { description: "Ziel für Links wie /leistungen#videografie.", advanced: true }),
-  }),
-  packages: group(30, "Pakete", {
-    title: text(20, "Überschrift"),
-    lead: longtext(30, "Text"),
-    ctaLabel: text(40, "Beschriftung Button"),
-    items: repeater(50, "Pakete", "name", {
-      name: text(10, "Name"),
-      claim: text(20, "Untertitel"),
-      highlighted: bool(30, "Hervorheben", { description: "Rot umrandet, als Empfehlung." }),
-      features: textList(40, "Leistungen"),
-      photoAddon: text(50, "Hinweis Foto"),
-    }),
-    note: longtext(60, "Hinweis unter den Paketen"),
-  }),
-  why: group(40, "Warum Smith Visuals", {
-    title: text(20, "Überschrift"),
-    items: repeater(30, "Argumente", "title", {
-      title: text(10, "Titel"),
-      text: longtext(20, "Text"),
-    }),
-  }),
-  gear: group(50, "Equipment", {
-    title: text(20, "Überschrift"),
-    items: textList(30, "Equipment"),
-  }),
-  cta: ctaGroup(60),
+// /leistungen: dieselben Abschnitte wie im Entwurf, eigene Inhalte je Seite.
+export const LEISTUNGEN_PAGE_SCHEMA: PageSchema = {
+  leistungen: { ...LEISTUNGEN_SCHEMA, order: 10, label: "Kopfbereich mit Leistungen" },
+  shortForm: { ...SHORT_FORM_SCHEMA, order: 20 },
+  chance: { ...CHANCE_SCHEMA, order: 30 },
+  usp: { ...USP_SCHEMA, order: 40 },
+  komplett: { ...KOMPLETT_SCHEMA, order: 50 },
+  ablauf: { ...ABLAUF_SCHEMA, order: 60 },
+  pakete: { ...PAKETE_SCHEMA, order: 70 },
 };

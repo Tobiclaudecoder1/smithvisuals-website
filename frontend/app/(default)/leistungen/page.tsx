@@ -1,128 +1,58 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Reveal } from "@/components/site/motion";
 import PageSectionsRenderer from "@/components/site/page-sections-renderer";
-import { DisciplineBento } from "@/components/smith/motion/discipline-bento";
-import { PackageDeck } from "@/components/smith/motion/package-deck";
-import { ScrollHighlight } from "@/components/smith/motion/scroll-words";
-import { Container, CtaBand, PageHero, SectionHeading } from "@/components/smith/ui";
 import { getPageDefaults } from "@/lib/page-builder/props-store";
-import { LEISTUNGEN_DEFAULTS } from "@/lib/site/leistungen-content";
+import { LEISTUNGEN_PAGE_DEFAULTS } from "@/lib/site/leistungen-content";
 import { mergeContent } from "@/lib/site/merge-content";
 import { PAGE_SECTION_DEFS } from "@/lib/site/page-sections";
+import { getStudio } from "@/lib/site/studio";
+import { getKontaktSection } from "@/lib/site/kontakt-section";
 import { buildMetadata, getPageSeo } from "@/lib/seo/get-page-seo";
+import { LeistungenSection } from "@/components/sv/home/leistungen";
+import { ShortFormSection } from "@/components/sv/home/short-form";
+import { ChanceSection } from "@/components/sv/home/chance";
+import { UspSection } from "@/components/sv/home/usp";
+import { KomplettSection } from "@/components/sv/home/komplett";
+import { AblaufSection } from "@/components/sv/home/ablauf";
+import { PaketeSection } from "@/components/sv/home/pakete";
+import { KontaktSection } from "@/components/sv/home/kontakt";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeo("/leistungen");
   return buildMetadata(seo, {
     route: "/leistungen",
-    keywords: ["Social Media Content", "Videografie", "Imagefilm", "Fotoshooting", "Content-Pakete", "Reels produzieren"],
+    keywords: ["Social-Media-Videos Köln", "Batch-Produktion", "Reels für Unternehmen", "Imagefilm Bonn", "Videoproduktion Pakete"],
     fallback: {
-      title: "Leistungen & Pakete",
-      description: "Social Media Content, Videografie und Foto-Shootings: drei Content-Pakete von Basic bis Premium, individuell zugeschnitten.",
+      title: "Leistungen: Short-Form-Videos, Imagefilme und Komplett-Betreuung",
+      description:
+        "Content in Serie an einem Drehtag, Imagefilme, Fotos und auf Wunsch die komplette Betreuung Ihrer Kanäle. Ablauf und Pakete im Überblick.",
     },
   });
 }
 
 export default async function LeistungenPage() {
-  const { props } = await getPageDefaults("leistungen");
+  const [{ props }, studio, kontakt] = await Promise.all([getPageDefaults("leistungen"), getStudio(), getKontaktSection()]);
   const pageProps = (props ?? {}) as Record<string, unknown>;
-  const c = mergeContent(LEISTUNGEN_DEFAULTS, pageProps);
+  const c = mergeContent(LEISTUNGEN_PAGE_DEFAULTS, pageProps);
 
   const sections: Record<string, React.ReactNode> = {
-    hero: <PageHero title={c.hero.title} lead={c.hero.lead} />,
-
-    disciplines: (
-      <section className="py-16 sm:py-24">
-        <Container>
-          <DisciplineBento items={c.disciplines} />
-        </Container>
-      </section>
-    ),
-
-    packages: (
-      <section id="pakete" className="scroll-mt-20 overflow-hidden border-y border-sv-line bg-[#08090b] py-24 sm:py-36">
-        <Container>
-          <SectionHeading title={c.packages.title} lead={c.packages.lead} />
-          <PackageDeck items={c.packages.items} ctaLabel={c.packages.ctaLabel} />
-          {c.packages.note ? (
-            <Reveal>
-              <p className="mt-10 text-center text-sm text-sv-dim">{c.packages.note}</p>
-            </Reveal>
-          ) : null}
-        </Container>
-      </section>
-    ),
-
-    // Argumente als Zeilen, die beim Scrollen nacheinander ins Licht kommen;
-    // die Überschrift bleibt auf dem Desktop links stehen.
-    why: (
-      <section className="py-24 sm:py-36">
-        <Container className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHeading title={c.why.title} />
-          </div>
-          <ul className="border-t border-sv-line">
-            {c.why.items.map((w) => (
-              <ScrollHighlight
-                key={w.title}
-                className="group grid gap-3 border-b border-sv-line py-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-10 sm:py-10"
-              >
-                <h3 className="text-[clamp(2.25rem,4vw,3.5rem)] text-sv-paper transition-colors duration-300 group-hover:text-sv-red-bright">
-                  {w.title}
-                </h3>
-                <p className="text-[0.95rem] leading-relaxed text-sv-dim sm:text-base">{w.text}</p>
-              </ScrollHighlight>
-            ))}
-          </ul>
-        </Container>
-      </section>
-    ),
-
-    // Equipment als Laufband — der Bauchladen des Sets, ruhig im Hintergrund.
-    gear: (
-      <section className="overflow-hidden border-y border-sv-line py-14 sm:py-16">
-        <Container>
-          <h2 className="text-4xl text-sv-paper">{c.gear.title}</h2>
-        </Container>
-        <ul className="sr-only">
-          {c.gear.items.map((g) => (
-            <li key={g}>{g}</li>
-          ))}
-        </ul>
-        <div aria-hidden className="mt-8 flex w-max animate-sv-marquee hover:[animation-play-state:paused]">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {c.gear.items.map((g) => (
-                <span key={`${copy}-${g}`} className="flex items-center font-league text-5xl uppercase text-sv-paper/40 transition-colors duration-300 hover:text-sv-paper sm:text-7xl">
-                  <span className="px-6 sm:px-10">{g}</span>
-                  <span className="h-2 w-2 rounded-full bg-sv-red-bright" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-    ),
-
-    cta: <CtaBand title={c.cta.title} lead={c.cta.lead} label={c.cta.label} href={c.cta.href} />,
+    leistungen: <LeistungenSection c={c.leistungen} as="h1" />,
+    shortForm: <ShortFormSection c={c.shortForm} />,
+    chance: <ChanceSection c={c.chance} />,
+    usp: <UspSection c={c.usp} />,
+    komplett: <KomplettSection c={c.komplett} />,
+    ablauf: <AblaufSection c={c.ablauf} />,
+    pakete: <PaketeSection c={c.pakete} />,
+    kontakt: <KontaktSection c={kontakt} studio={studio} />,
   };
 
   return (
-    <>
-      <nav aria-label="Leistungen" className="sr-only">
-        {c.disciplines.map((d) => (
-          <Link key={d.anchor} href={`#${d.anchor}`}>
-            {d.title}
-          </Link>
-        ))}
-      </nav>
+    <main id="main-content">
       <PageSectionsRenderer
         slug="leistungen"
         pageProps={pageProps}
         defaultOrder={PAGE_SECTION_DEFS.leistungen.map((d) => d.key)}
         sections={sections}
       />
-    </>
+    </main>
   );
 }

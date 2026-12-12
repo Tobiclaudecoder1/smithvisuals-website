@@ -1,26 +1,11 @@
 import type { PageSchema } from "./types";
-import { group, longtext, text } from "./fields";
+import { group, text } from "./fields";
+import { KONTAKT_SCHEMA as KONTAKT_SECTION_SCHEMA } from "../home/kontakt";
 
+// /kontakt: der Kontaktabschnitt mit Anfrageformular, der auch am Ende der
+// Startseite und jeder Unterseite steht, plus die Stammdaten der ganzen Website.
 export const KONTAKT_SCHEMA: PageSchema = {
-  hero: group(10, "Kopfbereich", {
-    title: text(20, "Überschrift"),
-    lead: longtext(30, "Einleitung"),
-  }),
-  direct: group(20, "Direktkontakt", {
-    title: text(10, "Überschrift"),
-    text: longtext(20, "Text", { description: "Optional, steht unter der Überschrift." }),
-  }),
-  form: group(30, "Formular", {
-    title: text(10, "Überschrift"),
-    formKey: text(20, "Formular-Schlüssel", {
-      description: "Welche Formularvorlage aus „Kontakt → Formulare“ hier erscheint.",
-      advanced: true,
-    }),
-  }),
-  hours: group(40, "Einsatzgebiet", {
-    title: text(10, "Überschrift"),
-    text: longtext(20, "Text"),
-  }),
+  kontakt: { ...KONTAKT_SECTION_SCHEMA, order: 10, description: "Steht auf /kontakt und am Ende der Startseite und aller Unterseiten außer /events." },
   studio: group(50, "Stammdaten des Studios", {
     name: text(10, "Name"),
     owner: text(20, "Inhaber"),

@@ -31,6 +31,8 @@ export const RESERVED_SLUGS = [
   "stadtteile",
   "termine",
   "events",
+  "faq",
+  "projekte",
   "testimonials",
   "ueber-mich",
   "shop",

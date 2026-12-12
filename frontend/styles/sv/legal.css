@@ -1,0 +1,77 @@
+/* Rechtstexte (Impressum, Datenschutz, AGB) — aus dem Inline-<style> von
+   impressum.html, auf .legal-page beschränkt. */
+.legal-page { position: relative; overflow-x: clip; padding-top: var(--nav-h, 72px); }
+.legal-blob {
+  position: fixed;
+  width: 80vw;
+  height: 80vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(circle, var(--c-accent) 0%, transparent 60%);
+  filter: blur(80px);
+  opacity: 0.15;
+  top: -20%;
+  right: -20%;
+  z-index: 0;
+  pointer-events: none;
+}
+.legal-page .legal-header {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-6) 0 var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.legal-page .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: color 0.2s ease;
+}
+.legal-page .back-btn:hover { color: var(--c-white); }
+.legal-page .legal-title { margin-top: var(--space-4); }
+.legal-page .legal-lang {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+.legal-page .legal-lang:hover { color: var(--c-text); }
+.legal-content {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  padding-bottom: var(--space-8);
+}
+.legal-content h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-subheading);
+  font-weight: 700;
+  color: var(--c-accent);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+.legal-content h2:first-child { margin-top: 0; }
+.legal-content h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  font-weight: 700;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.legal-content p,
+.legal-content li {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  line-height: var(--lh-body);
+}
+.legal-content p { margin-bottom: var(--space-3); }
+.legal-content ul, .legal-content ol { padding-left: 1.25rem; margin-bottom: var(--space-3); }
+.legal-content a { color: var(--c-accent-on-dark); text-decoration: underline; overflow-wrap: anywhere; }
+.legal-content a:hover { color: var(--c-accent-on-dark-hover); }

@@ -1,0 +1,143 @@
+/* =========================================================
+   Smith Visuals — Projektseiten und 404
+   Aus den Inline-<style>-Blöcken der projekt-*.html des Entwurfs
+   zusammengeführt (Stand der neueren Seiten; die älteren hatten nur
+   eine abweichende Zurück-Farbe und keinen Trennstrich).
+   ========================================================= */
+
+.project-header {
+  position: relative;
+  z-index: 1;
+  /* Oben steht die fixierte Navigation (im Entwurf hatten Projektseiten keine). */
+  padding: calc(var(--nav-h, 72px) + var(--space-5)) 0 var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--c-border-hair);
+}
+
+.project-header--plain { border-bottom: 0; margin-bottom: var(--space-6); }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-accent-on-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: color 0.2s ease;
+}
+.back-btn:hover { color: var(--c-white); }
+.project-title { margin-top: var(--space-4); }
+.project-lead {
+  margin-top: var(--space-3);
+  max-width: 65ch;
+  color: var(--c-text-dim);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+}
+.project-fact { display: flex; flex-direction: column; gap: 0.25rem; }
+.project-fact__label {
+  font-size: var(--fs-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-accent-on-dark);
+}
+.project-fact__value { font-size: var(--fs-body); font-weight: 600; color: var(--c-text); }
+
+.project-main { position: relative; z-index: 1; padding-bottom: var(--space-8); }
+
+.project-cta {
+  margin-top: var(--space-7);
+  padding: var(--space-6);
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.project-cta__title { font-size: clamp(1.8rem, 1.4rem + 2vw, 3rem); }
+.project-cta__text { color: var(--c-text-dim); max-width: 55ch; }
+
+.project-credit {
+  margin-top: var(--space-4);
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dim);
+}
+.project-credit a { color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; }
+.project-credit a:hover { color: var(--c-accent-hover, #ef4444); }
+
+/* Zwei Fotokarten mit Bildunterschrift (Autohaus Bach/Brucker) */
+.project-photos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+@media (min-width: 48rem) {
+  .project-photos { grid-template-columns: repeat(2, 1fr); }
+}
+.project-photo-card {
+  margin: 0;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.project-photo-card img { width: 100%; height: 26rem; object-fit: cover; display: block; }
+.project-photo-card figcaption,
+.project-feature figcaption {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dim);
+}
+
+/* Großer Loop mit Bildunterschrift (MAYA) */
+.project-feature {
+  margin: 0;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.project-feature video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Ablauf: Reihenfolge trägt die Liste, keine Deko-Nummern */
+.ps-steps { list-style: none; padding: 0; }
+
+/* 404 */
+.legal-blob {
+  position: fixed;
+  width: 80vw;
+  height: 80vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(circle, var(--c-accent) 0%, transparent 60%);
+  filter: blur(80px);
+  opacity: 0.15;
+  top: -20%;
+  right: -20%;
+  z-index: 0;
+  pointer-events: none;
+}
+.notfound__text { color: var(--c-text-dim); font-size: 1.1rem; max-width: 50ch; }
+.notfound__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

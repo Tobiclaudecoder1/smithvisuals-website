@@ -61,7 +61,9 @@
     ".next-old/types/**/*.ts",
     ".next-old/dev/types/**/*.ts",
     ".next-apicheck/types/**/*.ts",
-    ".next-apicheck/dev/types/**/*.ts"
+    ".next-apicheck/dev/types/**/*.ts",
+    ".next-oauth/types/**/*.ts",
+    ".next-oauth/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

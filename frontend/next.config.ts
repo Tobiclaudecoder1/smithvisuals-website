@@ -50,6 +50,18 @@ const SECURITY_HEADERS = [
   },
 ];
 
+// Projekt-Slugs der vorigen Fassung → Projektseiten des Entwurfs.
+const PORTFOLIO_REDIRECTS: Array<[string, string]> = [
+  ["noroo", "noroo"],
+  ["produkte", "produkte"],
+  ["events", "event"],
+  ["velten-toennies", "juwelier"],
+  ["sg8-drive", "fahrschule"],
+  ["berufskolleg", "schule"],
+  ["sport-treff", "athletik"],
+  ["aat-flugschule", "aat-flugschule"],
+];
+
 const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // Two `next dev` processes in the same checkout corrupt each
@@ -102,14 +114,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Canonical public events surface is the DB-driven /termine page.
-      // Redirect only the exact /events list page; /events/[slug] detail routes
-      // stay intact (still used by the events module / pagebuilder slider).
-      {
-        source: "/events",
-        destination: "/termine",
-        permanent: true,
-      },
       // The Termine admin section is five sibling routes with no index page.
       // Without this, the section URL every sidebar entry hangs off of 404s.
       {
@@ -117,24 +121,18 @@ const nextConfig: NextConfig = {
         destination: "/admin/termine/services",
         permanent: false,
       },
-      // Template-Routen, die hier deutsch heißen.
+      // Alte und englische Adressen auf die heutigen Unterseiten.
       { source: "/about-me", destination: "/ueber-mich", permanent: true },
       { source: "/contact", destination: "/kontakt", permanent: true },
-      // Adressen der bisherigen statischen smithvisuals.de — Google und alte
-      // Links landen so auf der passenden neuen Seite statt auf einer 404.
+      { source: "/portfolio", destination: "/projekte", permanent: true },
+      ...PORTFOLIO_REDIRECTS.map(([from, to]) => ({ source: `/portfolio/${from}`, destination: `/projekte/${to}`, permanent: true })),
+      // Adressen der statischen smithvisuals.de.
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/impressum.html", destination: "/impressum", permanent: true },
       { source: "/datenschutz.html", destination: "/datenschutz", permanent: true },
-      ...[
-        ["projekt-noroo", "noroo"],
-        ["projekt-produkte", "produkte"],
-        ["projekt-event", "events"],
-        ["projekt-juwelier", "velten-toennies"],
-        ["projekt-fahrschule", "sg8-drive"],
-        ["projekt-schule", "berufskolleg"],
-        ["projekt-athletik", "sport-treff"],
-        ["projekt-aat-flugschule", "aat-flugschule"],
-      ].map(([from, to]) => ({ source: `/${from}.html`, destination: `/portfolio/${to}`, permanent: true })),
+      { source: "/agb.html", destination: "/agb", permanent: true },
+      { source: "/events/index.html", destination: "/events", permanent: true },
+      { source: "/projekt-:slug.html", destination: "/projekte/:slug", permanent: true },
     ];
   },
 };

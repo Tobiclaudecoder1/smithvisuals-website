@@ -15,20 +15,24 @@ import {
 } from "@/lib/page-builder/props-schema";
 
 import { HOME_SCHEMA } from "./home";
-import { PORTFOLIO_SCHEMA } from "./portfolio";
-import { LEISTUNGEN_SCHEMA } from "./leistungen";
-import { UEBER_MICH_SCHEMA } from "./ueber-mich";
 import { KONTAKT_SCHEMA } from "./kontakt";
 import { TERMINE_SCHEMA } from "./termine";
+import { PROJEKTE_SCHEMA } from "./projekte";
+import { EVENTS_SCHEMA } from "./events";
+import { LEISTUNGEN_PAGE_SCHEMA } from "./leistungen";
+import { UEBER_MICH_PAGE_SCHEMA } from "./ueber-mich";
+import { FAQ_PAGE_SCHEMA } from "./faq";
 import { COMPONENT_SCHEMAS } from "./components";
 
 export const PAGE_SCHEMAS: PageSchemaMap = {
   home: HOME_SCHEMA,
-  portfolio: PORTFOLIO_SCHEMA,
-  leistungen: LEISTUNGEN_SCHEMA,
-  "ueber-mich": UEBER_MICH_SCHEMA,
   kontakt: KONTAKT_SCHEMA,
   termine: TERMINE_SCHEMA,
+  projekte: PROJEKTE_SCHEMA,
+  events: EVENTS_SCHEMA,
+  leistungen: LEISTUNGEN_PAGE_SCHEMA,
+  "ueber-mich": UEBER_MICH_PAGE_SCHEMA,
+  faq: FAQ_PAGE_SCHEMA,
 };
 
 export { COMPONENT_SCHEMAS };

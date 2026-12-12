@@ -5,15 +5,18 @@ import { resolveSiteUrl } from "@/lib/site-url";
 
 const bodyFor = (SITE_URL: string) => `# ${SITE_NAME}
 
-> ${SITE_NAME} ist das Studio des Videografen und Fotografen Tobiasz Smith aus dem Raum Köln/Bonn: Imagefilme, Reels, Aftermovies und Fotografie für Unternehmen, Marken, Schulen und Akademien in NRW.
+> ${SITE_NAME} ist die Videoproduktion von Tobiasz Smith aus Köln und Bonn: Short-Form-Videos in Serie, Event-Content, Podcasts und Imagefilme für Unternehmen, deutschlandweit.
 
 ## Hauptseiten
 
-- [Startseite](${SITE_URL}/): Showreel, ausgewählte Arbeiten, Kundenstimmen
-- [Portfolio](${SITE_URL}/portfolio): Projekte mit Videos und Fotos
-- [Leistungen](${SITE_URL}/leistungen): Social Media Content, Videografie, Foto-Shootings, Pakete
-- [Über mich](${SITE_URL}/ueber-mich): Tobiasz Smith und seine Arbeitsweise
-- [Kontakt](${SITE_URL}/kontakt): Anfrage, WhatsApp, Telefon, E-Mail
+- [Startseite](${SITE_URL}/): Überblick über Leistungen, ausgewählte Projekte und Kundenstimmen
+- [Leistungen](${SITE_URL}/leistungen): Short-Form-Content in Serie, Komplett-Betreuung, Ablauf und Pakete
+- [Projekte](${SITE_URL}/projekte): Referenzen aus Batch-Produktion, Events, Imagefilmen und Fotografie
+- [Events](${SITE_URL}/events): Aftermovies, Interviews und Vorträge für Veranstaltungen
+- [Über mich](${SITE_URL}/ueber-mich): Tobiasz Smith, Werdegang und Arbeitsweise
+- [FAQ](${SITE_URL}/faq): Antworten zu Ablauf, Dreh, Lieferzeiten, Kosten und Nutzungsrechten
+- [Kontakt](${SITE_URL}/kontakt): kostenfreies Erstgespräch anfragen
+- [Impressum](${SITE_URL}/impressum)
 
 ## Zitier-Hinweis
 

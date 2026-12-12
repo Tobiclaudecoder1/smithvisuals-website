@@ -1,0 +1,277 @@
+/* =========================================================
+   Feinschliff gegen generische Muster (lädt als letztes):
+   Info-Tooltips statt Unterzeilen, Karussells, Bento-Raster,
+   keine Hover-Hebeeffekte. Radien stehen zentral in tokens.css.
+   ========================================================= */
+
+/* ---------- Überschrift + Info-Icon ---------- */
+.sv .heading-tip {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 100%;
+}
+.sv .heading-tip > :first-child { margin: 0; }
+
+.sv .info-tip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-top: 0.35em;
+}
+.sv .info-tip__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text-dim);
+  cursor: help;
+  transition: color var(--dur-fast) var(--ease-soft);
+}
+.sv .info-tip__btn:hover,
+.sv .info-tip__btn:focus-visible { color: var(--c-accent); }
+.sv .info-tip__btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+.sv .info-tip__bubble {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  padding: 0.75rem 0.9rem;
+  background: #111214;
+  border: 1px solid var(--c-border-hair);
+  border-left: 2px solid var(--c-accent);
+  border-radius: 2px;
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft), visibility 0s linear var(--dur-fast);
+  pointer-events: none;
+}
+.sv .info-tip:hover .info-tip__bubble,
+.sv .info-tip:focus-within .info-tip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+@media (max-width: 40rem) {
+  .sv .info-tip__bubble { left: auto; right: 0; transform: translateY(-4px); }
+  .sv .info-tip:hover .info-tip__bubble,
+  .sv .info-tip:focus-within .info-tip__bubble { transform: none; }
+}
+
+/* ---------- Karussell ---------- */
+.sv .sv-carousel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.sv .sv-carousel__track {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  scrollbar-width: none;
+}
+.sv .sv-carousel__track::-webkit-scrollbar { display: none; }
+.sv .sv-carousel__track:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+.sv .sv-carousel__track > * {
+  flex: 0 0 var(--slide-w, min(82%, 24rem));
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.sv .sv-carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: var(--space-4);
+}
+.sv .sv-carousel__controls[hidden] { display: none; }
+.sv .sv-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--c-border-hair);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-text);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-soft), background var(--dur-fast) var(--ease-soft), opacity var(--dur-fast);
+}
+.sv .sv-carousel__btn:hover:not(:disabled) { border-color: var(--c-accent); background: var(--c-accent); color: var(--c-white); }
+.sv .sv-carousel__btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Ablauf als Zeitleiste im Karussell: eine durchgehende Linie statt Karten-Akzent */
+.sv .ablauf__layout { min-width: 0; }
+.sv .ablauf .sv-carousel__track { --slide-w: min(80%, 19rem); gap: 0; }
+@media (min-width: 72rem) {
+  .sv .ablauf .ablauf__layout { grid-template-columns: 1fr; }
+  .sv .ablauf .sv-carousel__track { --slide-w: calc(100% / 3.4); }
+  .sv .ablauf .ablauf__media { min-height: 0; aspect-ratio: 21 / 8; }
+  .sv .ablauf .ablauf__photo { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+}
+.sv .ablauf .sv-carousel__track > .ablauf__step {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--c-border-hair);
+  border-radius: 0;
+  padding: var(--space-5) var(--space-5) var(--space-3) 0;
+  transform: none !important;
+}
+.sv .ablauf .ablauf__step::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 0;
+  margin: calc(-1 * var(--space-5) - 0.3rem - 0.5px) 0 var(--space-4);
+}
+.sv .ablauf .ablauf__step:first-child::before { width: 2.4rem; }
+
+/* Galerie-Reels auf Projektseiten */
+.sv .ps-reels-carousel .sv-carousel__track { --slide-w: min(70%, 17rem); }
+
+/* Mobil: Kartenreihen als Wischleisten statt endloser Stapel */
+@media (max-width: 57.99rem) {
+  .sv .usp__grid,
+  .sv .zielgruppen__grid,
+  .sv .pakete__grid {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--container-pad, 1.25rem));
+    padding-inline: var(--container-pad, 1.25rem);
+    scroll-padding-inline: var(--container-pad, 1.25rem);
+  }
+  .sv .usp__grid::-webkit-scrollbar,
+  .sv .zielgruppen__grid::-webkit-scrollbar,
+  .sv .pakete__grid::-webkit-scrollbar { display: none; }
+  .sv .usp__grid > *,
+  .sv .zielgruppen__grid > *,
+  .sv .pakete__grid > * {
+    flex: 0 0 min(84%, 22rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Bento: „So arbeite ich“ ---------- */
+@media (min-width: 58rem) {
+  .sv .usp__grid {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .sv .usp__card:first-child { grid-row: span 2; }
+  .sv .usp__card:first-child .usp__card-media { aspect-ratio: auto; flex: 1 1 auto; min-height: 18rem; }
+  .sv .usp__card:not(:first-child) { flex-direction: row; }
+  .sv .usp__card:not(:first-child) .usp__card-media { aspect-ratio: auto; width: 42%; flex: none; }
+  .sv .usp__card:not(:first-child) .usp__card-body { flex: 1; align-self: center; }
+}
+
+/* ---------- Bento: Ziele ---------- */
+@media (min-width: 58rem) {
+  .sv .zielgruppen__grid { grid-template-columns: repeat(2, 1fr); }
+  .sv .zg-card:first-child { grid-column: span 2; flex-direction: row; }
+  .sv .zg-card:first-child .zg-card__media-link { width: 58%; flex: none; }
+  .sv .zg-card:first-child .zg-card__media { aspect-ratio: auto; height: 100%; min-height: 20rem; }
+  .sv .zg-card:first-child .zg-card__body { align-self: center; }
+  .sv .zg-card:not(:first-child) .zg-card__media { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Bento: Projekte (Startseite, /projekte, Events) ----------
+   Sechser-Muster: große Kachel, zwei Hochformate, eine breite, eine
+   Querkachel über drei Spalten, ein Hochformat. Restgruppen (Events: 3,
+   /projekte: 15) gehen ohne Lücke auf. */
+.sv .portfolio__featured-card .portfolio__featured-link { height: 100%; }
+@media (min-width: 48rem) {
+  .sv .portfolio__featured-grid { grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; }
+  .sv .portfolio__featured-card { grid-column: span 2; }
+  .sv .portfolio__featured-card:nth-child(6n + 1),
+  .sv .portfolio__featured-card:nth-child(6n + 6) { grid-column: 1 / -1; }
+  .sv .portfolio__featured-card:nth-child(6n + 1) .portfolio__featured-link,
+  .sv .portfolio__featured-card:nth-child(6n + 6) .portfolio__featured-link { flex-direction: row; }
+  .sv .portfolio__featured-card:nth-child(6n + 1) .portfolio__featured-media,
+  .sv .portfolio__featured-card:nth-child(6n + 6) .portfolio__featured-media { width: 58%; flex: none; aspect-ratio: 16 / 10; }
+  .sv .portfolio__featured-card:nth-child(6n + 1) .portfolio__featured-body,
+  .sv .portfolio__featured-card:nth-child(6n + 6) .portfolio__featured-body { align-self: center; }
+}
+@media (min-width: 72rem) {
+  .sv .portfolio__featured-card:nth-child(n) { grid-column: span 2; grid-row: auto; }
+  .sv .portfolio__featured-card:nth-child(n) .portfolio__featured-link { flex-direction: column; }
+  .sv .portfolio__featured-card:nth-child(n) .portfolio__featured-media { width: 100%; aspect-ratio: 16 / 10; flex: none; }
+  .sv .portfolio__featured-card:nth-child(n) .portfolio__featured-body { align-self: stretch; }
+
+  /* große Kachel: Bild wächst mit, Text bleibt kompakt */
+  .sv .portfolio__featured-card:nth-child(6n + 1) { grid-row: span 2; }
+  .sv .portfolio__featured-card:nth-child(6n + 1):nth-last-child(-n + 3) { grid-row: auto; }
+  .sv .portfolio__featured-card:nth-child(6n + 1) .portfolio__featured-media { flex: 1 1 auto; aspect-ratio: auto; min-height: 20rem; }
+  .sv .portfolio__featured-card:nth-child(6n + 1) .portfolio__featured-body { flex: none; }
+
+  /* Hochformate */
+  .sv .portfolio__featured-card:nth-child(6n + 2),
+  .sv .portfolio__featured-card:nth-child(6n + 3),
+  .sv .portfolio__featured-card:nth-child(6n + 6) { grid-column: span 1; }
+  .sv .portfolio__featured-card:nth-child(6n + 2) .portfolio__featured-media,
+  .sv .portfolio__featured-card:nth-child(6n + 3) .portfolio__featured-media,
+  .sv .portfolio__featured-card:nth-child(6n + 6) .portfolio__featured-media { aspect-ratio: 4 / 5; flex: 1 1 auto; }
+  .sv .portfolio__featured-card:nth-child(6n + 2) .portfolio__featured-desc,
+  .sv .portfolio__featured-card:nth-child(6n + 3) .portfolio__featured-desc,
+  .sv .portfolio__featured-card:nth-child(6n + 6) .portfolio__featured-desc { display: none; }
+
+  /* Querkachel über drei Spalten */
+  .sv .portfolio__featured-card:nth-child(6n + 5) { grid-column: span 3; }
+  .sv .portfolio__featured-card:nth-child(6n + 5) .portfolio__featured-link { flex-direction: row; }
+  .sv .portfolio__featured-card:nth-child(6n + 5) .portfolio__featured-media { width: 55%; aspect-ratio: auto; min-height: 100%; }
+  .sv .portfolio__featured-card:nth-child(6n + 5) .portfolio__featured-body { align-self: center; }
+}
+
+/* ---------- Bento: Event-Formate ---------- */
+@media (min-width: 72rem) {
+  .sv .ev-grid--3 { grid-auto-flow: dense; }
+  .sv .ev-grid--3 > .ev-card:nth-child(6n + 1),
+  .sv .ev-grid--3 > .ev-card:nth-child(6n + 4),
+  .sv .ev-grid--3 > .ev-card:nth-child(6n + 6) { grid-column: span 2; }
+  .sv .ev-grid--3 > .ev-card:nth-child(6n + 1) { background: var(--c-accent); border-color: var(--c-accent); }
+  .sv .ev-grid--3 > .ev-card:nth-child(6n + 1) .ev-card__text { color: rgba(255, 255, 255, 0.86); }
+}
+
+/* ---------- Keine Hebe-Effekte auf Karten ---------- */
+@media (hover: hover) {
+  .sv .usp__card:hover,
+  .sv .zg-card:hover,
+  .sv .portfolio__featured-card:hover,
+  .sv .komplett__item:hover,
+  .sv .ev-card:hover { transform: none; }
+  .sv .portfolio__featured-card:hover .portfolio__img,
+  .sv .usp__card:hover .usp__card-media img { transform: scale(1.03); }
+}
+.sv .portfolio__img,
+.sv .usp__card-media img { transition: transform var(--dur-med) var(--ease-soft); }
+
+/* Bisherige Einleitungsabsätze, die jetzt als Tooltip laufen */
+.sv .portfolio-intro__inner .heading-tip,
+.sv .ablauf__header .heading-tip,
+.sv .pakete__header .heading-tip { justify-content: center; }

@@ -1,0 +1,39 @@
+// Stylesheets des Kunden-Entwurfs, unverändert übernommen (Quelle:
+// smithvisuals-website/styles). Reihenfolge wie im <head> des Entwurfs.
+// Tokens und Reset sind auf `.sv` beschränkt, siehe styles/sv/base.css.
+import "@/styles/sv/fonts.css";
+import "@/styles/sv/tokens.css";
+import "@/styles/sv/base.css";
+import "@/styles/sv/nav.css";
+import "@/styles/sv/hero.css";
+import "@/styles/sv/hero-stats.css";
+import "@/styles/sv/hero-split.css";
+import "@/styles/sv/project-nudge.css";
+import "@/styles/sv/clients.css";
+import "@/styles/sv/grain.css";
+import "@/styles/sv/preloader.css";
+import "@/styles/sv/zielgruppen.css";
+import "@/styles/sv/short-form.css";
+import "@/styles/sv/chance.css";
+import "@/styles/sv/usp.css";
+import "@/styles/sv/komplett-betreuung.css";
+import "@/styles/sv/services.css";
+import "@/styles/sv/paket-modal.css";
+import "@/styles/sv/pakete.css";
+import "@/styles/sv/ablauf.css";
+import "@/styles/sv/faq.css";
+import "@/styles/sv/kennzahlen.css";
+import "@/styles/sv/testimonials.css";
+import "@/styles/sv/portfolio-intro.css";
+import "@/styles/sv/portfolio.css";
+import "@/styles/sv/portfolio-video.css";
+import "@/styles/sv/behind-scenes.css";
+import "@/styles/sv/kontakt.css";
+import "@/styles/sv/footer.css";
+import "@/styles/sv/interactions.css";
+import "@/styles/sv/photo-credits.css";
+import "@/styles/sv/project-story.css";
+import "@/styles/sv/events.css";
+import "@/styles/sv/legal.css";
+import "@/styles/sv/project-page.css";
+import "@/styles/sv/refine.css";
