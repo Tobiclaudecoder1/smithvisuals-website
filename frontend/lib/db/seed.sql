@@ -445,7 +445,7 @@ INSERT INTO public.legal_pages (id, key, label, title_de, title_en, content_de, 
   <p>
     We reserve the right to modify these terms.
   </p>
-</section>', false, false, '2026-03-30 12:51:34.228+00') ON CONFLICT (id) DO NOTHING;
+</section>', true, false, '2026-03-30 12:51:34.228+00') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.legal_pages (id, key, label, title_de, title_en, content_de, content_en, is_active_de, is_active_en, updated_at) OVERRIDING SYSTEM VALUE VALUES (2, 'datenschutz', 'Datenschutz', 'Datenschutzerklärung', 'Privacy Policy', '<p>Datenschutzerklärung für diese Website und Datenschutzhinweis für Kunden | Smith Visuals, Inhaber Tobiasz Smith | Stand: Januar 2027</p>
     <h2>1. Verantwortlicher</h2>
     <p>Smith Visuals, Inhaber Tobiasz Smith</p>
