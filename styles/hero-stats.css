@@ -22,7 +22,7 @@
   border-radius: 18px;
   background:
     radial-gradient(120% 80% at 50% 0%, rgba(220, 38, 38, 0.14), transparent 60%),
-    linear-gradient(160deg, #17181c, #0d0e11);
+    linear-gradient(160deg, #2A2C31, #1C1D21);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   text-align: left;

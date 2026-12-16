@@ -301,3 +301,30 @@
 .portfolio__featured-grid.is-focused .portfolio__featured-card:not(.is-match) { opacity: .35; filter: grayscale(.6); }
 .portfolio__featured-grid.is-focused .portfolio__featured-card:not(.is-match):hover { opacity: 1; filter: none; }
 .pf-focus, #portfolio-video { scroll-margin-top: 5.5rem; }
+
+/* ---------- Projektseiten: "Über das Projekt" ---------- */
+.project-about { max-width: 68ch; margin: 0 0 var(--space-6); }
+.project-about__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-label-sm, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-accent-on-dark);
+}
+.project-about__title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 1.4rem + 2vw, 3rem);
+  line-height: 1;
+  color: var(--c-text);
+}
+.project-about__text {
+  margin: 0 0 var(--space-3);
+  color: var(--c-text-dim);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+}
+.project-about__text:last-child { margin-bottom: 0; }

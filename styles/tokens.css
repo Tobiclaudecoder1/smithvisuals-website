@@ -8,12 +8,12 @@
   /* ---------- Farben ---------- */
   --c-accent:        #A11919;
   --c-accent-hover:  #C42222;
-  --c-accent-on-dark:       #E14545; /* dieselbe Markenfarbe als TEXT auf dunklem Hintergrund (>=4.5:1) -- --c-accent selbst schafft dort nur 2.56:1 */
-  --c-accent-on-dark-hover: #EF6363;
-  --c-bg:            #060709;
-  --c-bg-elevated:   #101114;
+  --c-accent-on-dark:       #F06A6A; /* dieselbe Markenfarbe als TEXT auf dunklem Hintergrund (>=4.5:1) -- --c-accent selbst schafft dort nur 2.56:1 */
+  --c-accent-on-dark-hover: #F58A8A;
+  --c-bg:            #1C1D21;
+  --c-bg-elevated:   #26282D;
   --c-text:          #FFFFFF;
-  --c-text-dim:      #7A8390; /* WCAG AA (>=4.5:1) auf dunklen Hintergruenden (--c-bg/--c-bg-elevated) */
+  --c-text-dim:      #9AA2AD; /* WCAG AA (>=4.5:1) auf dunklen Hintergruenden (--c-bg/--c-bg-elevated) */
   --c-text-dim-on-light: #5B6472; /* dieselbe Rolle, aber AA-konform auf --c-white/--c-light */
   --c-text-dark:     #060709;
   --c-light:         #F5F5F5;
