@@ -27,10 +27,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # PAUSE-MODUS: Wartungsseite auf der Domain + private Vorschau der echten Seite
+      # unter /v-3e1624bca4a3e60c/ (nirgends verlinkt, per robots.txt vom Crawlen ausgeschlossen).
+      # Zum Reaktivieren: diesen Build-Schritt entfernen und unten path wieder auf "." setzen.
+      - name: Build pause site with private preview
+        run: |
+          mkdir -p _site/v-3e1624bca4a3e60c
+          cp -r maintenance/. _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'maintenance' --exclude 'CNAME' ./ _site/v-3e1624bca4a3e60c/
+          printf 'User-agent: *\nDisallow: /v-\n' > _site/robots.txt
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "maintenance"  # PAUSE: Wartungsseite aktiv. Zum Reaktivieren wieder auf "." setzen.
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
