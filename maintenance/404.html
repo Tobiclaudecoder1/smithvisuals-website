@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smith Visuals | Neue Website in Arbeit</title>
+  <meta name="description" content="Smith Visuals, Videoproduktion aus Köln und Bonn. Die Website wird gerade überarbeitet. Kontakt: info@smithvisuals.de">
+  <link rel="icon" type="image/svg+xml" href="/assets/Favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/favicon-512.png">
+  <link rel="stylesheet" href="/styles/fonts.css?v=1">
+  <link rel="stylesheet" href="/styles/tokens.css?v=1">
+  <link rel="stylesheet" href="/styles/base.css?v=1">
+  <style>
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--c-bg, #060709);
+      color: var(--c-text, #fff);
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(40rem, 100% - 3rem);
+      margin: 0 auto;
+      padding: 4rem 0 2rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.1rem;
+    }
+    .dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      background: var(--c-accent, #A11919);
+      box-shadow: 0 0 0 0 rgba(225, 69, 69, 0.6);
+      animation: rec 2.4s ease-in-out infinite;
+    }
+    @keyframes rec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 69, 69, 0.0); }
+      50% { box-shadow: 0 0 14px 4px rgba(225, 69, 69, 0.55); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    h1 {
+      font-family: "League Gothic", "Geist", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: clamp(3rem, 2rem + 6vw, 5.5rem);
+      line-height: 0.95;
+      margin: 2.5rem 0 1.25rem;
+      letter-spacing: 0.01em;
+    }
+    p {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin: 0 0 1rem;
+      max-width: 34rem;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn--primary { background: var(--c-accent, #A11919); color: #fff; }
+    .btn--primary:hover { background: var(--c-accent-hover, #C42222); }
+    .btn--ghost { border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; }
+    .btn--ghost:hover { border-color: #fff; }
+    footer {
+      width: min(40rem, 100% - 3rem);
+      margin: 0 auto;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+    }
+    footer a { color: rgba(255, 255, 255, 0.75); }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>SMITH VISUALS</div>
+    <h1>Hier entsteht gerade etwas Neues.</h1>
+    <p>Ich überarbeite gerade meine Website und ergänze neue Projekte. In Kürze ist alles wieder online.</p>
+    <p>Bis dahin bin ich ganz normal erreichbar, für Anfragen zu Imagefilmen, Events und Content-Produktion.</p>
+    <div class="contact">
+      <a class="btn btn--primary" href="mailto:info@smithvisuals.de">info@smithvisuals.de</a>
+      <a class="btn btn--ghost" href="tel:+4917670067578">+49 176 70067578</a>
+      <a class="btn btn--ghost" href="https://www.instagram.com/tobysmithvisuals/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </main>
+  <footer>
+    <span>&copy; 2026 Smith Visuals, Tobiasz Smith</span>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="/agb.html">AGB</a>
+  </footer>
+</body>
+</html>
