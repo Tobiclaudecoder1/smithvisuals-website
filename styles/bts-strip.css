@@ -1,0 +1,23 @@
+/* Smith Visuals — Hinter den Kulissen (Dez 2026): ruhiger Filmstreifen */
+.bts-strip { background: #16181c; color: #fff; padding-block: clamp(3rem, 2rem + 3vw, 5rem); overflow: hidden; }
+.bts-strip__head { margin-bottom: 1.6rem; }
+.bts-strip__eyebrow { margin: 0 0 .7rem; font-family: var(--font-body); font-weight: 600; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #F06A6A; }
+.bts-strip__title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); line-height: .95; }
+.bts-strip ul.bts-strip__row {
+  list-style: none; margin: 0; padding: 0 clamp(1.25rem, .5rem + 3vw, 3.25rem) .5rem; scroll-padding-left: clamp(1.25rem, .5rem + 3vw, 3.25rem);
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; cursor: grab;
+}
+.bts-strip__row::-webkit-scrollbar { display: none; }
+.bts-strip__item { flex: none; width: clamp(240px, 22vw, 340px); scroll-snap-align: start; }
+.bts-strip__item img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px;
+  filter: grayscale(.35) contrast(1.02); transition: filter .5s ease, transform .6s cubic-bezier(.22,1,.36,1);
+}
+.bts-strip__item:hover img { filter: none; transform: translateY(-3px); }
+.bts-strip__cap { margin: .7rem 0 0; font-family: var(--font-body); font-size: .9rem; line-height: 1.45; color: #B3BAC4; }
+.bts-strip__cap span { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: .15rem; }
+@media (max-width: 40rem) { .bts-strip__item { width: 68vw; } }
+
+.bts-strip__media { position: relative; border-radius: 10px; overflow: hidden; }
+.bts-strip__media .photo-credit { right: 10px; bottom: 10px; }

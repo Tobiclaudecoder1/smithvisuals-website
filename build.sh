@@ -215,6 +215,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/faq.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
   <link rel="stylesheet" href="styles/zahlen.css?v=$V" />
+  <link rel="preload" href="styles/bts-strip.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/behind-scenes.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -238,6 +239,7 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/footer.css?v=$V" />
     <link rel="stylesheet" href="styles/simplify.css?v=$V" />
     <link rel="stylesheet" href="styles/polish.css?v=$V" />
+    <link rel="stylesheet" href="styles/bts-strip.css?v=$V" />
   </noscript>
   <script src="js/preloader.js?v=$V" defer></script>
 </head>
@@ -299,6 +301,7 @@ SECTIONS=(
   sections/clients.html
   sections/zahlen.html
   sections/portfolio.html
+  sections/bts-strip.html
   sections/services.html
   sections/testimonials.html
   sections/behind-scenes.html
