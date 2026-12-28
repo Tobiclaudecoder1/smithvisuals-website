@@ -214,7 +214,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/ablauf.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/faq.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
-  <link rel="preload" href="styles/kennzahlen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="stylesheet" href="styles/zahlen.css?v=$V" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/behind-scenes.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -231,7 +231,6 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/ablauf.css?v=$V" />
     <link rel="stylesheet" href="styles/faq.css?v=$V" />
     <link rel="stylesheet" href="styles/interactions.css?v=$V" />
-    <link rel="stylesheet" href="styles/kennzahlen.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio.css?v=$V" />
     <link rel="stylesheet" href="styles/behind-scenes.css?v=$V" />
@@ -278,6 +277,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-reel.js?v=$V" defer></script>
   <script src="js/haptics.js?v=$V" defer></script>
+  <script src="js/zahlen.js?v=$V" defer></script>
   <script src="js/hero-choices.js?v=$V" defer></script>
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
@@ -297,9 +297,9 @@ SECTIONS=(
   sections/nav.html
   __MAIN_OPEN__
   sections/clients.html
+  sections/zahlen.html
   sections/portfolio.html
   sections/services.html
-  sections/kennzahlen.html
   sections/testimonials.html
   sections/behind-scenes.html
   sections/ablauf.html
