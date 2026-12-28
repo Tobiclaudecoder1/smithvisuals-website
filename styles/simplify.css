@@ -70,5 +70,5 @@ h1, h2, h3 { text-wrap: balance; }
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .ablauf .ablauf__media, .ablauf .ablauf__photo-wrap, .ablauf figure:has(.ablauf__photo) { display: none; }
+
 }
