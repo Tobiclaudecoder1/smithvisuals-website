@@ -33,7 +33,7 @@
       "a a b c"
       "a a b d"
       "e f f g"
-      "e h i i";
+      "e h i g";
     gap: 12px;
   }
   .bts-strip__item { width: auto; position: relative; border-radius: 12px; overflow: hidden; }
@@ -59,7 +59,9 @@
   .bts-strip__media .photo-credit { top: 10px; bottom: auto; right: 10px; }
   /* Bildausschnitte passend zu den Kachelformen */
   .bts-strip__item:nth-child(1) img { object-position: 40% 35%; }
-  .bts-strip__item:nth-child(5) img, .bts-strip__item:nth-child(8) img { object-position: 60% 40%; }
-  .bts-strip__item:nth-child(6) img { object-position: 50% 45%; }
-  .bts-strip__item:nth-child(9) img { object-position: 50% 55%; }
+  .bts-strip__item:nth-child(5) img { object-position: 60% 40%; }
+  .bts-strip__item:nth-child(6) img { object-position: 50% 40%; }
+  .bts-strip__item:nth-child(7) img { object-position: 45% 50%; }
+  .bts-strip__item:nth-child(8) img { object-position: 50% 30%; }
+  .bts-strip__item:nth-child(9) img { object-position: 50% 45%; }
 }
