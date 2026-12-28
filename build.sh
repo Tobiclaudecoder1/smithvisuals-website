@@ -223,6 +223,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/interactions.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/photo-credits.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/simplify.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/polish.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet" href="styles/services.css?v=$V" />
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
@@ -237,6 +238,7 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/kontakt.css?v=$V" />
     <link rel="stylesheet" href="styles/footer.css?v=$V" />
     <link rel="stylesheet" href="styles/simplify.css?v=$V" />
+    <link rel="stylesheet" href="styles/polish.css?v=$V" />
   </noscript>
   <script src="js/preloader.js?v=$V" defer></script>
 </head>
@@ -275,6 +277,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/nav.js?v=$V" defer></script>
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-reel.js?v=$V" defer></script>
+  <script src="js/haptics.js?v=$V" defer></script>
   <script src="js/hero-choices.js?v=$V" defer></script>
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
