@@ -105,59 +105,79 @@
 }
 .behind-scenes__trust-list li:hover { padding-left: .4rem; }
 
-/* ---------- 3) Buttons ---------- */
+/* ---------- 3) Buttons (Option A: rote Pill + weißer Pfeil-Kreis) ---------- */
 .btn--primary,
 .hero--cinema .hero__cta,
 .hero--cinema .hero__top-cta,
-.pnudge__btn {
+.pnudge__btn,
+.kontakt__submit {
   position: relative;
-  background: linear-gradient(180deg, #C8262A 0%, #A11919 100%);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .9rem;
+  background: #C21F24;
   color: #fff;
   border: 0;
-  border-radius: 10px;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.24),
-    inset 0 -2px 0 rgba(0,0,0,.28),
-    0 1px 2px rgba(0,0,0,.3),
-    0 8px 20px -8px rgba(200,38,42,.75);
-  transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, filter .18s ease;
+  border-radius: 999px;
+  padding: .45rem .45rem .45rem 1.5rem;
+  min-height: 52px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.35);
+  transition: background-color .2s ease, transform .18s cubic-bezier(.22,1,.36,1);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+.kontakt__submit { display: flex; width: 100%; }
+/* Pfeil-Kreis */
+.btn--primary::after,
+.pnudge__btn::after,
+.kontakt__submit::after,
+.hero--cinema .hero__cta span[aria-hidden] {
+  content: "";
+  flex: 0 0 auto;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C21F24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.15rem no-repeat;
+  font-size: 0; color: transparent;
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+.hero--cinema .hero__cta span[aria-hidden] { display: inline-block; }
+/* Kleiner Button oben in der Leiste: Pill ohne Kreis */
+.hero--cinema .hero__top-cta { min-height: 0; padding: .7rem 1.25rem; font-size: .9rem; }
 .btn--primary:hover,
 .btn--primary:focus-visible,
 .hero--cinema .hero__cta:hover,
 .hero--cinema .hero__top-cta:hover,
-.pnudge__btn:hover {
-  background: linear-gradient(180deg, #D42C30 0%, #AD1C1C 100%);
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.28),
-    inset 0 -2px 0 rgba(0,0,0,.28),
-    0 2px 4px rgba(0,0,0,.3),
-    0 14px 28px -10px rgba(212,44,48,.85);
+.pnudge__btn:hover,
+.kontakt__submit:hover {
+  background: #D0272C;
+  transform: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.35);
 }
+.btn--primary:hover::after,
+.pnudge__btn:hover::after,
+.kontakt__submit:hover::after,
+.hero--cinema .hero__cta:hover span[aria-hidden] { transform: translateX(3px); }
 .btn--primary:active,
 .btn--primary.is-pressed,
 .hero--cinema .hero__cta:active,
 .hero--cinema .hero__cta.is-pressed,
 .hero--cinema .hero__top-cta:active,
 .hero--cinema .hero__top-cta.is-pressed,
-.pnudge__btn:active {
-  transform: translateY(1px) scale(.975);
-  filter: brightness(.95);
-  box-shadow:
-    inset 0 2px 5px rgba(0,0,0,.35),
-    inset 0 -1px 0 rgba(255,255,255,.08),
-    0 1px 1px rgba(0,0,0,.25),
-    0 3px 8px -4px rgba(200,38,42,.6);
+.pnudge__btn:active,
+.kontakt__submit:active {
+  transform: scale(.97);
+  background: #A91B1F;
   transition-duration: .06s;
 }
+.kontakt__submit.is-loading::after { display: none; }
 .btn--primary:focus-visible,
-.hero--cinema .hero__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-/* Pfeil schiebt beim Hover leicht nach rechts */
-.hero--cinema .hero__cta span[aria-hidden] { display: inline-block; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-.hero--cinema .hero__cta:hover span[aria-hidden] { transform: translateX(4px); }
+.hero--cinema .hero__cta:focus-visible,
+.kontakt__submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Service-Chips im Hero: gleiches Drück-Gefühl */
 .hero--cinema .hero-choice { box-shadow: 0 6px 16px -10px rgba(0,0,0,.8); }
@@ -166,12 +186,18 @@
 .faq__more-btn:active { transform: scale(.97); }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn--primary, .hero--cinema .hero__cta, .hero--cinema .hero__top-cta { transition: none; }
-  .btn--primary:hover, .hero--cinema .hero__cta:hover { transform: none; }
+  .btn--primary, .hero--cinema .hero__cta, .hero--cinema .hero__top-cta, .kontakt__submit { transition: none; }
+  .btn--primary::after, .kontakt__submit::after, .hero--cinema .hero__cta span[aria-hidden] { transition: none; }
 }
 
 /* Ablauf-Foto (Live-Monitor) auch auf dem Handy zeigen, aber kompakt */
 @media (max-width: 43.99rem) {
   .ablauf .ablauf__media { display: block !important; margin-top: 1rem; height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; border: 0 !important; background: none !important; position: relative; border-radius: 10px; overflow: hidden; }
   .ablauf .ablauf__media img { aspect-ratio: 4 / 3; height: auto; width: 100%; object-fit: cover; object-position: 50% 88%; border-radius: 10px; }
+}
+
+/* Formular-Button auf schmalen Handys kompakter, damit der Text in eine Zeile passt */
+@media (max-width: 26rem) {
+  .kontakt__submit { font-size: .9rem; gap: .55rem; padding-left: 1.05rem; }
+  .kontakt__submit::after { width: 2.25rem; height: 2.25rem; }
 }
