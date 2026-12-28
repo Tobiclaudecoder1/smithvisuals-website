@@ -212,6 +212,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/paket-modal.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/pakete.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/ablauf.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/monitor-band.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/faq.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
   <link rel="stylesheet" href="styles/zahlen.css?v=$V" />
@@ -232,6 +233,7 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
     <link rel="stylesheet" href="styles/pakete.css?v=$V" />
     <link rel="stylesheet" href="styles/ablauf.css?v=$V" />
+    <link rel="stylesheet" href="styles/monitor-band.css?v=$V" />
     <link rel="stylesheet" href="styles/faq.css?v=$V" />
     <link rel="stylesheet" href="styles/interactions.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
@@ -311,6 +313,7 @@ SECTIONS=(
   sections/bts-strip.html
   sections/services.html
   sections/behind-scenes.html
+  sections/monitor-band.html
   sections/ablauf.html
   sections/pakete.html
   sections/faq.html

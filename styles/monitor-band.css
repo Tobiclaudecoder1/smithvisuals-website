@@ -1,0 +1,57 @@
+/* Live-Monitor-Band: vollflächiges Set-Foto mit Text unten links */
+.monitor-band {
+  position: relative;
+  min-height: clamp(460px, 68vh, 760px);
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+  background: #0e0d10;
+  color: #fff;
+}
+.monitor-band__media { position: absolute; inset: 0; }
+.monitor-band__media img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 40% 45%;
+}
+.monitor-band__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(10,9,12,.92) 0%, rgba(10,9,12,.55) 32%, rgba(10,9,12,0) 62%),
+    linear-gradient(90deg, rgba(10,9,12,.45) 0%, rgba(10,9,12,0) 45%);
+}
+.monitor-band__media .photo-credit { top: 16px; right: 16px; bottom: auto; z-index: 2; }
+.monitor-band__content {
+  position: relative; z-index: 1;
+  width: 100%;
+  padding-top: 3rem; padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.monitor-band__eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  margin: 0 0 .9rem;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
+}
+.monitor-band__eyebrow::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: #E5292E; box-shadow: 0 0 0 4px rgba(229,41,46,.22);
+  animation: monitor-rec 1.6s ease-in-out infinite;
+}
+@keyframes monitor-rec { 50% { box-shadow: 0 0 0 7px rgba(229,41,46,0); } }
+.monitor-band__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: .95;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+.monitor-band__text {
+  margin: 0; max-width: 34rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55;
+  color: rgba(255,255,255,.86);
+}
+@media (max-width: 43.99rem) {
+  .monitor-band { min-height: 0; display: block; }
+  .monitor-band__media { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .monitor-band__media img { object-position: 35% 50%; }
+  .monitor-band__media::after { background: linear-gradient(0deg, rgba(14,13,16,1) 0%, rgba(14,13,16,0) 40%); }
+  .monitor-band__content { margin-top: -2.5rem; padding-top: 0; padding-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .monitor-band__eyebrow::before { animation: none; } }
