@@ -1,4 +1,10 @@
-<section class="hero hero--split" id="hero">
+<section class="hero hero--cinema" id="hero">
+  <video id="hero-video" class="hero__bg" autoplay muted loop playsinline preload="auto" poster="assets/portfolio/hero-bg-poster.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/portfolio/hero-bg-loop-480.mp4" type="video/mp4" media="(max-width: 767px)" />
+    <source src="assets/portfolio/hero-bg-loop.mp4" type="video/mp4" />
+  </video>
+  <div class="hero__shade" aria-hidden="true"></div>
+
   <header class="hero__top">
     <a class="hero__brand" href="#hero" aria-label="Smith Visuals">
     <svg class="hero__brand-icon" aria-hidden="true" width="1280" height="1280" viewBox="0 0 1280 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -17,79 +23,34 @@
     <nav class="hero__menu" aria-label="Schnellnavigation">
       <a href="#services">Leistungen</a>
       <a href="#portfolio">Projekte</a>
-      <a href="events/">Events</a>
       <a href="#ueber-mich">Über mich</a>
       <a href="#faq">FAQ</a>
-      <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="hero__top-cta" href="#kontakt">Erstgespräch</a>
   </header>
-  <div class="hero__inner">
-    <div class="hero__copy">
-      <p class="hero__eyebrow">Köln · Bonn · deutschlandweit</p>
-      <h1 class="hero__title">Videoproduktion<br>für Unternehmen.</h1>
-      <p class="hero__lead">Von der Idee bis zum fertigen Video, aus einer Hand. Für Social Media, Website, Recruiting und Events.</p>
-      <div class="hero__picker">
-      <p class="hero__ask" id="hero-ask">Was brauchen Sie?</p>
-      <ul class="hero__choices" aria-labelledby="hero-ask">
-        <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Event" data-focus="event">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3z"/><path d="M15 10l6-3v10l-6-3"/></svg>
-          <span><strong>Event &amp; Aftermovie</strong><small>Firmenevents, Konferenzen, Messen</small></span></a></li>
-        <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Unternehmen" data-focus="batch">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span><strong>Batch-Produktion</strong><small>Social-Media-Content in Serie</small></span></a></li>
-        <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Imagefilm" data-focus="imagefilm">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
-          <span><strong>Imagefilm</strong><small>Unternehmen, Recruiting, Schulen</small></span></a></li>
-        <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Podcast" data-focus="podcast">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-          <span><strong>Podcast &amp; Interviews</strong><small>Aufzeichnung plus Clips</small></span></a></li>
-      </ul>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow"><span class="hero__rec" aria-hidden="true"></span>Köln · Bonn · deutschlandweit</p>
+    <h1 class="hero__title">Ein Drehtag.<br><em>Content</em> für Monate.</h1>
+    <p class="hero__lead">Videoproduktion für Unternehmen: Social Media, Events, Imagefilme und Podcasts. Alles aus einer Hand.</p>
+    <ul class="hero__choices" aria-label="Was brauchen Sie?">
+      <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Event" data-focus="event">Event &amp; Aftermovie</a></li>
+      <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Unternehmen" data-focus="batch">Batch-Produktion</a></li>
+      <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Imagefilm" data-focus="imagefilm">Imagefilm</a></li>
+      <li><a class="hero-choice" href="#portfolio" data-select-inquiry="Podcast" data-focus="podcast">Podcast &amp; Interviews</a></li>
+    </ul>
+    <div class="hero__actions">
       <a class="hero__cta" href="#kontakt">Kostenfreies Erstgespräch <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-    <div class="hero__media">
-
-  <div class="hero__video-container">
-    <video
-      id="hero-video"
-      data-landscape-only
-      class="hero__video"
-      autoplay
-      muted
-      loop
-      playsinline
-      poster="assets/portfolio/hero-showreel-poster.webp"
-      preload="metadata"
-      aria-label="Smith Visuals Showreel: Ein Drehtag. Content für Monate."
-    >
-      <source src="assets/portfolio/hero-showreel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-      <source src="assets/portfolio/hero-showreel.mp4" type="video/mp4" />
-      <track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache">
-    </video>
-  </div>
-
-  <div class="hero__controls">
-    <button type="button" class="hero__sound-toggle" id="hero-sound-toggle" aria-label="Ton einschalten" title="Ton ein-/ausschalten">
-      <svg class="hero__sound-icon hero__sound-icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-      <svg class="hero__sound-icon hero__sound-icon--unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      </svg>
-      <span class="hero__sound-label">Ton an</span>
-    </button>
-  </div>
+      <button type="button" class="hero__reel-btn" data-reel-open>
+        <span class="hero__reel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        Showreel ansehen
+      </button>
     </div>
   </div>
 
-  <a class="hero__scroll" href="#portfolio" aria-label="Nach unten scrollen">
-    <span class="hero__scroll-label">Scroll</span>
-    <svg class="hero__scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M12 5v14M6 13l6 6 6-6" />
-    </svg>
-  </a>
+  <dialog class="reel-modal" id="reel-modal" aria-label="Showreel">
+    <button type="button" class="reel-modal__x" data-reel-close aria-label="Schließen">&times;</button>
+    <video class="reel-modal__video" controls playsinline preload="none" poster="assets/portfolio/hero-showreel-poster.webp"
+      data-src-wide="assets/portfolio/hero-showreel.mp4" data-src-small="assets/portfolio/hero-showreel-720.mp4"></video>
+  </dialog>
 </section>

@@ -1,0 +1,227 @@
+/* =========================================================
+   Smith Visuals — Hero "Cinema" (Dez 2026, Montra-Stil)
+   Vollbild-Footage-Loop, dunkles Overlay, wenig Text.
+   ========================================================= */
+
+.hero--cinema {
+  background: #121317;
+  color: #fff;
+  height: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.hero--cinema .hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  z-index: -2;
+}
+
+.hero--cinema .hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(14,15,18,.9) 0%, rgba(14,15,18,.62) 42%, rgba(14,15,18,.12) 100%),
+    linear-gradient(0deg, rgba(18,19,23,1) 0%, rgba(18,19,23,0) 38%),
+    linear-gradient(180deg, rgba(14,15,18,.55) 0%, rgba(14,15,18,0) 22%);
+}
+
+/* Kopfzeile */
+.hero--cinema .hero__top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1rem, .7rem + 1vw, 1.6rem) clamp(1.25rem, .5rem + 3vw, 3.25rem);
+}
+.hero--cinema .hero__brand {
+  display: inline-flex; align-items: center; gap: .55rem;
+  color: #fff; text-decoration: none;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .9rem; letter-spacing: .18em; text-transform: uppercase;
+}
+.hero--cinema .hero__brand-icon { width: 2.3rem; height: 2.3rem; }
+.hero--cinema .hero__menu { margin-left: auto; display: flex; gap: clamp(1.2rem, .5rem + 1.6vw, 2.2rem); }
+.hero--cinema .hero__menu a {
+  color: rgba(255,255,255,.88); text-decoration: none;
+  font-family: var(--font-body); font-size: 1rem;
+  transition: color .2s ease;
+}
+.hero--cinema .hero__menu a:hover { color: #fff; }
+.hero--cinema .hero__top-cta {
+  background: var(--c-accent); color: #fff; text-decoration: none;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .82rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: .8rem 1.25rem; border-radius: 4px;
+  transition: background .2s ease;
+}
+.hero--cinema .hero__top-cta:hover { background: var(--c-accent-hover); }
+
+/* Inhalt */
+.hero--cinema .hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 58rem;
+  padding: 7.5rem clamp(1.25rem, .5rem + 3vw, 3.25rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.hero--cinema .hero__eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin: 0 0 1.1rem;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+  color: #fff; background: none; padding: 0;
+}
+.hero--cinema .hero__rec {
+  width: .6rem; height: .6rem; border-radius: 50%;
+  background: #E3262F;
+  animation: hero-rec 1.8s ease-in-out infinite;
+}
+@keyframes hero-rec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227,38,47,.7); }
+  50% { box-shadow: 0 0 .9rem .2rem rgba(227,38,47,.55); }
+}
+.hero--cinema .hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 1.6rem + 7.4vw, 8.5rem);
+  line-height: .9;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.hero--cinema .hero__title em { font-style: normal; color: #E3262F; }
+.hero--cinema .hero__lead {
+  margin: 1.3rem 0 1.8rem;
+  max-width: 34rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, .95rem + .35vw, 1.2rem);
+  line-height: 1.55;
+  color: #D3D8DE;
+}
+
+.hero--cinema .hero__choices {
+  display: flex; flex-wrap: wrap; gap: .6rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.hero--cinema .hero-choice {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  padding: .7rem 1.15rem;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff; text-decoration: none;
+  font-family: var(--font-body); font-weight: 600; font-size: .95rem;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.hero--cinema .hero-choice:hover,
+.hero--cinema .hero-choice:focus-visible {
+  background: rgba(227,38,47,.85);
+  border-color: rgba(227,38,47,1);
+  transform: translateY(-1px);
+}
+
+.hero--cinema .hero__actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 1.4rem; margin-top: 1.6rem;
+}
+.hero--cinema .hero__cta {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 52px;
+  padding: 1rem 1.6rem;
+  background: var(--c-accent); color: #fff; text-decoration: none;
+  border-radius: 4px;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: .9rem; letter-spacing: .12em; text-transform: uppercase;
+  transition: background .2s ease;
+}
+.hero--cinema .hero__cta:hover { background: var(--c-accent-hover); }
+.hero__reel-btn {
+  display: inline-flex; align-items: center; gap: .8rem;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: #fff; font-family: var(--font-body); font-weight: 600; font-size: 1rem;
+}
+.hero__reel-icon {
+  width: 3rem; height: 3rem; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.85);
+  display: grid; place-items: center;
+  transition: background .2s ease, color .2s ease;
+}
+.hero__reel-icon svg { width: 1.1rem; height: 1.1rem; margin-left: 2px; }
+.hero__reel-btn:hover .hero__reel-icon { background: #fff; color: #121317; }
+
+/* Showreel-Overlay */
+.reel-modal {
+  width: min(92vw, 1200px);
+  padding: 0; border: 0; border-radius: 12px; overflow: hidden;
+  background: #000;
+}
+.reel-modal::backdrop { background: rgba(8,9,11,.88); }
+.reel-modal__video { display: block; width: 100%; height: auto; max-height: 86vh; }
+.reel-modal__x {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 1.6rem; cursor: pointer;
+}
+
+/* Kundenlogos direkt unter dem Hero: dunkel und einfarbig, wie ein Abspann */
+.clients {
+  background: #121317 !important;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.clients img { filter: brightness(0) invert(1); opacity: .62; }
+.clients h2, .clients p, .clients .eyebrow, .clients [class*="title"], .clients [class*="label"] { color: rgba(255,255,255,.6) !important; }
+
+/* Handy */
+@media (max-width: 767px) {
+  .hero--cinema .hero__menu { display: none; }
+  .hero--cinema .hero__top { gap: 1rem; justify-content: space-between; }
+  .hero--cinema .hero__brand span { display: none; }
+  .hero--cinema .hero__bg { object-position: 60% 35%; }
+  .hero--cinema .hero__shade {
+    background:
+      linear-gradient(0deg, rgba(18,19,23,1) 0%, rgba(18,19,23,.86) 45%, rgba(14,15,18,.35) 75%, rgba(14,15,18,.55) 100%);
+  }
+  .hero--cinema .hero__content { padding-top: 6rem; }
+  .hero--cinema .hero-choice { font-size: .9rem; padding: .6rem .95rem; }
+  .hero--cinema .hero__actions { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .hero--cinema .hero__cta { justify-content: center; }
+  .hero__reel-btn { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--cinema .hero__rec { animation: none; }
+}
+
+/* Logos sichtbar machen (überschreibt clients.css-Filter) */
+.clients .clients__logo img { filter: brightness(0) invert(1) !important; opacity: .6; }
+.clients .clients__logo:hover img { opacity: 1; }
+
+/* Sticky-Navigation dunkel, passend zum Hero */
+.nav, .nav.is-scrolled { background: rgba(18,19,23,.92) !important; border-bottom: 1px solid rgba(255,255,255,.07); }
+.nav .nav__logo, .nav .nav__link, .nav .nav__social { color: #fff; }
+.nav .nav__link:hover, .nav .nav__link.is-active, .nav .nav__social:hover { color: #F06A6A; }
+.nav .nav__toggle-bar { background: #fff; }
+
+@media (max-width: 767px) {
+  .hero--cinema .hero__title { font-size: clamp(3rem, 2rem + 6vw, 4rem); }
+  .hero--cinema .hero__content { padding-top: 5.5rem; padding-bottom: 2rem; }
+  .hero--cinema .hero__eyebrow { font-size: .72rem; margin-bottom: .8rem; }
+  .hero--cinema .hero__lead { margin: 1rem 0 1.3rem; }
+  .hero--cinema .hero__actions { margin-top: 1.2rem; gap: .7rem; }
+  .hero--cinema .hero__top-cta { padding: .65rem 1rem; font-size: .75rem; }
+}
+.nav .logo-text-accent { color: #E3262F; }
