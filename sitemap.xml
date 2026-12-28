@@ -9,19 +9,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://smithvisuals.de/projekt-carlution-batch.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://smithvisuals.de/projekt-carlution-rtl.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://smithvisuals.de/projekt-autohaus-brucker.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://smithvisuals.de/projekt-autohaus-bach.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -79,5 +67,16 @@
   <url>
     <loc>https://smithvisuals.de/agb.html</loc>
     <priority>0.2</priority>
+  </url>
+
+  <url>
+    <loc>https://smithvisuals.de/projekt-40-videos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://smithvisuals.de/projekt-ideen-reel.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
