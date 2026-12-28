@@ -39,3 +39,7 @@
 .intro-reel__face { align-self: start; height: auto; flex: none; }
 @media (max-width: 40rem) { .intro-reel__face { width: 72px; height: 72px; } .intro-reel__me { gap: 1rem; } }
 @media (min-width: 40.01rem) { .intro-reel__face { height: clamp(84px, 7vw, 120px); } }
+.stimmen__foot { margin-top: 1.4rem; }
+.stimmen__google { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .65rem 1.1rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; transition: background .2s ease, border-color .2s ease; }
+.stimmen__google:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
