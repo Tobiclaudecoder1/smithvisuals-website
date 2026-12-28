@@ -202,18 +202,12 @@ cat > _head.html <<HEADEOF
   <link rel="stylesheet" href="styles/base.css?v=$V" />
   <link rel="stylesheet" href="styles/nav.css?v=$V" />
   <link rel="stylesheet" href="styles/hero.css?v=$V" />
-  <link rel="stylesheet" href="styles/hero-stats.css?v=$V" />
   <link rel="stylesheet" href="styles/hero-split.css?v=$V" />
   <link rel="stylesheet" href="styles/project-nudge.css?v=$V" />
   <link rel="stylesheet" href="styles/clients.css?v=$V" />
   <link rel="stylesheet" href="styles/grain.css?v=$V" />
   <link rel="stylesheet" href="styles/preloader.css?v=$V" />
 
-  <link rel="preload" href="styles/zielgruppen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/short-form.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/chance.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/usp.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/komplett-betreuung.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/services.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/paket-modal.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/pakete.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -222,20 +216,14 @@ cat > _head.html <<HEADEOF
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
   <link rel="preload" href="styles/kennzahlen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/portfolio-intro.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/portfolio-video.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/behind-scenes.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/kontakt.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/footer.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/interactions.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/photo-credits.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/simplify.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
-    <link rel="stylesheet" href="styles/zielgruppen.css?v=$V" />
-    <link rel="stylesheet" href="styles/short-form.css?v=$V" />
-    <link rel="stylesheet" href="styles/chance.css?v=$V" />
-    <link rel="stylesheet" href="styles/usp.css?v=$V" />
-    <link rel="stylesheet" href="styles/komplett-betreuung.css?v=$V" />
     <link rel="stylesheet" href="styles/services.css?v=$V" />
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
     <link rel="stylesheet" href="styles/pakete.css?v=$V" />
@@ -244,12 +232,11 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/interactions.css?v=$V" />
     <link rel="stylesheet" href="styles/kennzahlen.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
-    <link rel="stylesheet" href="styles/portfolio-intro.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio.css?v=$V" />
-    <link rel="stylesheet" href="styles/portfolio-video.css?v=$V" />
     <link rel="stylesheet" href="styles/behind-scenes.css?v=$V" />
     <link rel="stylesheet" href="styles/kontakt.css?v=$V" />
     <link rel="stylesheet" href="styles/footer.css?v=$V" />
+    <link rel="stylesheet" href="styles/simplify.css?v=$V" />
   </noscript>
   <script src="js/preloader.js?v=$V" defer></script>
 </head>
@@ -289,14 +276,10 @@ cat > _tail.html <<TAILEOF
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-source.js?v=$V" defer></script>
   <script src="js/hero-choices.js?v=$V" defer></script>
-  <!-- <script src="js/hero-typewriter.js?v=$V" defer></script> -->
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
-  <script src="js/portfolio-video.js?v=$V" defer></script>
-  <script src="js/sf-steps.js?v=$V" defer></script>
   <script src="js/clients-marquee.js?v=$V" defer></script>
   <script src="js/photo-credits.js?v=$V" defer></script>
-  <script src="js/hero-stats.js?v=$V" defer></script>
   <script src="js/interactions.js?v=$V" defer></script>
   <script src="js/testimonials-showcase.js?v=$V" defer></script>
   <script src="js/reveal.js?v=$V" defer></script>
@@ -310,19 +293,12 @@ SECTIONS=(
   sections/hero.html
   sections/nav.html
   __MAIN_OPEN__
-  sections/hero-intro.html
   sections/clients.html
-  sections/zielgruppen.html
-  sections/short-form.html
-  sections/chance.html
-  sections/usp.html
-  sections/komplett-betreuung.html
-  sections/services.html
   sections/portfolio.html
+  sections/services.html
   sections/kennzahlen.html
   sections/testimonials.html
   sections/behind-scenes.html
-  sections/portfolio-video.html
   sections/ablauf.html
   sections/pakete.html
   sections/faq.html
@@ -331,6 +307,8 @@ SECTIONS=(
   sections/paket-modal.html
   sections/footer.html
 )
+# Dez 2026 (Redesign): entfernt, weil doppelt zu Hero/Portfolio/Paketen:
+# hero-intro, zielgruppen, short-form, chance, usp, komplett-betreuung, portfolio-video
 
 FILES=(_head.html)
 for s in "${SECTIONS[@]}"; do

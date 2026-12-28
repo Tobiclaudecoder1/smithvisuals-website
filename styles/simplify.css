@@ -1,0 +1,74 @@
+/* =========================================================
+   Smith Visuals — Redesign Dez 2026: lesbarer, kompakter
+   Lädt nach den Sektions-Styles. Nur Überschreibungen.
+   ========================================================= */
+
+/* Lesbarkeit: kleinste Texte etwas größer, gedimmter Text heller */
+:root {
+  --fs-body-sm: 0.9375rem;  /* 15px statt 14px */
+  --fs-body-xs: 0.8125rem;  /* 13px statt 12px */
+  --c-text-dim: #B3BAC4;    /* mehr Kontrast auf Dunkelgrau */
+}
+
+body { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* Ablauf: auf dem Handy kompakte Zeilen statt hoher Karten */
+@media (max-width: 43.99rem) {
+  .ablauf .ablauf__steps { gap: 0.75rem; }
+  .ablauf .ablauf__step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 0.9rem;
+    row-gap: 0.25rem;
+    align-items: start;
+    padding: 1.1rem 1.2rem;
+  }
+  .ablauf .ablauf__num { grid-row: span 2; margin: 0; }
+  .ablauf .ablauf__step-title { font-size: 1.15rem; margin: 0; }
+  .ablauf .ablauf__step-text { margin: 0; }
+}
+
+/* FAQ: 6 Fragen sichtbar, Rest aufklappbar */
+.faq .faq__more { display: contents; }
+.faq .faq__more[open] { display: flex; flex-direction: column; gap: inherit; width: 100%; }
+.faq__more-btn {
+  list-style: none;
+  cursor: pointer;
+  align-self: center;
+  margin-inline: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dark);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.faq__more-btn::-webkit-details-marker { display: none; }
+.faq__more-btn:hover { background: var(--c-text-dark); color: #fff; }
+.faq__more-close { display: none; }
+.faq__more[open] > .faq__more-btn { order: 99; margin-top: 0.5rem; }
+.faq__more[open] .faq__more-open { display: none; }
+.faq__more[open] .faq__more-close { display: inline; }
+
+/* Touch-Ziele mindestens 44px */
+@media (pointer: coarse) {
+  .faq__question { min-height: 44px; }
+}
+
+/* Handy: Projektkarten kürzer, Ablauf ohne großes Zusatzfoto */
+@media (max-width: 43.99rem) {
+  .portfolio .portfolio__featured-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ablauf .ablauf__media, .ablauf .ablauf__photo-wrap, .ablauf figure:has(.ablauf__photo) { display: none; }
+}
