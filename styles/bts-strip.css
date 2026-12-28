@@ -21,3 +21,45 @@
 
 .bts-strip__media { position: relative; border-radius: 10px; overflow: hidden; }
 .bts-strip__media .photo-credit { right: 10px; bottom: 10px; }
+
+/* Laptop/Desktop: Collage statt Reihe (alle 9 Fotos sichtbar, nichts abgeschnitten) */
+@media (min-width: 768px) {
+  .bts-strip ul.bts-strip__row {
+    display: grid; overflow: visible; cursor: default;
+    max-width: var(--container-max); margin-inline: auto; padding: 0 var(--container-pad);
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(170px, 15vw, 250px);
+    grid-template-areas:
+      "a a b c"
+      "a a b d"
+      "e f f g"
+      "e h i i";
+    gap: 12px;
+  }
+  .bts-strip__item { width: auto; position: relative; border-radius: 12px; overflow: hidden; }
+  .bts-strip__item:nth-child(1) { grid-area: a; }
+  .bts-strip__item:nth-child(2) { grid-area: b; }
+  .bts-strip__item:nth-child(3) { grid-area: c; }
+  .bts-strip__item:nth-child(4) { grid-area: d; }
+  .bts-strip__item:nth-child(5) { grid-area: e; }
+  .bts-strip__item:nth-child(6) { grid-area: f; }
+  .bts-strip__item:nth-child(7) { grid-area: g; }
+  .bts-strip__item:nth-child(8) { grid-area: h; }
+  .bts-strip__item:nth-child(9) { grid-area: i; }
+  .bts-strip__media { position: absolute; inset: 0; border-radius: 12px; }
+  .bts-strip__item img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; filter: none; }
+  .bts-strip__item:hover img { transform: scale(1.04); }
+  .bts-strip__cap {
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 2.2rem 1rem .85rem;
+    background: linear-gradient(0deg, rgba(10,11,14,.85), rgba(10,11,14,0)); color: #D3D8DE; font-size: .85rem;
+    opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease; pointer-events: none;
+  }
+  .bts-strip__item:hover .bts-strip__cap, .bts-strip__item:focus-within .bts-strip__cap { opacity: 1; transform: none; }
+  .bts-strip__item:nth-child(1) .bts-strip__cap { opacity: 1; transform: none; }
+  .bts-strip__media .photo-credit { top: 10px; bottom: auto; right: 10px; }
+  /* Bildausschnitte passend zu den Kachelformen */
+  .bts-strip__item:nth-child(1) img { object-position: 40% 35%; }
+  .bts-strip__item:nth-child(5) img, .bts-strip__item:nth-child(8) img { object-position: 60% 40%; }
+  .bts-strip__item:nth-child(6) img { object-position: 50% 45%; }
+  .bts-strip__item:nth-child(9) img { object-position: 50% 55%; }
+}
