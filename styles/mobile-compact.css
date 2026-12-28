@@ -1,0 +1,59 @@
+/* =========================================================
+   Smith Visuals — Handy-Kompaktmodus (Dez 2026)
+   Lange Kartenstapel werden auf dem Handy zu Wisch-Reihen.
+   ========================================================= */
+@media (max-width: 767px) {
+  /* Wisch-Reihen: Projekte und Pakete */
+  .portfolio ul.portfolio__featured-grid,
+  .pakete .pakete__grid {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--container-pad, 1.25rem)); padding: 4px var(--container-pad, 1.25rem) 6px;
+    scroll-padding-left: var(--container-pad, 1.25rem); scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .portfolio ul.portfolio__featured-grid::-webkit-scrollbar, .pakete .pakete__grid::-webkit-scrollbar { display: none; }
+  .portfolio .portfolio__featured-card { flex: 0 0 82%; scroll-snap-align: start; }
+  .pakete .paket-card { flex: 0 0 86%; scroll-snap-align: start; transform: none !important; }
+  .portfolio .portfolio__featured-media { aspect-ratio: 4 / 3; }
+  .portfolio .portfolio__featured-desc { -webkit-line-clamp: 2 !important; }
+  .portfolio .portfolio__featured-body { padding: 1.1rem 1.1rem 1.2rem; }
+  .portfolio .portfolio__featured-title { font-size: 1.55rem; }
+
+  /* Punkte-Anzeige unter den Reihen */
+  .swipe-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  .swipe-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); transition: width .3s ease, background .3s ease; }
+  .swipe-dots i.on { width: 20px; background: #E3262F; }
+  .swipe-hint { margin: -.4rem 0 .9rem; font-family: var(--font-body); font-size: .8rem; letter-spacing: .08em; color: #9AA2AD; }
+
+  /* Über mich: keine doppelten Fotos auf dem Handy */
+  .behind-scenes__secondary-media, .behind-scenes__bts { display: none !important; }
+  .behind-scenes__media img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Kontakt: kein zweites Porträt, keine doppelte E-Mail-Zeile */
+  .kontakt__photo-wrap, .kontakt__bigmail { display: none !important; }
+
+  /* Etwas weniger Luft zwischen den Abschnitten */
+  .portfolio, .services, .testimonials, .behind-scenes, .ablauf, .pakete, .faq, .kontakt { padding-block: 3rem !important; }
+}
+@media (min-width: 768px) { .swipe-dots, .swipe-hint { display: none; } }
+@media (max-width: 767px) {
+  /* Über mich: Text auf 6 Zeilen, ein Tipp klappt ihn auf; Foto quadratisch; doppelte CTA-Box weg */
+  .behind-scenes__prose--mobile { position: relative; }
+  .behind-scenes__prose--mobile.is-clamped p { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .read-more { margin-top: .5rem; padding: .4rem 0; background: none; border: 0; font: 600 .95rem var(--font-body); color: var(--c-accent); cursor: pointer; min-height: 44px; }
+  .behind-scenes__media img { aspect-ratio: 1 / 1 !important; object-position: 50% 30%; }
+  .behind-scenes__cta-box { display: none !important; }
+  /* Ablauf: Foto etwas flacher */
+  .ablauf .ablauf__media img { aspect-ratio: 16 / 10 !important; }
+}
+@media (max-width: 767px) {
+  /* Leistungen ebenfalls als Wisch-Reihe */
+  .services .services__bento-grid {
+    display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--container-pad, 1.25rem)); padding: 4px var(--container-pad, 1.25rem) 6px;
+    scroll-padding-left: var(--container-pad, 1.25rem); scrollbar-width: none;
+  }
+  .services .services__bento-grid::-webkit-scrollbar { display: none; }
+  .services .services__bento-card { flex: 0 0 80%; scroll-snap-align: start; min-height: 0; height: 300px; }
+  /* Testimonials: Behind-the-Scenes-Kacheln dort weglassen (gibt es schon im Fotostreifen) */
+  .testimonials__bts { display: none !important; }
+}
