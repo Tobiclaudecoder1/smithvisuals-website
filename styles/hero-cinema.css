@@ -225,3 +225,19 @@
   .hero--cinema .hero__top-cta { padding: .65rem 1rem; font-size: .75rem; }
 }
 .nav .logo-text-accent { color: #E3262F; }
+
+/* Dez 2026: 3D-Timeline als Hintergrund */
+.hero--cinema .hero__bg { object-position: 62% 50%; }
+.hero--cinema .hero__brand .logo-text { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: .05em; text-transform: uppercase; }
+.hero--cinema .hero__brand .logo-text-accent { color: #E3262F; }
+.hero--cinema .hero__brand-icon { width: 2.1rem; height: 2.1rem; }
+@media (max-width: 767px) {
+  .hero--cinema .hero__brand span { display: inline; }
+  .hero--cinema .hero__brand .logo-text { font-size: 1.45rem; }
+  .hero--cinema .hero__bg { height: 50%; bottom: auto; object-position: 64% 45%; }
+  .hero--cinema .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(14,15,18,.7) 0%, rgba(14,15,18,0) 18%),
+      linear-gradient(0deg, rgba(18,19,23,1) 0%, rgba(18,19,23,1) 52%, rgba(18,19,23,.6) 62%, rgba(18,19,23,0) 78%);
+  }
+}
