@@ -173,5 +173,5 @@
 /* Ablauf-Foto (Live-Monitor) auch auf dem Handy zeigen, aber kompakt */
 @media (max-width: 43.99rem) {
   .ablauf .ablauf__media { display: block !important; margin-top: 1rem; height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; border: 0 !important; background: none !important; position: relative; border-radius: 10px; overflow: hidden; }
-  .ablauf .ablauf__media img { aspect-ratio: 4 / 3; height: auto; width: 100%; object-fit: cover; object-position: 50% 60%; border-radius: 10px; }
+  .ablauf .ablauf__media img { aspect-ratio: 4 / 3; height: auto; width: 100%; object-fit: cover; object-position: 50% 88%; border-radius: 10px; }
 }

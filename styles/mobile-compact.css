@@ -43,7 +43,7 @@
   .behind-scenes__media img { aspect-ratio: 1 / 1 !important; object-position: 50% 30%; }
   .behind-scenes__cta-box { display: none !important; }
   /* Ablauf: Foto etwas flacher */
-  .ablauf .ablauf__media img { aspect-ratio: 16 / 10 !important; }
+  .ablauf .ablauf__media img { aspect-ratio: 4 / 3 !important; object-position: 50% 88% !important; }
 }
 @media (max-width: 767px) {
   /* Leistungen ebenfalls als Wisch-Reihe */
