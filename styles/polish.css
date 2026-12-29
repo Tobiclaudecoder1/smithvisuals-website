@@ -201,3 +201,5 @@
   .kontakt__submit { font-size: .9rem; gap: .55rem; padding-left: 1.05rem; }
   .kontakt__submit::after { width: 2.25rem; height: 2.25rem; }
 }
+.portfolio__featured-credit{margin:.6rem 0 0;font-size:.78rem;letter-spacing:.04em;color:var(--c-text-dim,#9aa0a8)}
+.portfolio__featured-credit::before{content:"";display:inline-block;width:14px;height:1px;background:#C21F24;vertical-align:middle;margin-right:.5rem}

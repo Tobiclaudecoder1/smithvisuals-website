@@ -76,3 +76,4 @@
   .bts-strip ul.bts-strip__row { padding: 0 var(--container-pad, 1.25rem) !important; }
   .bts-strip .bts-strip__media .photo-credit { transform: scale(.75); top: 6px; right: 6px; }
 }
+@media (max-width:767px){.portfolio__featured-credit{font-size:.62rem;margin-top:.4rem;line-height:1.35}.portfolio__featured-credit::before{width:10px;margin-right:.35rem}}
