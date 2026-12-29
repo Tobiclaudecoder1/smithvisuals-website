@@ -60,3 +60,5 @@
   .rw__item--wide { aspect-ratio: 16 / 9; }
   .rw__cap span { letter-spacing: .08em; }
 }
+/* Querformat über 3 Spalten = fast genau 16:9 bei 9:16-Zeilenhöhe */
+@media (min-width: 60.01rem) { .rw__item--wide { grid-column: span 3; } }

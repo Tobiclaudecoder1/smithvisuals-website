@@ -1,0 +1,78 @@
+/* =========================================================
+   Smith Visuals — Handy ohne Wisch-Reihen (Dez 2026)
+   Toby: "90% wischen nicht". Alles sichtbar, kompakt gestapelt.
+   Wird NACH mobile-compact.css geladen und überschreibt dessen Wisch-Reihen.
+   ========================================================= */
+@media (max-width: 767px) {
+  .swipe-hint, .swipe-dots { display: none !important; }
+
+  /* Projekte: 2er-Raster, nur Bild + Titel */
+  .portfolio ul.portfolio__featured-grid {
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px;
+    overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none;
+  }
+  .portfolio .portfolio__featured-card { flex: none; min-width: 0; }
+  .portfolio .portfolio__featured-media { aspect-ratio: 4 / 5; }
+  .portfolio .portfolio__featured-desc, .portfolio .portfolio__featured-more { display: none !important; }
+  .portfolio .portfolio__featured-body { padding: .75rem .8rem .85rem; }
+  .portfolio .portfolio__featured-title { font-size: 1.15rem; line-height: 1.05; }
+  .portfolio .portfolio__featured-sub { font-size: .72rem; margin-top: .25rem; }
+  .portfolio .portfolio__featured-tag { font-size: .62rem; padding: .25rem .5rem; }
+
+  /* Leistungen: untereinander, flach */
+  .services .services__bento-grid {
+    display: grid !important; grid-template-columns: 1fr; gap: 10px;
+    overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none;
+  }
+  .services .services__bento-card { flex: none; height: 230px; }
+
+  /* Pakete: untereinander */
+  .pakete .pakete__grid {
+    display: grid !important; grid-template-columns: 1fr; gap: 14px;
+    overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none;
+  }
+  .pakete .paket-card { flex: none; }
+
+  /* Hinter den Kulissen: Mosaik statt Wisch-Reihe */
+  .bts-strip ul.bts-strip__row {
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px;
+    overflow: visible !important; margin-inline: 0 !important; padding: 0 !important; scroll-snap-type: none !important;
+    grid-template-areas: none !important;
+  }
+  .bts-strip .bts-strip__item { width: auto !important; flex: none !important; grid-area: auto !important; aspect-ratio: 1 / 1; position: relative; min-width: 0; }
+  .bts-strip .bts-strip__item:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .bts-strip .bts-strip__item:nth-child(n+8) { display: none !important; }
+  .bts-strip .bts-strip__media { position: absolute; inset: 0; height: 100% !important; border-radius: 12px; overflow: hidden; }
+  .bts-strip .bts-strip__media img { width: 100%; height: 100% !important; object-fit: cover; }
+  .bts-strip .bts-strip__cap { position: absolute; left: 8px; right: 8px; bottom: 7px; z-index: 2; margin: 0 !important; font-size: .72rem; line-height: 1.25; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  .bts-strip .bts-strip__cap span { font-size: .58rem; letter-spacing: .1em; }
+  .bts-strip .bts-strip__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,0) 50%); pointer-events: none; }
+  .bts-strip .bts-strip__media .photo-credit { top: 6px; right: 6px; bottom: auto; transform: scale(.8); transform-origin: top right; }
+
+  /* Über mich: die zwei Set-Fotos wieder zeigen, als kleines Raster */
+  .behind-scenes .behind-scenes__bts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
+  .behind-scenes .behind-scenes__bts-item { margin: 0; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; }
+  .behind-scenes .behind-scenes__bts-item img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Fotos hinter Abschnitten (Handy und Desktop): Set-Foto oben, weich ausgeblendet */
+.zahlen, .stimmen, .pakete { position: relative; isolation: isolate; }
+.zahlen::before, .stimmen::before, .pakete::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none;
+  height: min(620px, 80vh); background-position: center 35%; background-size: cover; background-repeat: no-repeat;
+  opacity: .32;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 45%, transparent 100%);
+}
+.zahlen::before { background-image: url("../assets/fotos/W16_usp-batch-produktion.webp"); }
+.stimmen::before { background-image: url("../assets/fotos/W04_kontakt-portrait.webp"); background-position: center 25%; }
+.pakete::before { background-image: url("../assets/fotos/W03_usp-aus-einer-hand.webp"); }
+@media (max-width: 767px) { .zahlen::before, .stimmen::before, .pakete::before { height: 420px; opacity: .38; } }
+@media (max-width: 767px) {
+  .bts-strip .bts-strip__item:first-child { grid-column: 1 / -1 !important; }
+  .bts-strip .bts-strip__item:nth-child(n+8) { display: none !important; }
+}
+@media (max-width: 767px) {
+  .bts-strip ul.bts-strip__row { padding: 0 var(--container-pad, 1.25rem) !important; }
+  .bts-strip .bts-strip__media .photo-credit { transform: scale(.75); top: 6px; right: 6px; }
+}
