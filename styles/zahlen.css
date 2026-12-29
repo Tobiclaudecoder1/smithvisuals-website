@@ -58,3 +58,18 @@
   .ergebnisse__row--top { padding-left: .6rem; }
   .ergebnisse__who small { flex-basis: 100%; letter-spacing: .08em; }
 }
+/* Zahlen mit Einheit, größer (wie "1 Mio.+ Views") */
+.ergebnisse__unit { font-family: var(--font-body); font-weight: 700; font-size: .3em; letter-spacing: 0; text-transform: none; color: #fff; margin-left: .2em; vertical-align: baseline; }
+.ergebnisse__total-num { font-size: clamp(4.4rem, 3rem + 4.4vw, 7.4rem); }
+.ergebnisse__total-num .ergebnisse__unit { font-size: .28em; }
+.ergebnisse__num { font-size: clamp(3rem, 2.2rem + 2.6vw, 4.6rem); }
+.ergebnisse__row--top .ergebnisse__num { font-size: clamp(3.8rem, 2.6rem + 3.6vw, 6rem); }
+@media (max-width: 47.99rem) {
+  .ergebnisse__row { grid-template-columns: 1fr; grid-template-areas: "who" "num" "sub"; row-gap: .45rem; padding: 1.3rem 0 1.35rem; }
+  .ergebnisse__num { text-align: left; font-size: 3.6rem; }
+  .ergebnisse__row--top .ergebnisse__num { font-size: 4.6rem; }
+  .ergebnisse__total-num { font-size: 4.8rem; }
+  .ergebnisse__who small { flex-basis: auto; }
+}
+.ergebnisse__num, .ergebnisse__total-num { white-space: nowrap; }
+@media (min-width: 48rem) { .ergebnisse__num { font-size: clamp(2.8rem, 1.8rem + 2.2vw, 4.2rem); } .ergebnisse__row--top .ergebnisse__num { font-size: clamp(3.4rem, 2.2rem + 3vw, 5.4rem); } }

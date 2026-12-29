@@ -262,3 +262,9 @@
   .hero__proof-sub { font-size: .68rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero--cinema .hero__proof { transition: none; } }
+.hero__proof-num small { font-family: var(--font-body); font-weight: 700; font-size: .32em; margin-left: .15em; }
+.hero--cinema .hero__proof .hero__proof-num { font-size: clamp(3rem, 2.2rem + 2.2vw, 4.2rem); }
+@media (max-width: 63.99rem) {
+  .hero--cinema .hero__proof { grid-template-columns: 1fr; padding: 1.1rem 1.2rem 1.15rem; }
+  .hero--cinema .hero__proof .hero__proof-num { grid-row: auto; font-size: 3.2rem; }
+}
