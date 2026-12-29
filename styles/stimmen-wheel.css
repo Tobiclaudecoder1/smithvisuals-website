@@ -1,0 +1,33 @@
+/* Kundenstimmen als Revolver (Dez 2026): vorne eine Karte, dahinter die nächsten, nach unten versetzt.
+   Wischen hoch/runter, Pfeile, Tippen auf die hintere Karte, automatisch alle 6 s. */
+.stimmen__wheel-wrap { max-width: 720px; }
+.stimmen ul.stimmen__wheel {
+  position: relative; display: block; overflow: visible; padding: 0; margin: 0;
+  perspective: 1100px; transform-style: preserve-3d;
+  touch-action: pan-x; user-select: none; -webkit-user-select: none;
+}
+.stimmen__wheel .stimmen__card {
+  position: absolute; left: 0; right: 0; top: 0; width: auto;
+  transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease, filter .5s ease;
+  will-change: transform, opacity; backface-visibility: hidden;
+  background: #1d1f25; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 50px -28px rgba(0,0,0,.9);
+}
+.stimmen__wheel .stimmen__card[data-k="0"] { z-index: 5; transform: translate3d(0,0,0); opacity: 1; }
+.stimmen__wheel .stimmen__card[data-k="1"] { z-index: 4; transform: translate3d(0,34px,-90px) rotateX(-9deg) scale(.95); opacity: .55; filter: brightness(.7); cursor: pointer; }
+.stimmen__wheel .stimmen__card[data-k="2"] { z-index: 3; transform: translate3d(0,64px,-180px) rotateX(-16deg) scale(.9); opacity: .28; filter: brightness(.55); }
+.stimmen__wheel .stimmen__card[data-k="3"] { z-index: 2; transform: translate3d(0,88px,-260px) rotateX(-22deg) scale(.86); opacity: 0; }
+.stimmen__wheel .stimmen__card[data-k="-1"] { z-index: 6; transform: translate3d(0,-70px,60px) rotateX(18deg) scale(1.03); opacity: 0; pointer-events: none; }
+.stimmen__wheel .stimmen__card[data-k="1"] blockquote, .stimmen__wheel .stimmen__card[data-k="2"] blockquote { visibility: visible; }
+.stimmen__ctrl { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.2rem; }
+.stimmen__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.04); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.stimmen__btn:hover { background: rgba(255,255,255,.12); }
+.stimmen__btn:active { transform: scale(.94); }
+.stimmen__count { font-size: .85rem; color: #9AA2AD; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: center; }
+.stimmen__count b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .stimmen__wheel .stimmen__card { transition: opacity .2s ease; } }
+.stimmen__wheel-wrap { max-width: var(--container-max, 1280px); }
+.stimmen ul.stimmen__wheel { max-width: 720px; }
+.stimmen__ctrl { max-width: 720px; }
+.stimmen__wheel .stimmen__card[data-k="1"] { transform: translate3d(0,44px,-70px) rotateX(-6deg) scale(.94); opacity: .8; filter: brightness(.62); }
+.stimmen__wheel .stimmen__card[data-k="2"] { transform: translate3d(0,82px,-140px) rotateX(-11deg) scale(.88); opacity: .5; filter: brightness(.45); }
+.stimmen__wheel .stimmen__card[data-k="3"] { transform: translate3d(0,112px,-210px) rotateX(-15deg) scale(.83); opacity: 0; }

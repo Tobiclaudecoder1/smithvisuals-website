@@ -217,6 +217,7 @@ cat > _head.html <<HEADEOF
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
   <link rel="stylesheet" href="styles/zahlen.css?v=$V" />
   <link rel="stylesheet" href="styles/intro-stimmen.css?v=$V" />
+  <link rel="stylesheet" href="styles/stimmen-wheel.css?v=$V" />
   <link rel="preload" href="styles/bts-strip.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -290,6 +291,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/haptics.js?v=$V" defer></script>
   <script src="js/zahlen.js?v=$V" defer></script>
   <script src="js/intro-reel.js?v=$V" defer></script>
+  <script src="js/stimmen-wheel.js?v=$V" defer></script>
   <script src="js/mobile-carousel.js?v=$V" defer></script>
   <script src="js/reels-wall.js?v=$V" defer></script>
   <script src="js/hero-choices.js?v=$V" defer></script>
