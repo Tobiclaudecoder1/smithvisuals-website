@@ -1,0 +1,15 @@
+/* Type hierarchy: caps only for big display headlines and tiny labels; red only for action + key numbers */
+:root{--th-muted:rgba(255,255,255,.52);--th-sub:rgba(255,255,255,.78);--th-body:rgba(255,255,255,.66)}
+/* 1. Labels (eyebrows): small, quiet grey instead of red */
+.eyebrow,.intro-reel__eyebrow,.zahlen__eyebrow,.stimmen__eyebrow,.bts-strip__eyebrow,.monitor-band__eyebrow,.kontakt__eyebrow,.footer__links-heading,.behind-scenes__eyebrow,.faq__eyebrow{color:var(--th-muted)!important;font-size:.72rem!important;letter-spacing:.22em!important;font-weight:500!important}
+/* 2. Sublines: white, readable, no red */
+.portfolio__featured-sub,.paket-card__tagline{color:var(--th-sub)!important;font-weight:500!important}
+.behind-scenes__subline{color:var(--th-sub)!important}
+/* 3. Body text one step quieter so headlines lead */
+.portfolio__featured-desc,.portfolio-intro__lead,.services__bento-desc,.faq__answer,.ablauf__text{color:var(--th-body)}
+/* 4. No caps in body-font UI text */
+.portfolio__featured-more,.paket-card__cta,.paket-card__audience,.portfolio__featured-tag,.stimmen__who strong,.zahlen__label,.zahlen__sub,.hero__proof-sub,.behind-scenes__linkedin-label,.photo-credit__txt,.clients__label{text-transform:none!important;letter-spacing:.01em!important}
+.portfolio__featured-more,.paket-card__cta{font-weight:600}
+.portfolio__featured-tag{font-size:.78rem!important;font-weight:500!important}
+.paket-card__title{font-size:clamp(2rem,2.6vw,2.4rem)!important;line-height:1!important}
+.paket-card__audience{font-weight:400!important;color:var(--th-muted)!important}

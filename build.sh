@@ -231,6 +231,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/polish.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/mobile-compact.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/mobile-flow.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/type-hierarchy.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet" href="styles/services.css?v=$V" />
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
@@ -250,6 +251,7 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/bts-strip.css?v=$V" />
     <link rel="stylesheet" href="styles/mobile-compact.css?v=$V" />
     <link rel="stylesheet" href="styles/mobile-flow.css?v=$V" />
+    <link rel="stylesheet" href="styles/type-hierarchy.css?v=$V" />
   </noscript>
   <script src="js/preloader.js?v=$V" defer></script>
 </head>
