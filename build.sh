@@ -220,6 +220,7 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/bts-strip.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/reels-wall.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/behind-scenes.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/kontakt.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/footer.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -238,6 +239,7 @@ cat > _head.html <<HEADEOF
     <link rel="stylesheet" href="styles/interactions.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio.css?v=$V" />
+    <link rel="stylesheet" href="styles/reels-wall.css?v=$V" />
     <link rel="stylesheet" href="styles/behind-scenes.css?v=$V" />
     <link rel="stylesheet" href="styles/kontakt.css?v=$V" />
     <link rel="stylesheet" href="styles/footer.css?v=$V" />
@@ -287,6 +289,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/zahlen.js?v=$V" defer></script>
   <script src="js/intro-reel.js?v=$V" defer></script>
   <script src="js/mobile-carousel.js?v=$V" defer></script>
+  <script src="js/reels-wall.js?v=$V" defer></script>
   <script src="js/hero-choices.js?v=$V" defer></script>
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
@@ -309,6 +312,7 @@ SECTIONS=(
   sections/intro-reel.html
   sections/zahlen.html
   sections/portfolio.html
+  sections/reels-wall.html
   sections/stimmen.html
   sections/bts-strip.html
   sections/services.html
