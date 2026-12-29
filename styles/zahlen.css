@@ -48,3 +48,10 @@
 @media (max-width: 26rem) { .ergebnisse__card { padding: 1.1rem 1rem 1.2rem; } .ergebnisse__num { font-size: 2.5rem; } }
 .ergebnisse__logo[src*="x-physio"], .ergebnisse__logo[src*="sg8"] { height: 40px; margin-top: -7px; margin-bottom: .5rem; }
 .ergebnisse__label { line-height: 1.35; }
+/* Navid als Hauptkarte */
+.zahlen ul.ergebnisse__grid { grid-template-columns: repeat(3, 1fr); }
+.ergebnisse__card--feature { grid-column: span 2; background: linear-gradient(135deg, rgba(227,38,47,.22), rgba(255,255,255,.03) 60%); box-shadow: inset 0 0 0 1px rgba(227,38,47,.35); }
+.ergebnisse__card--feature .ergebnisse__num { font-size: clamp(3.6rem, 2.4rem + 4vw, 6rem); }
+.ergebnisse__name { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; text-transform: uppercase; margin-bottom: .7rem; letter-spacing: .02em; }
+.ergebnisse__name small { font-family: var(--font-body); font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.65); margin-left: .5rem; vertical-align: middle; }
+@media (max-width: 63.99rem) { .zahlen ul.ergebnisse__grid { grid-template-columns: 1fr 1fr; } }
