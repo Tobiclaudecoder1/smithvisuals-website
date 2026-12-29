@@ -62,3 +62,7 @@
 }
 /* Querformat über 3 Spalten = fast genau 16:9 bei 9:16-Zeilenhöhe */
 @media (min-width: 60.01rem) { .rw__item--wide { grid-column: span 3; } }
+/* Dez 29: wall folded into Projekte: 4 videos, rest on tap */
+.rw{padding-top:clamp(1rem,.5rem + 2vw,2.5rem)!important}
+.rw .section-title{font-size:clamp(2rem,1.4rem + 2.4vw,3.4rem)!important}
+.rw.is-collapsed .rw__item:nth-child(n+5){display:none}

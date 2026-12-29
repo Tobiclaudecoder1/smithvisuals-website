@@ -2,17 +2,16 @@
 items = [
  # slug, title, sub (Kunde · Format), wide
  ("beuel-microneedling","Microneedling","Beuel Vital · Beauty-Reel",False),
- ("beuel-powder-brows","Powder Brows","Beuel Vital · Beauty-Reel",False),
- ("lang-kuka","KUKA-Roboteranlage","Ralf Lang Maschinenbau · Imagefilm",True),
- ("beuel-pedikuere","Pediküre & Shellac","Beuel Vital · Beauty-Reel",False),
- ("beuel-fusspflege","Fußpflege & Wellness","Beuel Vital · Beauty-Reel",False),
- ("cleancos-image","Gründlich erledigen","CleanCos · Imagefilm",False),
- ("tattoo-cinematic","Cinematic Short","Tattoo-Studio · Reel",False),
  ("sporttreff-hyrox","HYROX-Kurs","Sport Treff Beuel · Kurs-Promo",False),
  ("kenz-cafe","Grand Opening","KENZ Café · Eröffnung",False),
- ("can-restaurant","Restaurant-Image","Can Restaurant · Reel",False),
  ("boxing-marriott","Boxing im Marriott","Ilias Boxing · Reel",False),
- 
+ ("lang-kuka","KUKA-Roboteranlage","Ralf Lang Maschinenbau · Imagefilm",True),
+ ("beuel-powder-brows","Powder Brows","Beuel Vital · Beauty-Reel",False),
+ ("cleancos-image","Gründlich erledigen","CleanCos · Imagefilm",False),
+ ("tattoo-cinematic","Cinematic Short","Tattoo-Studio · Reel",False),
+ ("beuel-pedikuere","Pediküre & Shellac","Beuel Vital · Beauty-Reel",False),
+ ("can-restaurant","Restaurant-Image","Can Restaurant · Reel",False),
+ ("beuel-fusspflege","Fußpflege & Wellness","Beuel Vital · Beauty-Reel",False),
  ("carmen-interview","Praxis-Interview","Carmen · Image-Interview",False),
  ("santina-11-jahre","11 Jahre Santina","Haarstube Santina · Event",False),
  ("audi-reel","Audi RS3","Luca · Car-Reel",False),
@@ -35,11 +34,11 @@ html=f'''<!-- Weitere Arbeiten (Dez 2026): Video-Wand mit Loops, Klick öffnet d
 <section class="rw" id="weitere-arbeiten" aria-labelledby="rw-title">
   <div class="container">
     <p class="eyebrow reveal">Mehr Arbeiten</p>
-    <h2 class="section-title reveal" id="rw-title">Noch mehr aus dem Schnitt.</h2>
+    <h2 class="section-title reveal" id="rw-title">Noch mehr aus dem <em class="accent">Schnitt.</em></h2>
     <ul class="rw__grid">
 {chr(10).join(li)}
     </ul>
-    <button type="button" class="rw__more" hidden>Alle Videos anzeigen</button>
+    <button type="button" class="rw__more" hidden>Alle 14 Videos anzeigen</button>
   </div>
   <dialog class="rw-modal" id="rw-modal" aria-label="Video">
     <button type="button" class="rw-modal__x" data-rw-close aria-label="Schließen">&times;</button>

@@ -19,9 +19,8 @@
   var more = sec.querySelector('.rw__more');
   var items = sec.querySelectorAll('.rw__item');
   if (more && items.length > 7) { sec.classList.add('is-collapsed'); more.hidden = false;
-    var mq = window.matchMedia('(max-width: 43.99rem)');
-    var sync = function () { more.style.display = mq.matches && sec.classList.contains('is-collapsed') ? '' : 'none'; };
-    sync(); if (mq.addEventListener) mq.addEventListener('change', sync);
+    var sync = function () { more.style.display = sec.classList.contains('is-collapsed') ? '' : 'none'; };
+    sync();
     more.addEventListener('click', function () { sec.classList.remove('is-collapsed'); sync(); });
   }
   var modal = document.getElementById('rw-modal'); if (!modal) return;

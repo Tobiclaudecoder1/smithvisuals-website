@@ -290,6 +290,8 @@ cat > _tail.html <<TAILEOF
   <script src="js/nav.js?v=$V" defer></script>
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-reel.js?v=$V" defer></script>
+  <script src="js/hero-viewer.js?v=$V" defer></script>
+  <script src="js/paket-toggle.js?v=$V" defer></script>
   <script src="js/haptics.js?v=$V" defer></script>
   <script src="js/zahlen.js?v=$V" defer></script>
   <script src="js/intro-reel.js?v=$V" defer></script>
@@ -315,15 +317,15 @@ SECTIONS=(
   sections/nav.html
   __MAIN_OPEN__
   sections/clients.html
-  sections/intro-reel.html
+  # sections/intro-reel.html  (Dez 29: in Hero / Über mich / Ablauf aufgegangen)
   sections/zahlen.html
   sections/portfolio.html
   sections/reels-wall.html
   sections/stimmen.html
-  sections/bts-strip.html
+  # sections/bts-strip.html  (Dez 29: in Hero / Über mich / Ablauf aufgegangen)
   sections/services.html
   sections/behind-scenes.html
-  sections/monitor-band.html
+  # sections/monitor-band.html  (Dez 29: in Hero / Über mich / Ablauf aufgegangen)
   sections/ablauf.html
   sections/pakete.html
   sections/faq.html

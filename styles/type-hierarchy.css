@@ -13,3 +13,11 @@
 .portfolio__featured-tag{font-size:.78rem!important;font-weight:500!important}
 .paket-card__title{font-size:clamp(2rem,2.6vw,2.4rem)!important;line-height:1!important}
 .paket-card__audience{font-weight:400!important;color:var(--th-muted)!important}
+.paket-card.is-closed .paket-card__extra{display:none}
+.paket-card__toggle{align-self:flex-start;margin:.2rem 0 1.1rem;padding:0;border:0;background:none;color:rgba(255,255,255,.72);font:500 .9rem var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.paket-card__toggle:hover{color:#fff}
+.rw__cap>span{text-transform:none!important;letter-spacing:.01em!important}
+/* Italic serif accent: one word per headline, white (red stays for the hero word and actions) */
+@font-face{font-family:"Instrument Serif";src:url("../assets/fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+h2 em.accent{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.005em;font-size:1.08em;color:inherit;padding-right:.05em}
+.zahlen__title span em.accent{color:rgba(255,255,255,.88)}
