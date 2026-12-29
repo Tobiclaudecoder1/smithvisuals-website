@@ -22,3 +22,29 @@
 .zahlen__bars b { display: block; height: 14px; border-radius: 1px; background: rgba(255,255,255,.12); transition: background .25s ease, transform .25s ease; transform-origin: bottom; }
 .zahlen__bars b.on { background: #E3262F; }
 @media (max-width: 40rem) { .zahlen__item { padding-right: .6rem; } .zahlen__sub { font-size: .85rem; } }
+
+/* Ergebnisse für Kunden */
+.ergebnisse { display: grid; gap: clamp(1.4rem, 1rem + 1.5vw, 2.2rem); padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.ergebnisse__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; }
+.ergebnisse__head .zahlen__eyebrow { margin: 0; }
+.ergebnisse__total { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.ergebnisse__total i { font-style: normal; color: #E3262F; }
+.ergebnisse__total-label { font-family: var(--font-body); font-size: .95rem; font-weight: 600; text-transform: none; color: #9AA2AD; margin-left: .4rem; }
+.zahlen ul.ergebnisse__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+.ergebnisse__card {
+  display: flex; flex-direction: column; gap: .3rem;
+  padding: 1.4rem 1.3rem 1.5rem; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.ergebnisse__logo { height: 26px; width: auto; max-width: 120px; object-fit: contain; object-position: left center; margin-bottom: .9rem; opacity: .9; }
+.ergebnisse__logo--mono { filter: brightness(0) invert(1); }
+.ergebnisse__num { font-family: var(--font-display); font-size: clamp(2.8rem, 2rem + 2.6vw, 4.2rem); line-height: .92; font-variant-numeric: tabular-nums; }
+.ergebnisse__num i { font-style: normal; color: #E3262F; margin-left: .03em; }
+.ergebnisse__label { font-weight: 600; font-size: .98rem; }
+.ergebnisse__sub { font-size: .88rem; line-height: 1.5; color: #9AA2AD; }
+.ergebnisse__note { margin: 0; font-size: .8rem; color: rgba(255,255,255,.42); }
+@media (max-width: 63.99rem) { .zahlen ul.ergebnisse__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 26rem) { .ergebnisse__card { padding: 1.1rem 1rem 1.2rem; } .ergebnisse__num { font-size: 2.5rem; } }
+.ergebnisse__logo[src*="x-physio"], .ergebnisse__logo[src*="sg8"] { height: 40px; margin-top: -7px; margin-bottom: .5rem; }
+.ergebnisse__label { line-height: 1.35; }
