@@ -2,7 +2,7 @@
 items = [
  # slug, title, sub (Kunde · Format), wide
  ("beuel-microneedling","Microneedling","Beuel Vital · Beauty-Reel",False),
- ("sporttreff-hyrox","HYROX-Kurs","Sport Treff Beuel · Kurs-Promo",False),
+ ("sporttreff-image","Imagefilm","Sport Treff Beuel · Imagefilm",False),
  ("kenz-cafe","Grand Opening","KENZ Café · Eröffnung",False),
  ("boxing-marriott","Boxing im Marriott","Ilias Boxing · Reel",False),
  ("lang-kuka","KUKA-Roboteranlage","Ralf Lang Maschinenbau · Imagefilm",True),
